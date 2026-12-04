@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="workshop" data-scheme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#F3EFE1" />
+    <meta name="description" content="Jotto: the classic word deduction game. Play solo, against the CPU, pass-and-play, or online." />
+    <title>Jotto</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Federo&family=Josefin+Sans:wght@400;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=Outfit:wght@400;500;600;700&family=Sono:wght@500;700&display=swap"
+    />
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        var s = JSON.parse(localStorage.getItem('jotto.settings.v2') || '{}');
+        var d = document.documentElement;
+        if (s.theme) d.dataset.theme = s.theme;
+        var dark = s.appearance === 'dark' || ((!s.appearance || s.appearance === 'auto') && matchMedia('(prefers-color-scheme: dark)').matches);
+        d.dataset.scheme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header id="topbar" class="topbar"></header>
+      <section id="gauges" class="gauges" aria-label="Instruments"></section>
+      <main class="play">
+        <aside id="opponent" class="panel side side-left" aria-label="Opponent"></aside>
+        <section id="board" class="board" aria-label="Guesses"></section>
+        <aside id="notes" class="panel side side-right" aria-label="Notes"></aside>
+        <section id="stage" class="stage hidden"></section>
+      </main>
+      <div id="actionbar" class="actionbar"></div>
+      <div id="keyboard" class="keyboard" role="group" aria-label="Keyboard"></div>
+    </div>
+    <section id="title" class="title-screen"></section>
+    <div id="scrim" class="scrim" aria-hidden="true"></div>
+    <div id="sheets" class="sheets"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <canvas id="fx" class="fx" aria-hidden="true"></canvas>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

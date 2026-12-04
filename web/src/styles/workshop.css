@@ -1,0 +1,642 @@
+/* ==========================================================================
+   Workshop theme: Vienna Secession ornament over a brass-and-ivory machine.
+   Hoffmann square bands, thin gold rules, round typewriter keys, needle dials.
+   ========================================================================== */
+
+html[data-theme='workshop'] {
+  --font-ui: 'Josefin Sans', 'Futura', 'Century Gothic', system-ui, sans-serif;
+  --font-display: 'Federo', 'Josefin Sans', serif;
+  --font-tile: 'Josefin Sans', 'Futura', system-ui, sans-serif;
+  --font-body: 'Literata', Georgia, serif;
+  --font-mono: 'Sono', ui-monospace, monospace;
+
+  --bg: #f3efe1;
+  --bg-2: #fbf8ee;
+  --paper: #fffdf6;
+  --ink: #1c1a17;
+  --ink-2: #6b6457;
+  --line: #1c1a17;
+  --line-soft: rgba(28, 26, 23, 0.22);
+  --gold: #b08d4a;
+  --grid: rgba(28, 26, 23, 0.035);
+  --field-bg: #fffdf6;
+  --dial-face: #fbf6e6;
+  --out-bg: #ddd5c2;
+  --in-bg: #dcebd3;
+  --in-ink: #2c5e22;
+  --brass: conic-gradient(from 210deg, #7a5f31, #e9d49b, #a3803f, #f7e8bb, #8a6c37, #d8bb7a, #7a5f31);
+  --brass-green: conic-gradient(from 210deg, #2f5e26, #9fcf8b, #3f7a33, #c6e6b5, #36692b, #86bf70, #2f5e26);
+  --fx-1: #e53e33;
+  --fx-2: #b08d4a;
+  --fx-3: #1c1a17;
+  --fx-4: #549e44;
+}
+
+html[data-theme='workshop'][data-scheme='dark'] {
+  --bg: #14120e;
+  --bg-2: #1c1914;
+  --paper: #221e17;
+  --ink: #efe7d2;
+  --ink-2: #a59a83;
+  --line: #efe7d2;
+  --line-soft: rgba(239, 231, 210, 0.2);
+  --gold: #c9a55e;
+  --grid: rgba(201, 165, 94, 0.05);
+  --field-bg: #221e17;
+  --dial-face: #f3ead2;
+  --out-bg: #3a352c;
+  --in-bg: #24361f;
+  --in-ink: #a9d896;
+  --fx-3: #efe7d2;
+}
+
+html[data-theme='workshop'] body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* the Hoffmann checker band */
+html[data-theme='workshop'] .topbar,
+html[data-theme='workshop'] .title-card,
+html[data-theme='workshop'] .modal,
+html[data-theme='workshop'] .stage-card {
+  position: relative;
+}
+
+html[data-theme='workshop'] .topbar::after,
+html[data-theme='workshop'] .title-card::before,
+html[data-theme='workshop'] .title-card::after,
+html[data-theme='workshop'] .modal::before,
+html[data-theme='workshop'] .side::before,
+html[data-theme='workshop'] .stage-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 0 0 / 6px 6px;
+  pointer-events: none;
+}
+
+html[data-theme='workshop'] .topbar::after {
+  bottom: 0;
+  left: 0.25rem;
+  right: 0.25rem;
+  opacity: 0.85;
+}
+
+html[data-theme='workshop'] .title-card::before,
+html[data-theme='workshop'] .modal::before,
+html[data-theme='workshop'] .side::before,
+html[data-theme='workshop'] .stage-card::before {
+  top: 0;
+}
+
+html[data-theme='workshop'] .title-card::after {
+  bottom: 0;
+}
+
+/* ---------- top bar ---------- */
+
+html[data-theme='workshop'] .topbar {
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.2rem;
+}
+
+html[data-theme='workshop'] .brand-name {
+  font-size: 1.35rem;
+  letter-spacing: 0.22em;
+}
+
+html[data-theme='workshop'] .mode-pill {
+  border: 1px solid var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+  padding-top: 0.28rem;
+}
+
+/* ---------- round typewriter keys (keyboard, brand, title, room code) ---------- */
+
+html[data-theme='workshop'] .cap,
+html[data-theme='workshop'] .brand-mark,
+html[data-theme='workshop'] .title-key,
+html[data-theme='workshop'] .room-code span {
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background:
+    radial-gradient(circle at 50% 34%, #fffef8 0, #f4ecd6 52%, #dccfae 100%) padding-box,
+    var(--brass) border-box;
+  box-shadow:
+    0 0 0 1px #2a2215,
+    0 3px 0 0 #2a2215;
+  color: #1c1a17;
+  font-family: var(--font-tile);
+  font-weight: 700;
+}
+
+html[data-theme='workshop'] .cap {
+  width: min(100%, calc(var(--key-h) - 6px));
+  aspect-ratio: 1;
+  font-size: clamp(0.85rem, calc(var(--key-h) * 0.33), 1.15rem);
+  transition:
+    transform 0.06s,
+    box-shadow 0.06s;
+}
+
+html[data-theme='workshop'] .cap-l {
+  padding-top: 0.14em; /* Josefin sits high */
+}
+
+html[data-theme='workshop'] .key-wide .cap {
+  width: 100%;
+  aspect-ratio: auto;
+  height: calc(var(--key-h) * 0.74);
+  border-radius: 999px;
+}
+
+html[data-theme='workshop'] .key-enter .cap-l {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+}
+
+html[data-theme='workshop'] .key.down .cap {
+  transform: translateY(2px);
+  box-shadow:
+    0 0 0 1px #2a2215,
+    0 1px 0 0 #2a2215;
+}
+
+html[data-theme='workshop'] .key.mark-out .cap {
+  background:
+    radial-gradient(circle at 50% 34%, #7c7466 0, #5b544a 60%, #423d35 100%) padding-box,
+    var(--brass) border-box;
+  color: #efe7d2;
+}
+
+html[data-theme='workshop'] .key.mark-out .cap-l {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
+}
+
+html[data-theme='workshop'] .key.mark-in .cap {
+  background:
+    radial-gradient(circle at 50% 34%, #f3fbef 0, #d7ecca 55%, #b3d6a2 100%) padding-box,
+    var(--brass-green) border-box;
+  color: #24521b;
+}
+
+html[data-theme='workshop'] .keyboard.mark-mode .cap {
+  outline: 1.5px dashed var(--blue);
+  outline-offset: 2px;
+}
+
+html[data-theme='workshop'] .brand-mark {
+  width: 2.1rem;
+  height: 2.1rem;
+  font-size: 1rem;
+  padding-top: 0.15em;
+}
+
+html[data-theme='workshop'] .title-key {
+  width: 3.4rem;
+  height: 3.4rem;
+  padding-top: 0.12em;
+}
+
+html[data-theme='workshop'] .room-code span {
+  width: 3.3rem;
+  height: 3.3rem;
+  font-family: var(--font-tile);
+  padding-top: 0.12em;
+}
+
+/* ---------- tiles: framed paper squares ---------- */
+
+html[data-theme='workshop'] .tile {
+  background: var(--paper);
+  border: 1.5px solid var(--line-soft);
+  color: var(--ink);
+  padding-top: 0.1em;
+}
+
+html[data-theme='workshop'] .tile.typed {
+  border: 2px solid var(--ink);
+  box-shadow:
+    inset 0 0 0 2px var(--paper),
+    inset 0 0 0 3px var(--gold);
+}
+
+html[data-theme='workshop'] .row.current .tile.cursor {
+  border-color: var(--ink);
+}
+
+html[data-theme='workshop'] .tile.filled {
+  border: 1.5px solid var(--ink);
+  box-shadow:
+    inset 0 0 0 3px var(--paper),
+    inset 0 0 0 4px var(--gold);
+}
+
+html[data-theme='workshop'] .tile.m-out {
+  background: var(--out-bg);
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 3px var(--out-bg);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
+}
+
+html[data-theme='workshop'] .tile.m-in {
+  background: var(--in-bg);
+  color: var(--in-ink);
+  border-color: var(--green);
+  box-shadow:
+    inset 0 0 0 3px var(--in-bg),
+    inset 0 0 0 4px var(--green);
+}
+
+html[data-theme='workshop'] .row.solved .tile {
+  background: var(--green);
+  border-color: var(--ink);
+  color: #fffdf6;
+  box-shadow:
+    inset 0 0 0 3px var(--green),
+    inset 0 0 0 4px #e9d49b;
+  text-decoration: none;
+}
+
+html[data-theme='workshop'] .row-n {
+  font-family: var(--font-mono);
+}
+
+/* ---------- dials: brass bezel, ivory face, red needle ---------- */
+
+html[data-theme='workshop'] .gauge,
+html[data-theme='workshop'] .row-dial:not(.blank),
+html[data-theme='workshop'] .mini-dial {
+  background: var(--brass);
+  box-shadow: 0 0 0 1px #2a2215;
+}
+
+html[data-theme='workshop'] .dial .g-bezel {
+  fill: none;
+}
+
+html[data-theme='workshop'] .dial .g-face {
+  fill: var(--dial-face);
+  stroke: #2a2215;
+  stroke-width: 0.8;
+}
+
+html[data-theme='workshop'] .dial .g-track {
+  stroke: #1c1a17;
+  stroke-width: 0.9;
+}
+
+html[data-theme='workshop'] .dial .g-value {
+  stroke: none;
+}
+
+html[data-theme='workshop'] .dial .g-zone {
+  stroke: var(--accent);
+  stroke-width: 3.5;
+  opacity: 0.45;
+}
+
+html[data-theme='workshop'] .dial .g-ticks line {
+  stroke: #1c1a17;
+  stroke-width: 1.8;
+}
+
+html[data-theme='workshop'] .dial .g-ticks .g-mark {
+  stroke: var(--accent);
+  stroke-width: 2.4;
+}
+
+html[data-theme='workshop'] .dial .g-needle path {
+  fill: var(--accent);
+}
+
+html[data-theme='workshop'] .dial .g-needle .g-tail {
+  fill: #1c1a17;
+}
+
+html[data-theme='workshop'] .dial .g-hub {
+  fill: #1c1a17;
+  stroke: #c8a960;
+  stroke-width: 1;
+}
+
+html[data-theme='workshop'] .dial .g-text {
+  fill: #1c1a17;
+  font-family: var(--font-tile);
+  font-size: 15px;
+}
+
+html[data-theme='workshop'] .dial-row .g-text {
+  font-size: 24px;
+}
+
+html[data-theme='workshop'] .dial-clock .g-text {
+  font-size: 13px;
+}
+
+html[data-theme='workshop'] .row-dial.pending {
+  opacity: 0.35;
+}
+
+html[data-theme='workshop'] .row-dial.exact .g-face {
+  fill: #e2f0d8;
+}
+
+html[data-theme='workshop'] .gauges.thinking #g-right {
+  animation: wobble 0.6s ease-in-out infinite;
+}
+
+@keyframes wobble {
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+
+/* ---------- token: a small brass lozenge ---------- */
+
+html[data-theme='workshop'] .token-gem {
+  background: var(--brass);
+  box-shadow: 0 0 0 1px #2a2215;
+}
+
+html[data-theme='workshop'] .token-chip {
+  font-family: var(--font-tile);
+  font-size: 1.05rem;
+}
+
+/* ---------- panels and sheets ---------- */
+
+html[data-theme='workshop'] .side {
+  background: var(--bg-2);
+  border-top: 1.5px solid var(--ink);
+  padding-top: 0.9rem;
+}
+
+html[data-theme='workshop'] .panel-head h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 1rem;
+}
+
+html[data-theme='workshop'] .panel-sec + .panel-sec {
+  border-top: 1px solid var(--line-soft);
+}
+
+html[data-theme='workshop'] .mark-chip {
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  color: var(--ink);
+  font-family: var(--font-tile);
+  padding-top: 0.12em;
+}
+
+html[data-theme='workshop'] .mark-chip.m-out {
+  background: var(--out-bg);
+  color: var(--ink-2);
+  text-decoration-color: var(--accent);
+}
+
+html[data-theme='workshop'] .mark-chip.m-in {
+  background: var(--in-bg);
+  color: var(--in-ink);
+  border-color: var(--green);
+}
+
+html[data-theme='workshop'] .mini-rows li + li {
+  border-top: 1px dotted var(--line-soft);
+}
+
+html[data-theme='workshop'] .mini-rows li.solved .mini-word {
+  color: var(--green);
+}
+
+html[data-theme='workshop'] .secret {
+  font-family: var(--font-mono);
+  letter-spacing: 0.25em;
+}
+
+/* ---------- controls ---------- */
+
+html[data-theme='workshop'] .btn,
+html[data-theme='workshop'] .seg {
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+}
+
+html[data-theme='workshop'] .btn {
+  background: transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  padding-top: 0.6rem;
+}
+
+html[data-theme='workshop'] .btn.primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+html[data-theme='workshop'] .btn.big {
+  font-size: 0.9rem;
+}
+
+html[data-theme='workshop'] .seg-btn {
+  background: none;
+  border: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.72rem;
+  padding-top: 0.4rem;
+}
+
+html[data-theme='workshop'] .seg-btn + .seg-btn {
+  border-left: 1.5px solid var(--ink);
+}
+
+html[data-theme='workshop'] .seg-btn.on {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+html[data-theme='workshop'] .switch {
+  background: transparent;
+  border: 1.5px solid var(--ink);
+}
+
+html[data-theme='workshop'] .switch span {
+  background: var(--ink-2);
+}
+
+html[data-theme='workshop'] .switch.on span {
+  background: var(--green);
+}
+
+html[data-theme='workshop'] .field {
+  border-color: var(--ink);
+  border-radius: 0;
+}
+
+html[data-theme='workshop'] .mode-card {
+  position: relative;
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+}
+
+html[data-theme='workshop'] .mode-card.on {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow:
+    inset 0 0 0 3px var(--ink),
+    inset 0 0 0 4px var(--gold);
+}
+
+html[data-theme='workshop'] .mode-card.on .mode-desc {
+  color: var(--bg);
+  opacity: 0.75;
+}
+
+html[data-theme='workshop'] .mode-card.on::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+}
+
+html[data-theme='workshop'] .mode-title {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.88rem;
+}
+
+/* ---------- title, stage, modal frames ---------- */
+
+html[data-theme='workshop'] .title-screen {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+html[data-theme='workshop'] .title-card,
+html[data-theme='workshop'] .stage-card {
+  background: var(--bg-2);
+  border: 1.5px solid var(--ink);
+  box-shadow:
+    inset 0 0 0 8px var(--bg-2),
+    inset 0 0 0 9px var(--gold);
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+html[data-theme='workshop'] .title-sub {
+  letter-spacing: 0.04em;
+}
+
+html[data-theme='workshop'] .orn-rule line,
+html[data-theme='workshop'] .orn-rule rect {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  fill: none;
+}
+
+html[data-theme='workshop'] .orn-rule .o-fill,
+html[data-theme='workshop'] .orn-leaves .o-fill {
+  fill: var(--accent);
+  stroke: none;
+}
+
+html[data-theme='workshop'] .orn-leaves .o-stroke path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.4;
+}
+
+html[data-theme='workshop'] .orn-leaves rect {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+html[data-theme='workshop'] .modal {
+  background: var(--bg-2);
+  border: 1.5px solid var(--ink);
+  border-bottom: 0;
+  padding-top: 1.8rem;
+}
+
+html[data-theme='workshop'] .modal p,
+html[data-theme='workshop'] .stage-card p.muted,
+html[data-theme='workshop'] .lobby > p {
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+}
+
+html[data-theme='workshop'] .example {
+  background: var(--paper);
+  border-left: 3px solid var(--gold);
+}
+
+html[data-theme='workshop'] .reveal-word {
+  font-family: var(--font-mono);
+  letter-spacing: 0.22em;
+}
+
+html[data-theme='workshop'] .eyebrow {
+  font-family: var(--font-tile);
+}
+
+/* ---------- toast ---------- */
+
+html[data-theme='workshop'] .toast {
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--gold);
+  letter-spacing: 0.03em;
+  padding-top: 0.7rem;
+}
+
+html[data-theme='workshop'] .toast.error {
+  border-left: 6px solid var(--accent);
+}
+
+html[data-theme='workshop'] .toast.good {
+  border-left: 6px solid var(--green);
+}
+
+/* ---------- wide screens: panels as framed columns ---------- */
+
+@media (min-width: 900px) {
+  html[data-theme='workshop'] #notes,
+  html[data-theme='workshop'].has-side #opponent {
+    border: 1.5px solid var(--ink);
+    box-shadow:
+      inset 0 0 0 5px var(--bg-2),
+      inset 0 0 0 6px var(--gold);
+    padding: 1rem 1.1rem;
+    margin: 0.3rem 0 0.6rem;
+  }
+  html[data-theme='workshop'] .modal {
+    border-bottom: 1.5px solid var(--ink);
+    box-shadow:
+      inset 0 0 0 8px var(--bg-2),
+      inset 0 0 0 9px var(--gold);
+    padding: 2rem 1.8rem 1.6rem;
+  }
+}

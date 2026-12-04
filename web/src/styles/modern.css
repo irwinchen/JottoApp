@@ -1,0 +1,419 @@
+/* ==========================================================================
+   Modern theme: flat and quiet, in the spirit of newspaper word games.
+   Square tiles, grey keys, black pill buttons, numbers instead of needles.
+   ========================================================================== */
+
+html[data-theme='modern'] {
+  --font-ui: 'Outfit', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --font-display: 'Literata', Georgia, serif;
+  --font-tile: 'Outfit', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Literata', Georgia, serif;
+  --font-mono: 'Sono', ui-monospace, monospace;
+
+  --bg: #ffffff;
+  --bg-2: #ffffff;
+  --ink: #121213;
+  --ink-2: #6e7173;
+  --line: #d3d6da;
+  --line-strong: #878a8c;
+  --field-bg: #ffffff;
+  --key-bg: #d3d6da;
+  --key-bg-down: #b9bcc0;
+  --past-bg: #f2f2f3;
+  --out-bg: #787c7e;
+  --fx-1: #549e44;
+  --fx-2: #3b6db4;
+  --fx-3: #e53e33;
+  --fx-4: #c9b458;
+}
+
+html[data-theme='modern'][data-scheme='dark'] {
+  --bg: #121213;
+  --bg-2: #18181a;
+  --ink: #f8f8f8;
+  --ink-2: #9a9c9e;
+  --line: #3a3a3c;
+  --line-strong: #565758;
+  --field-bg: #18181a;
+  --key-bg: #818384;
+  --key-bg-down: #6a6c6d;
+  --past-bg: #232325;
+  --out-bg: #3a3a3c;
+}
+
+/* ---------- top bar ---------- */
+
+html[data-theme='modern'] .topbar {
+  border-bottom: 1px solid var(--line);
+  margin: 0 -0.5rem 0.25rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+html[data-theme='modern'] .brand-mark {
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 600;
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+html[data-theme='modern'] .brand-name {
+  font-weight: 600;
+  letter-spacing: 0;
+  font-size: 1.3rem;
+}
+
+html[data-theme='modern'] .mode-pill {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+/* ---------- keys ---------- */
+
+html[data-theme='modern'] .cap {
+  width: 100%;
+  height: calc(var(--key-h) - 2px);
+  border-radius: 4px;
+  background: var(--key-bg);
+  color: var(--ink);
+  font-family: var(--font-tile);
+  font-weight: 600;
+  font-size: 1.15rem;
+  transition: background 0.1s;
+}
+
+html[data-theme='modern'][data-scheme='dark'] .cap {
+  color: #f8f8f8;
+}
+
+html[data-theme='modern'] .key-enter .cap-l {
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+html[data-theme='modern'] .key.down .cap {
+  background: var(--key-bg-down);
+}
+
+html[data-theme='modern'] .key.mark-out .cap {
+  background: var(--out-bg);
+  color: #ffffff;
+}
+
+html[data-theme='modern'] .key.mark-in .cap {
+  background: var(--green);
+  color: #ffffff;
+}
+
+html[data-theme='modern'] .keyboard.mark-mode .cap {
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+
+/* ---------- tiles ---------- */
+
+html[data-theme='modern'] .tile {
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+html[data-theme='modern'] .tile.typed {
+  border-color: var(--line-strong);
+  animation: pop 0.1s;
+}
+
+html[data-theme='modern'] .tile.filled {
+  border-color: transparent;
+  background: var(--past-bg);
+}
+
+html[data-theme='modern'] .tile.m-out {
+  background: var(--out-bg);
+  color: #ffffff;
+}
+
+html[data-theme='modern'] .tile.m-in {
+  background: var(--green);
+  color: #ffffff;
+}
+
+html[data-theme='modern'] .row.solved .tile {
+  background: var(--green);
+  color: #ffffff;
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* ---------- dials become flat arcs with a number ---------- */
+
+html[data-theme='modern'] .dial .g-bezel,
+html[data-theme='modern'] .dial .g-face,
+html[data-theme='modern'] .dial .g-ticks,
+html[data-theme='modern'] .dial .g-needle,
+html[data-theme='modern'] .dial .g-hub,
+html[data-theme='modern'] .dial .g-zone {
+  display: none;
+}
+
+html[data-theme='modern'] .dial .g-track {
+  stroke: var(--line);
+  stroke-width: 9;
+}
+
+html[data-theme='modern'] .dial .g-value {
+  stroke: var(--ink);
+  stroke-width: 9;
+  transition: stroke-dasharray 0.5s ease;
+}
+
+html[data-theme='modern'] .dial .g-text {
+  font-family: var(--font-tile);
+  font-size: 30px;
+  font-weight: 700;
+  fill: var(--ink);
+  transform: translateY(-17px);
+}
+
+html[data-theme='modern'] .dial-hud .g-text {
+  font-size: 26px;
+}
+
+html[data-theme='modern'] .dial-clock .g-text {
+  font-size: 19px;
+  transform: translateY(-19px);
+}
+
+html[data-theme='modern'] .dial-clock .g-ticks {
+  display: block;
+}
+
+html[data-theme='modern'] .dial-clock .g-ticks line {
+  stroke: var(--bg);
+  stroke-width: 3;
+}
+
+html[data-theme='modern'] .row-dial.exact .g-value {
+  stroke: var(--green);
+}
+
+html[data-theme='modern'] .row-dial.pending {
+  opacity: 0.4;
+}
+
+html[data-theme='modern'] .row.reveal .g-value {
+  animation: arc-in 0.7s ease both;
+  animation-delay: 0.3s;
+}
+
+@keyframes arc-in {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+
+/* ---------- tokens ---------- */
+
+html[data-theme='modern'] .token-gem {
+  background: var(--ink);
+}
+
+/* ---------- panels and sheets ---------- */
+
+html[data-theme='modern'] .side {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  border-radius: 14px 14px 0 0;
+}
+
+html[data-theme='modern'] .panel-head h2 {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-theme='modern'] .panel-sec + .panel-sec {
+  border-top: 1px solid var(--line);
+}
+
+html[data-theme='modern'] .mark-chip {
+  border: 0;
+  border-radius: 3px;
+  background: var(--key-bg);
+  color: var(--ink);
+}
+
+html[data-theme='modern'][data-scheme='dark'] .mark-chip {
+  color: #f8f8f8;
+}
+
+html[data-theme='modern'] .mark-chip.m-out {
+  background: var(--out-bg);
+  color: #ffffff;
+}
+
+html[data-theme='modern'] .mark-chip.m-in {
+  background: var(--green);
+  color: #ffffff;
+}
+
+html[data-theme='modern'] .mini-rows li + li {
+  border-top: 1px solid var(--line);
+}
+
+html[data-theme='modern'] .mini-rows .dial .g-text {
+  font-size: 34px;
+}
+
+/* ---------- controls ---------- */
+
+html[data-theme='modern'] .btn {
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+}
+
+html[data-theme='modern'] .btn.primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+html[data-theme='modern'] .seg {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+html[data-theme='modern'] .seg-btn {
+  border: 0;
+  border-radius: 999px;
+  background: none;
+}
+
+html[data-theme='modern'] .seg-btn.on {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+html[data-theme='modern'] .seg-len {
+  border-radius: 12px;
+}
+
+html[data-theme='modern'] .seg-len .seg-btn {
+  border-radius: 10px;
+}
+
+html[data-theme='modern'] .switch {
+  border-radius: 999px;
+  background: var(--line);
+}
+
+html[data-theme='modern'] .switch span {
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+html[data-theme='modern'] .switch.on {
+  background: var(--green);
+}
+
+html[data-theme='modern'] .field {
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+}
+
+html[data-theme='modern'] .mode-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+html[data-theme='modern'] .mode-card.on {
+  border: 2px solid var(--ink);
+  padding: calc(0.75rem - 1px) calc(0.8rem - 1px);
+}
+
+/* ---------- title ---------- */
+
+html[data-theme='modern'] .title-key {
+  border: 2px solid var(--line-strong);
+  color: var(--ink);
+}
+
+html[data-theme='modern'] .title-key:nth-child(1),
+html[data-theme='modern'] .title-key:nth-child(5) {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+html[data-theme='modern'] .title-key:nth-child(3) {
+  background: var(--out-bg);
+  border-color: var(--out-bg);
+  color: #ffffff;
+}
+
+html[data-theme='modern'] .title-sub {
+  font-style: normal;
+}
+
+html[data-theme='modern'] .orn-rule,
+html[data-theme='modern'] .orn-leaves {
+  display: none;
+}
+
+html[data-theme='modern'] .stage-card h2,
+html[data-theme='modern'] .modal h2 {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-theme='modern'] .room-code span {
+  border: 2px solid var(--line-strong);
+}
+
+html[data-theme='modern'] .pulse span {
+  border-radius: 50%;
+}
+
+html[data-theme='modern'] .modal {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  border-radius: 14px 14px 0 0;
+}
+
+html[data-theme='modern'] .example {
+  background: var(--past-bg);
+  border-radius: 6px;
+}
+
+/* ---------- toast ---------- */
+
+html[data-theme='modern'] .toast {
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 6px;
+}
+
+@media (min-width: 900px) {
+  html[data-theme='modern'] #notes,
+  html[data-theme='modern'].has-side #opponent {
+    border: 0;
+    border-radius: 0;
+    padding: 0.5rem 1rem;
+  }
+  html[data-theme='modern'] #notes {
+    border-left: 1px solid var(--line);
+  }
+  html[data-theme='modern'].has-side #opponent {
+    border-right: 1px solid var(--line);
+  }
+  html[data-theme='modern'] .modal {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+}
