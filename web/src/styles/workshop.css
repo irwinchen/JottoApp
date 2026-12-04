@@ -1,7 +1,12 @@
 /* ==========================================================================
-   Workshop theme: Vienna Secession ornament over a brass-and-ivory machine.
-   Hoffmann square bands, thin gold rules, round typewriter keys, needle dials.
+   Workshop theme: an Enigma-style cipher machine.
+   Oak case, black crinkle-finish plate, lamp windows that glow amber,
+   ivory keys on nickel rims, rotor windows with ribbed thumbwheels, a
+   plugboard strip, brass instruments, and paper codebook sheets.
+   A little Vienna Secession survives in the rules and frames.
    ========================================================================== */
+
+/* ---------- materials ---------- */
 
 html[data-theme='workshop'] {
   --font-ui: 'Josefin Sans', 'Futura', 'Century Gothic', system-ui, sans-serif;
@@ -10,171 +15,221 @@ html[data-theme='workshop'] {
   --font-body: 'Literata', Georgia, serif;
   --font-mono: 'Sono', ui-monospace, monospace;
 
-  --bg: #f3efe1;
-  --bg-2: #fbf8ee;
-  --paper: #fffdf6;
-  --ink: #1c1a17;
-  --ink-2: #6b6457;
-  --line: #1c1a17;
-  --line-soft: rgba(28, 26, 23, 0.22);
-  --gold: #b08d4a;
-  --grid: rgba(28, 26, 23, 0.035);
-  --field-bg: #fffdf6;
-  --dial-face: #fbf6e6;
-  --out-bg: #ddd5c2;
-  --in-bg: #dcebd3;
-  --in-ink: #2c5e22;
+  /* case (oak) scope: top bar, page edges, title screen */
+  --bg: #a87642;
+  --ink: #22170c;
+  --ink-2: #4e381f;
+  --ink-inv: #f3e9d2;
+  --line: #22170c;
+  --field-bg: #fbf5e3;
+
+  --oak: #a87642;
+  --oak-dark: #6f4723;
+  --plate: #1c1b19;
+  --plate-2: #252421;
+  --paper: #efe4c6;
+  --paper-line: rgba(90, 67, 38, 0.18);
+  --lamp: #ffcf6b;
+  --lamp-hot: #fff2c6;
+  --lamp-deep: #e0901f;
+  --ivory: #f4eedf;
+  --nickel: conic-gradient(from 200deg, #6f6c66, #e9e7e1, #8d8a83, #f7f6f2, #7a7770, #cfccc4, #6f6c66);
   --brass: conic-gradient(from 210deg, #7a5f31, #e9d49b, #a3803f, #f7e8bb, #8a6c37, #d8bb7a, #7a5f31);
-  --brass-green: conic-gradient(from 210deg, #2f5e26, #9fcf8b, #3f7a33, #c6e6b5, #36692b, #86bf70, #2f5e26);
-  --fx-1: #e53e33;
-  --fx-2: #b08d4a;
-  --fx-3: #1c1a17;
-  --fx-4: #549e44;
+  --fx-1: #ffcf6b;
+  --fx-2: #e53e33;
+  --fx-3: #f4eedf;
+  --fx-4: #b08d4a;
+
+  /* fine speckle + broad wrinkle for the crinkle paint */
+  --crinkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.16 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.045' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  /* oak grain: stretched noise */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.22' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.22 0 0 0 0 0.11 0 0 0 0 0.03 0.55 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 html[data-theme='workshop'][data-scheme='dark'] {
-  --bg: #14120e;
-  --bg-2: #1c1914;
-  --paper: #221e17;
-  --ink: #efe7d2;
-  --ink-2: #a59a83;
-  --line: #efe7d2;
-  --line-soft: rgba(239, 231, 210, 0.2);
-  --gold: #c9a55e;
-  --grid: rgba(201, 165, 94, 0.05);
-  --field-bg: #221e17;
-  --dial-face: #f3ead2;
-  --out-bg: #3a352c;
-  --in-bg: #24361f;
-  --in-ink: #a9d896;
-  --fx-3: #efe7d2;
+  --bg: #4a2f19;
+  --oak: #4a2f19;
+  --oak-dark: #2c1b0d;
+  --ink: #f0e4c8;
+  --ink-2: #c9b58f;
+  --ink-inv: #1c1b19;
+  --line: #f0e4c8;
+  --paper: #d8cba7;
 }
 
-html[data-theme='workshop'] body {
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-/* the Hoffmann checker band */
-html[data-theme='workshop'] .topbar,
+/* plate scope: the black machine top */
+html[data-theme='workshop'] .gauges,
+html[data-theme='workshop'] .play,
+html[data-theme='workshop'] .actionbar,
+html[data-theme='workshop'] .keyboard,
 html[data-theme='workshop'] .title-card,
-html[data-theme='workshop'] .modal,
-html[data-theme='workshop'] .stage-card {
-  position: relative;
+html[data-theme='workshop'] .toast {
+  --ink: #ece2c8;
+  --ink-2: #a69c86;
+  --ink-inv: #151412;
+  --line: #ece2c8;
+  --line-soft: rgba(236, 226, 200, 0.22);
+  --field-bg: #0f0e0d;
 }
 
-html[data-theme='workshop'] .topbar::after,
-html[data-theme='workshop'] .title-card::before,
-html[data-theme='workshop'] .title-card::after,
-html[data-theme='workshop'] .modal::before,
-html[data-theme='workshop'] .side::before,
-html[data-theme='workshop'] .stage-card::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background: repeating-conic-gradient(var(--ink) 0 25%, transparent 0 50%) 0 0 / 6px 6px;
-  pointer-events: none;
+/* paper scope: codebook sheets */
+html[data-theme='workshop'] .side,
+html[data-theme='workshop'] .modal {
+  --ink: #211b12;
+  --ink-2: #6a5d47;
+  --ink-inv: #f2e8cf;
+  --line: #3d3122;
+  --line-soft: rgba(61, 49, 34, 0.25);
+  --field-bg: #fbf5e3;
 }
 
-html[data-theme='workshop'] .topbar::after {
-  bottom: 0;
-  left: 0.25rem;
-  right: 0.25rem;
-  opacity: 0.85;
-}
+/* ---------- the case ---------- */
 
-html[data-theme='workshop'] .title-card::before,
-html[data-theme='workshop'] .modal::before,
-html[data-theme='workshop'] .side::before,
-html[data-theme='workshop'] .stage-card::before {
-  top: 0;
+html[data-theme='workshop'] body,
+html[data-theme='workshop'] .title-screen {
+  background-color: var(--oak);
+  background-image:
+    var(--grain),
+    linear-gradient(180deg, rgba(255, 220, 160, 0.12), rgba(0, 0, 0, 0.18));
+  background-size:
+    600px 240px,
+    100% 100%;
 }
-
-html[data-theme='workshop'] .title-card::after {
-  bottom: 0;
-}
-
-/* ---------- top bar ---------- */
 
 html[data-theme='workshop'] .topbar {
-  padding-bottom: 0.65rem;
-  margin-bottom: 0.2rem;
+  color: var(--ink);
+}
+
+/* the plate: these four rows stack into one continuous panel */
+html[data-theme='workshop'] .gauges,
+html[data-theme='workshop'] .play,
+html[data-theme='workshop'] .actionbar,
+html[data-theme='workshop'] .keyboard {
+  max-width: none;
+  background-color: var(--plate);
+  background-image: var(--crinkle);
+  color: var(--ink);
+}
+
+html[data-theme='workshop'] .gauges {
+  padding: 0.6rem max(0.6rem, calc((100% - 36rem) / 2)) 0.55rem;
+  border-top: 1px solid #000;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+html[data-theme='workshop'] .actionbar {
+  padding-inline: max(0.5rem, calc((100% - 34rem) / 2));
+}
+
+html[data-theme='workshop'] .keyboard {
+  padding: 0.35rem max(0.35rem, calc((100% - 34rem) / 2)) 0.7rem;
+  gap: 0.34rem;
+}
+
+/* setup / handoff / lobby screens sit on the plate too */
+html[data-theme='workshop']:not([data-screen='game']) .play {
+  background-color: var(--plate);
+}
+
+/* ---------- top bar: nameplate badge ---------- */
+
+html[data-theme='workshop'] .brand-mark {
+  display: none;
 }
 
 html[data-theme='workshop'] .brand-name {
-  font-size: 1.35rem;
-  letter-spacing: 0.22em;
+  display: inline-block;
+  padding: 0.32rem 1.1rem 0.18rem;
+  border-radius: 50%;
+  background:
+    linear-gradient(180deg, #f4f3ef, #b9b6ae 55%, #e2e0da) padding-box,
+    linear-gradient(180deg, #4a4843, #1a1917) border-box;
+  border: 2px solid transparent;
+  box-shadow:
+    inset 0 0 0 2px #d9d6cf,
+    inset 0 0 0 3px #2b2a27;
+  color: #121110;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 html[data-theme='workshop'] .mode-pill {
-  border: 1px solid var(--ink);
+  background:
+    radial-gradient(circle at 7px 50%, #c9c5bc 0 1.6px, #3a3936 2.2px, transparent 2.6px),
+    radial-gradient(circle at calc(100% - 7px) 50%, #c9c5bc 0 1.6px, #3a3936 2.2px, transparent 2.6px),
+    #151412;
+  color: #ddd2b6;
+  border: 1px solid #000;
+  padding: 0.26rem 0.9rem 0.18rem;
+  font-size: 0.6rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 0.68rem;
-  padding-top: 0.28rem;
+  letter-spacing: 0.08em;
 }
 
-/* ---------- round typewriter keys (keyboard, brand, title, room code) ---------- */
+html[data-theme='workshop'] .icon-btn {
+  color: var(--ink);
+}
+
+/* ---------- keys: ivory caps on nickel rims, with stems ---------- */
 
 html[data-theme='workshop'] .cap,
-html[data-theme='workshop'] .brand-mark,
-html[data-theme='workshop'] .title-key,
 html[data-theme='workshop'] .room-code span {
   border-radius: 50%;
   border: 3px solid transparent;
   background:
-    radial-gradient(circle at 50% 34%, #fffef8 0, #f4ecd6 52%, #dccfae 100%) padding-box,
-    var(--brass) border-box;
+    radial-gradient(circle at 50% 36%, #ffffff 0, var(--ivory) 55%, #d9d2bf 100%) padding-box,
+    var(--nickel) border-box;
   box-shadow:
-    0 0 0 1px #2a2215,
-    0 3px 0 0 #2a2215;
-  color: #1c1a17;
+    0 0 0 1px #050505,
+    0 4px 0 0 #0b0b0a,
+    0 5px 4px 0 rgba(0, 0, 0, 0.6);
+  color: #111;
   font-family: var(--font-tile);
   font-weight: 700;
 }
 
 html[data-theme='workshop'] .cap {
-  width: min(100%, calc(var(--key-h) - 6px));
+  width: min(100%, calc(var(--key-h) - 8px));
   aspect-ratio: 1;
-  font-size: clamp(0.85rem, calc(var(--key-h) * 0.33), 1.15rem);
+  font-size: clamp(0.85rem, calc(var(--key-h) * 0.32), 1.12rem);
   transition:
-    transform 0.06s,
-    box-shadow 0.06s;
+    transform 0.05s,
+    box-shadow 0.05s;
 }
 
 html[data-theme='workshop'] .cap-l {
-  padding-top: 0.14em; /* Josefin sits high */
+  padding-top: 0.14em;
 }
 
 html[data-theme='workshop'] .key-wide .cap {
   width: 100%;
   aspect-ratio: auto;
-  height: calc(var(--key-h) * 0.74);
+  height: calc(var(--key-h) * 0.7);
   border-radius: 999px;
 }
 
 html[data-theme='workshop'] .key-enter .cap-l {
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   letter-spacing: 0.14em;
 }
 
 html[data-theme='workshop'] .key.down .cap {
-  transform: translateY(2px);
+  transform: translateY(3px);
   box-shadow:
-    0 0 0 1px #2a2215,
-    0 1px 0 0 #2a2215;
+    0 0 0 1px #050505,
+    0 1px 0 0 #0b0b0a,
+    0 2px 2px 0 rgba(0, 0, 0, 0.6);
 }
 
 html[data-theme='workshop'] .key.mark-out .cap {
   background:
-    radial-gradient(circle at 50% 34%, #7c7466 0, #5b544a 60%, #423d35 100%) padding-box,
-    var(--brass) border-box;
-  color: #efe7d2;
+    radial-gradient(circle at 50% 36%, #4b4943 0, #2c2b28 60%, #1b1a18 100%) padding-box,
+    var(--nickel) border-box;
+  color: #8a857a;
 }
 
 html[data-theme='workshop'] .key.mark-out .cap-l {
@@ -185,102 +240,236 @@ html[data-theme='workshop'] .key.mark-out .cap-l {
 
 html[data-theme='workshop'] .key.mark-in .cap {
   background:
-    radial-gradient(circle at 50% 34%, #f3fbef 0, #d7ecca 55%, #b3d6a2 100%) padding-box,
-    var(--brass-green) border-box;
-  color: #24521b;
+    radial-gradient(circle at 50% 40%, var(--lamp-hot) 0, var(--lamp) 50%, var(--lamp-deep) 100%) padding-box,
+    var(--brass) border-box;
+  box-shadow:
+    0 0 0 1px #050505,
+    0 4px 0 0 #0b0b0a,
+    0 0 14px 2px rgba(255, 190, 80, 0.45);
+  color: #2a1a05;
 }
 
 html[data-theme='workshop'] .keyboard.mark-mode .cap {
-  outline: 1.5px dashed var(--blue);
-  outline-offset: 2px;
+  outline: 1.5px dashed var(--lamp);
+  outline-offset: 3px;
 }
 
-html[data-theme='workshop'] .brand-mark {
-  width: 2.1rem;
-  height: 2.1rem;
-  font-size: 1rem;
-  padding-top: 0.15em;
+/* plugboard strip under the keys on roomy screens */
+@media (min-width: 900px) and (min-height: 820px) {
+  html[data-theme='workshop'] .grid {
+    --tile: clamp(2rem, calc((100dvh - 29rem) / (var(--rows) * 1.13)), 3.6rem);
+  }
+  html[data-theme='workshop'] .keyboard::after {
+    content: '';
+    display: block;
+    height: 2.1rem;
+    margin: 0.55rem 0.4rem 0;
+    border-top: 1px solid rgba(236, 226, 200, 0.18);
+    background:
+      radial-gradient(circle, #000 0 3.4px, #8e8a82 4px 5.2px, transparent 5.8px) 6px 9px / 26px 100% repeat-x,
+      radial-gradient(circle, #000 0 3.4px, #8e8a82 4px 5.2px, transparent 5.8px) 19px 9px / 26px 100% repeat-x;
+    background-position:
+      6px 4px,
+      6px 18px;
+    background-size:
+      26px 14px,
+      26px 14px;
+    background-repeat: repeat-x;
+    opacity: 0.85;
+  }
 }
 
-html[data-theme='workshop'] .title-key {
-  width: 3.4rem;
-  height: 3.4rem;
-  padding-top: 0.12em;
-}
+/* ---------- lampboard: the guess grid ---------- */
 
-html[data-theme='workshop'] .room-code span {
-  width: 3.3rem;
-  height: 3.3rem;
-  font-family: var(--font-tile);
-  padding-top: 0.12em;
+html[data-theme='workshop'] .board {
+  padding-top: 0.6rem;
 }
-
-/* ---------- tiles: framed paper squares ---------- */
 
 html[data-theme='workshop'] .tile {
-  background: var(--paper);
-  border: 1.5px solid var(--line-soft);
-  color: var(--ink);
-  padding-top: 0.1em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #33312d 0, #1a1917 70%, #0e0d0c 100%);
+  border: 0;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 0 0 3px #0c0c0b;
+  color: #57534a;
+  padding-top: 0.12em;
+  transition:
+    background 0.18s,
+    box-shadow 0.18s,
+    color 0.18s;
 }
 
+/* a letter typed into the current row: warm white lamp */
 html[data-theme='workshop'] .tile.typed {
-  border: 2px solid var(--ink);
+  background: radial-gradient(circle at 50% 45%, #fffdf2 0, #fff0c4 45%, #e8c37a 100%);
+  color: #2a1a05;
   box-shadow:
-    inset 0 0 0 2px var(--paper),
-    inset 0 0 0 3px var(--gold);
+    0 0 0 3px #0c0c0b,
+    0 0 16px 3px rgba(255, 214, 140, 0.45);
 }
 
-html[data-theme='workshop'] .row.current .tile.cursor {
-  border-color: var(--ink);
+html[data-theme='workshop'] .tile.cursor {
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.85),
+    0 0 0 1.5px var(--lamp),
+    0 0 0 3px #0c0c0b;
 }
 
+html[data-theme='workshop'] .tile.cursor::after {
+  background: var(--lamp);
+  bottom: 22%;
+  left: 30%;
+  right: 30%;
+}
+
+/* past guesses: unlit glass, the letter etched in cream */
 html[data-theme='workshop'] .tile.filled {
-  border: 1.5px solid var(--ink);
-  box-shadow:
-    inset 0 0 0 3px var(--paper),
-    inset 0 0 0 4px var(--gold);
+  background: radial-gradient(circle at 50% 40%, #3d3b36 0, #242320 70%, #141312 100%);
+  color: #eadfc3;
 }
 
 html[data-theme='workshop'] .tile.m-out {
-  background: var(--out-bg);
-  color: var(--ink-2);
-  box-shadow: inset 0 0 0 3px var(--out-bg);
+  background: radial-gradient(circle at 50% 42%, #22211f 0, #121110 100%);
+  color: #4c4841;
   text-decoration: line-through;
   text-decoration-thickness: 2px;
-  text-decoration-color: var(--accent);
+  text-decoration-color: rgba(229, 62, 51, 0.8);
 }
 
-html[data-theme='workshop'] .tile.m-in {
-  background: var(--in-bg);
-  color: var(--in-ink);
-  border-color: var(--green);
+/* marked "in the word": the lamp is lit */
+html[data-theme='workshop'] .tile.m-in,
+html[data-theme='workshop'] .row.solved .tile {
+  background: radial-gradient(circle at 50% 45%, var(--lamp-hot) 0, var(--lamp) 48%, var(--lamp-deep) 100%);
+  color: #2a1a05;
   box-shadow:
-    inset 0 0 0 3px var(--in-bg),
-    inset 0 0 0 4px var(--green);
+    0 0 0 3px #0c0c0b,
+    0 0 18px 4px rgba(255, 190, 80, 0.5);
+  text-decoration: none;
 }
 
 html[data-theme='workshop'] .row.solved .tile {
-  background: var(--green);
-  border-color: var(--ink);
-  color: #fffdf6;
-  box-shadow:
-    inset 0 0 0 3px var(--green),
-    inset 0 0 0 4px #e9d49b;
-  text-decoration: none;
+  animation:
+    hop 0.5s both,
+    lamp-pulse 1.6s ease-in-out 0.6s 3;
+  animation-delay: calc(var(--i) * 90ms), calc(0.6s + var(--i) * 90ms);
+}
+
+@keyframes lamp-pulse {
+  50% {
+    box-shadow:
+      0 0 0 3px #0c0c0b,
+      0 0 30px 8px rgba(255, 190, 80, 0.75);
+  }
 }
 
 html[data-theme='workshop'] .row-n {
   font-family: var(--font-mono);
+  color: #6f6a5f;
 }
 
-/* ---------- dials: brass bezel, ivory face, red needle ---------- */
+/* ---------- rotor windows (overlap per guess) ---------- */
 
-html[data-theme='workshop'] .gauge,
-html[data-theme='workshop'] .row-dial:not(.blank),
+html[data-theme='workshop'] .row-dial,
 html[data-theme='workshop'] .mini-dial {
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html[data-theme='workshop'] .row-dial .dial,
+html[data-theme='workshop'] .mini-dial .dial {
+  display: none;
+}
+
+html[data-theme='workshop'] .rotor {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  height: 100%;
+}
+
+html[data-theme='workshop'] .rotor-wheel {
+  width: 26%;
+  height: 92%;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(255, 255, 255, 0.25) 45%, rgba(0, 0, 0, 0.6)),
+    repeating-linear-gradient(180deg, #c9c6be 0 2px, #57544e 2px 4px);
+  box-shadow: 0 0 0 1px #000;
+}
+
+html[data-theme='workshop'] .rotor-win {
+  position: relative;
+  flex: 1;
+  height: 66%;
+  overflow: hidden;
+  border-radius: 5px / 9px;
+  background: linear-gradient(180deg, #b9b19c, #f5eedc 30%, #f5eedc 70%, #b9b19c);
+  box-shadow:
+    0 0 0 2px #070707,
+    0 0 0 3.5px #8f8b83,
+    inset 0 3px 4px rgba(0, 0, 0, 0.55),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme='workshop'] .rotor-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(var(--n) * 100%);
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--v) / var(--n) * -100%));
+}
+
+html[data-theme='workshop'] .rotor-strip span {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-tile);
+  font-weight: 700;
+  font-size: calc(var(--tile, 2.6rem) * 0.42);
+  line-height: 1;
+  padding-top: 0.12em;
+  color: #15130f;
+}
+
+html[data-theme='workshop'] .row.reveal .rotor-strip {
+  animation: rotor-roll 0.9s cubic-bezier(0.25, 1.2, 0.4, 1) 0.25s both;
+}
+
+@keyframes rotor-roll {
+  from {
+    transform: translateY(0);
+  }
+}
+
+html[data-theme='workshop'] .row-dial.pending .rotor {
+  opacity: 0.35;
+}
+
+html[data-theme='workshop'] .row-dial.exact .rotor-win {
+  background: radial-gradient(ellipse at 50% 50%, var(--lamp-hot), var(--lamp) 60%, var(--lamp-deep));
+}
+
+html[data-theme='workshop'] .mini-dial {
+  width: 3rem;
+  height: 2.2rem;
+  --tile: 2.4rem;
+}
+
+/* ---------- brass instruments (HUD) ---------- */
+
+html[data-theme='workshop'] .gauge {
   background: var(--brass);
-  box-shadow: 0 0 0 1px #2a2215;
+  box-shadow:
+    0 0 0 1px #000,
+    0 3px 6px rgba(0, 0, 0, 0.6);
 }
 
 html[data-theme='workshop'] .dial .g-bezel {
@@ -288,13 +477,13 @@ html[data-theme='workshop'] .dial .g-bezel {
 }
 
 html[data-theme='workshop'] .dial .g-face {
-  fill: var(--dial-face);
-  stroke: #2a2215;
-  stroke-width: 0.8;
+  fill: #121110;
+  stroke: #000;
+  stroke-width: 1;
 }
 
 html[data-theme='workshop'] .dial .g-track {
-  stroke: #1c1a17;
+  stroke: #e9dfc4;
   stroke-width: 0.9;
 }
 
@@ -305,53 +494,46 @@ html[data-theme='workshop'] .dial .g-value {
 html[data-theme='workshop'] .dial .g-zone {
   stroke: var(--accent);
   stroke-width: 3.5;
-  opacity: 0.45;
+  opacity: 0.6;
 }
 
 html[data-theme='workshop'] .dial .g-ticks line {
-  stroke: #1c1a17;
+  stroke: #e9dfc4;
   stroke-width: 1.8;
 }
 
 html[data-theme='workshop'] .dial .g-ticks .g-mark {
   stroke: var(--accent);
-  stroke-width: 2.4;
+  stroke-width: 2.6;
 }
 
 html[data-theme='workshop'] .dial .g-needle path {
-  fill: var(--accent);
+  fill: var(--lamp);
 }
 
 html[data-theme='workshop'] .dial .g-needle .g-tail {
-  fill: #1c1a17;
+  fill: #e9dfc4;
 }
 
 html[data-theme='workshop'] .dial .g-hub {
-  fill: #1c1a17;
+  fill: #2b2a27;
   stroke: #c8a960;
-  stroke-width: 1;
+  stroke-width: 1.2;
 }
 
 html[data-theme='workshop'] .dial .g-text {
-  fill: #1c1a17;
+  fill: #e9dfc4;
   font-family: var(--font-tile);
   font-size: 15px;
-}
-
-html[data-theme='workshop'] .dial-row .g-text {
-  font-size: 24px;
 }
 
 html[data-theme='workshop'] .dial-clock .g-text {
   font-size: 13px;
 }
 
-html[data-theme='workshop'] .row-dial.pending {
-  opacity: 0.35;
-}
-
-html[data-theme='workshop'] .row-dial.exact .g-face {
-  fill: #e2f0d8;
+html[data-theme='workshop'] .gauge-val {
+  font-family: var(--font-tile);
+  letter-spacing: 0.04em;
 }
 
 html[data-theme='workshop'] .gauges.thinking #g-right {
@@ -364,67 +546,15 @@ html[data-theme='workshop'] .gauges.thinking #g-right {
   }
 }
 
-/* ---------- token: a small brass lozenge ---------- */
-
 html[data-theme='workshop'] .token-gem {
   background: var(--brass);
-  box-shadow: 0 0 0 1px #2a2215;
+  box-shadow: 0 0 0 1px #000;
 }
 
 html[data-theme='workshop'] .token-chip {
   font-family: var(--font-tile);
   font-size: 1.05rem;
-}
-
-/* ---------- panels and sheets ---------- */
-
-html[data-theme='workshop'] .side {
-  background: var(--bg-2);
-  border-top: 1.5px solid var(--ink);
-  padding-top: 0.9rem;
-}
-
-html[data-theme='workshop'] .panel-head h2 {
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: 1rem;
-}
-
-html[data-theme='workshop'] .panel-sec + .panel-sec {
-  border-top: 1px solid var(--line-soft);
-}
-
-html[data-theme='workshop'] .mark-chip {
-  background: var(--paper);
-  border: 1px solid var(--line-soft);
   color: var(--ink);
-  font-family: var(--font-tile);
-  padding-top: 0.12em;
-}
-
-html[data-theme='workshop'] .mark-chip.m-out {
-  background: var(--out-bg);
-  color: var(--ink-2);
-  text-decoration-color: var(--accent);
-}
-
-html[data-theme='workshop'] .mark-chip.m-in {
-  background: var(--in-bg);
-  color: var(--in-ink);
-  border-color: var(--green);
-}
-
-html[data-theme='workshop'] .mini-rows li + li {
-  border-top: 1px dotted var(--line-soft);
-}
-
-html[data-theme='workshop'] .mini-rows li.solved .mini-word {
-  color: var(--green);
-}
-
-html[data-theme='workshop'] .secret {
-  font-family: var(--font-mono);
-  letter-spacing: 0.25em;
 }
 
 /* ---------- controls ---------- */
@@ -437,6 +567,7 @@ html[data-theme='workshop'] .seg {
 
 html[data-theme='workshop'] .btn {
   background: transparent;
+  color: var(--ink);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.78rem;
@@ -445,7 +576,7 @@ html[data-theme='workshop'] .btn {
 
 html[data-theme='workshop'] .btn.primary {
   background: var(--ink);
-  color: var(--bg);
+  color: var(--ink-inv);
 }
 
 html[data-theme='workshop'] .btn.big {
@@ -455,6 +586,7 @@ html[data-theme='workshop'] .btn.big {
 html[data-theme='workshop'] .seg-btn {
   background: none;
   border: 0;
+  color: var(--ink);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-size: 0.72rem;
@@ -467,7 +599,7 @@ html[data-theme='workshop'] .seg-btn + .seg-btn {
 
 html[data-theme='workshop'] .seg-btn.on {
   background: var(--ink);
-  color: var(--bg);
+  color: var(--ink-inv);
 }
 
 html[data-theme='workshop'] .switch {
@@ -480,103 +612,115 @@ html[data-theme='workshop'] .switch span {
 }
 
 html[data-theme='workshop'] .switch.on span {
-  background: var(--green);
+  background: var(--lamp-deep);
+  box-shadow: 0 0 8px rgba(255, 190, 80, 0.6);
 }
 
 html[data-theme='workshop'] .field {
-  border-color: var(--ink);
+  border: 1.5px solid var(--ink-2);
   border-radius: 0;
+  background: var(--field-bg);
+  color: var(--ink);
 }
 
-html[data-theme='workshop'] .mode-card {
-  position: relative;
-  background: var(--paper);
-  border: 1.5px solid var(--ink);
-  border-radius: 0;
+html[data-theme='workshop'] .link-btn {
+  color: var(--ink-2);
 }
 
-html[data-theme='workshop'] .mode-card.on {
-  background: var(--ink);
-  color: var(--bg);
-  box-shadow:
-    inset 0 0 0 3px var(--ink),
-    inset 0 0 0 4px var(--gold);
-}
+/* ---------- codebook sheets (notes, opponent, modals) ---------- */
 
-html[data-theme='workshop'] .mode-card.on .mode-desc {
-  color: var(--bg);
-  opacity: 0.75;
-}
-
-html[data-theme='workshop'] .mode-card.on::after {
-  content: '';
-  position: absolute;
-  top: 7px;
-  right: 7px;
-  width: 7px;
-  height: 7px;
-  background: var(--accent);
-}
-
-html[data-theme='workshop'] .mode-title {
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.88rem;
-}
-
-/* ---------- title, stage, modal frames ---------- */
-
-html[data-theme='workshop'] .title-screen {
-  background-color: var(--bg);
+html[data-theme='workshop'] .side,
+html[data-theme='workshop'] .modal {
+  color: var(--ink);
+  background-color: var(--paper);
   background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 28px 28px;
+    repeating-linear-gradient(180deg, transparent 0 27px, var(--paper-line) 27px 28px),
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.35), transparent 60%),
+    radial-gradient(ellipse at 80% 90%, rgba(120, 80, 30, 0.12), transparent 55%);
 }
 
-html[data-theme='workshop'] .title-card,
-html[data-theme='workshop'] .stage-card {
-  background: var(--bg-2);
-  border: 1.5px solid var(--ink);
-  box-shadow:
-    inset 0 0 0 8px var(--bg-2),
-    inset 0 0 0 9px var(--gold);
-  padding-top: 2rem;
-  padding-bottom: 2rem;
+html[data-theme='workshop'] .side {
+  border-top: 2px solid #000;
+  padding-top: 0.9rem;
 }
 
-html[data-theme='workshop'] .title-sub {
-  letter-spacing: 0.04em;
+html[data-theme='workshop'] .panel-head h2 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 1rem;
 }
 
-html[data-theme='workshop'] .orn-rule line,
-html[data-theme='workshop'] .orn-rule rect {
-  stroke: var(--ink);
-  stroke-width: 1.2;
-  fill: none;
+html[data-theme='workshop'] .panel-sec + .panel-sec {
+  border-top: 1px solid var(--line-soft);
 }
 
-html[data-theme='workshop'] .orn-rule .o-fill,
-html[data-theme='workshop'] .orn-leaves .o-fill {
-  fill: var(--accent);
-  stroke: none;
+html[data-theme='workshop'] .test-result.good,
+html[data-theme='workshop'] .outcome-win {
+  color: #3f7a2e;
 }
 
-html[data-theme='workshop'] .orn-leaves .o-stroke path {
-  fill: none;
-  stroke: var(--gold);
-  stroke-width: 1.4;
+/* letter marks as a wooden slide-cipher strip */
+html[data-theme='workshop'] .marks {
+  gap: 0;
+  padding: 0.3rem 0.25rem;
+  background-color: #e2c79b;
+  background-image: var(--grain);
+  background-size: 600px 120px;
+  border: 1px solid #5a4326;
 }
 
-html[data-theme='workshop'] .orn-leaves rect {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1;
+html[data-theme='workshop'] .mark-chip {
+  height: 1.8rem;
+  background: none;
+  border: 0;
+  border-right: 1px solid rgba(60, 40, 15, 0.45);
+  color: #1d150b;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+html[data-theme='workshop'] .mark-chip:nth-child(13n) {
+  border-right: 0;
+}
+
+html[data-theme='workshop'] .mark-chip:nth-child(n + 14) {
+  border-top: 1px solid rgba(60, 40, 15, 0.45);
+}
+
+html[data-theme='workshop'] .mark-chip.m-out {
+  color: rgba(29, 21, 11, 0.4);
+  text-decoration-color: var(--accent);
+}
+
+html[data-theme='workshop'] .mark-chip.m-in {
+  background: radial-gradient(circle, var(--lamp-hot), var(--lamp) 70%);
+}
+
+/* help text's inline chips sit on paper, not the strip */
+html[data-theme='workshop'] .modal .mark-chip {
+  display: inline-grid;
+  min-width: 1.6rem;
+  border: 1px solid rgba(60, 40, 15, 0.45);
+}
+
+html[data-theme='workshop'] .mini-rows li + li {
+  border-top: 1px dotted var(--line-soft);
+}
+
+html[data-theme='workshop'] .mini-rows li.solved .mini-word {
+  color: #8a5a10;
+}
+
+html[data-theme='workshop'] .secret,
+html[data-theme='workshop'] .reveal-word {
+  font-family: var(--font-mono);
+  letter-spacing: 0.25em;
 }
 
 html[data-theme='workshop'] .modal {
-  background: var(--bg-2);
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid #000;
   border-bottom: 0;
   padding-top: 1.8rem;
 }
@@ -589,54 +733,197 @@ html[data-theme='workshop'] .lobby > p {
 }
 
 html[data-theme='workshop'] .example {
-  background: var(--paper);
-  border-left: 3px solid var(--gold);
+  background: rgba(255, 255, 255, 0.4);
+  border-left: 3px solid var(--lamp-deep);
 }
 
-html[data-theme='workshop'] .reveal-word {
-  font-family: var(--font-mono);
-  letter-spacing: 0.22em;
+/* ---------- title screen: the open machine ---------- */
+
+html[data-theme='workshop'] .title-card,
+html[data-theme='workshop'] .stage-card {
+  position: relative;
+  color: var(--ink);
+  background-color: var(--plate);
+  background-image:
+    radial-gradient(circle at 14px 14px, #dcd8cf 0 2.2px, #45433f 3px, transparent 3.6px),
+    radial-gradient(circle at calc(100% - 14px) 14px, #dcd8cf 0 2.2px, #45433f 3px, transparent 3.6px),
+    radial-gradient(circle at 14px calc(100% - 14px), #dcd8cf 0 2.2px, #45433f 3px, transparent 3.6px),
+    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), #dcd8cf 0 2.2px, #45433f 3px, transparent 3.6px),
+    var(--crinkle);
+  border: 2px solid #000;
+  box-shadow:
+    0 0 0 6px var(--oak-dark),
+    0 12px 30px rgba(0, 0, 0, 0.45);
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+html[data-theme='workshop'] .stage-card {
+  --ink: #ece2c8;
+  --ink-2: #a69c86;
+  --ink-inv: #151412;
+  --field-bg: #0f0e0d;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* JOTTO spelled out on lamps that light one by one */
+html[data-theme='workshop'] .title-key {
+  width: 3.3rem;
+  height: 3.3rem;
+  border-radius: 50%;
+  font-family: var(--font-tile);
+  padding-top: 0.12em;
+  color: #57534a;
+  background: radial-gradient(circle at 50% 42%, #33312d 0, #1a1917 70%, #0e0d0c 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.85),
+    0 0 0 3px #0c0c0b,
+    0 0 0 4px rgba(255, 255, 255, 0.08);
+  animation: lamp-on 0.5s ease both;
+  animation-delay: calc(0.35s + var(--i) * 0.28s);
+}
+
+@keyframes lamp-on {
+  0%,
+  60% {
+    background: radial-gradient(circle at 50% 42%, #33312d 0, #1a1917 70%, #0e0d0c 100%);
+    color: #57534a;
+  }
+  70% {
+    background: radial-gradient(circle at 50% 45%, #fffdf2 0, var(--lamp) 50%, var(--lamp-deep) 100%);
+  }
+  80% {
+    background: radial-gradient(circle at 50% 42%, #3a3732 0, #1a1917 70%, #0e0d0c 100%);
+  }
+  100% {
+    background: radial-gradient(circle at 50% 45%, var(--lamp-hot) 0, var(--lamp) 48%, var(--lamp-deep) 100%);
+    color: #2a1a05;
+    box-shadow:
+      0 0 0 3px #0c0c0b,
+      0 0 20px 4px rgba(255, 190, 80, 0.5);
+  }
+}
+
+html[data-theme='workshop'] .title-sub {
+  color: var(--ink-2);
+  letter-spacing: 0.04em;
+}
+
+html[data-theme='workshop'] .mode-card {
+  position: relative;
+  background: #121110;
+  color: var(--ink);
+  border: 1px solid #000;
+  border-radius: 0;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 0 0 2px #2d2c29;
+}
+
+html[data-theme='workshop'] .mode-card::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2a2926;
+  box-shadow: inset 0 1px 2px #000;
+}
+
+html[data-theme='workshop'] .mode-card.on {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 207, 107, 0.4),
+    0 0 0 2px var(--lamp-deep);
+}
+
+html[data-theme='workshop'] .mode-card.on::after {
+  background: radial-gradient(circle, var(--lamp-hot), var(--lamp) 60%, var(--lamp-deep));
+  box-shadow: 0 0 10px 2px rgba(255, 190, 80, 0.7);
+}
+
+html[data-theme='workshop'] .mode-title {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.88rem;
+}
+
+html[data-theme='workshop'] .orn-rule line,
+html[data-theme='workshop'] .orn-rule rect {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  fill: none;
+  opacity: 0.7;
+}
+
+html[data-theme='workshop'] .orn-rule .o-fill,
+html[data-theme='workshop'] .orn-leaves .o-fill {
+  fill: var(--accent);
+  stroke: none;
+  opacity: 1;
+}
+
+html[data-theme='workshop'] .orn-leaves .o-stroke path {
+  fill: none;
+  stroke: #c8a960;
+  stroke-width: 1.4;
+}
+
+html[data-theme='workshop'] .orn-leaves rect {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+html[data-theme='workshop'] .room-code span {
+  width: 3.3rem;
+  height: 3.3rem;
+  padding-top: 0.12em;
+}
+
+html[data-theme='workshop'] .pulse span {
+  border-radius: 50%;
+  background: var(--lamp);
+  box-shadow: 0 0 8px rgba(255, 190, 80, 0.7);
 }
 
 html[data-theme='workshop'] .eyebrow {
   font-family: var(--font-tile);
 }
 
-/* ---------- toast ---------- */
+/* ---------- toast: a lit indicator label ---------- */
 
 html[data-theme='workshop'] .toast {
-  background: var(--ink);
-  color: var(--bg);
-  border: 1px solid var(--gold);
+  background: #121110;
+  color: var(--ink);
+  border: 1px solid #000;
+  box-shadow: 0 0 0 2px #45433f;
+  padding: 0.65rem 1rem 0.55rem 2rem;
   letter-spacing: 0.03em;
-  padding-top: 0.7rem;
+  background-image: radial-gradient(circle at 0.95rem 50%, var(--lamp-hot) 0, var(--lamp) 3px, var(--lamp-deep) 5px, transparent 6px);
 }
 
 html[data-theme='workshop'] .toast.error {
-  border-left: 6px solid var(--accent);
+  background-image: radial-gradient(circle at 0.95rem 50%, #ffd0c9 0, var(--accent) 3.5px, #8a1a12 5px, transparent 6px);
 }
 
-html[data-theme='workshop'] .toast.good {
-  border-left: 6px solid var(--green);
-}
-
-/* ---------- wide screens: panels as framed columns ---------- */
+/* ---------- wide screens ---------- */
 
 @media (min-width: 900px) {
   html[data-theme='workshop'] #notes,
   html[data-theme='workshop'].has-side #opponent {
-    border: 1.5px solid var(--ink);
-    box-shadow:
-      inset 0 0 0 5px var(--bg-2),
-      inset 0 0 0 6px var(--gold);
+    border: 1px solid #000;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
     padding: 1rem 1.1rem;
-    margin: 0.3rem 0 0.6rem;
+    margin: 0.6rem 0.6rem 0.8rem;
+    transform: rotate(0.4deg);
+  }
+  html[data-theme='workshop'].has-side #opponent {
+    transform: rotate(-0.5deg);
   }
   html[data-theme='workshop'] .modal {
-    border-bottom: 1.5px solid var(--ink);
-    box-shadow:
-      inset 0 0 0 8px var(--bg-2),
-      inset 0 0 0 9px var(--gold);
+    border-bottom: 1.5px solid #000;
     padding: 2rem 1.8rem 1.6rem;
   }
 }

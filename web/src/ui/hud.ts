@@ -19,13 +19,13 @@ const SOLO_CLOCK_MAX = 150; // seconds; the speed bonus runs out here
 function modeLabel(s: State): string {
   switch (s.mode) {
     case 'solo':
-      return `Solo · ${s.length} letters`;
+      return `Solo<span class="pill-extra"> · ${s.length} letters</span>`;
     case 'cpu':
-      return `vs CPU · ${s.length} letters`;
+      return `vs CPU<span class="pill-extra"> · ${s.length} letters</span>`;
     case 'local':
-      return s.screen === 'game' ? `${esc(activeBoard().name)}'s turn` : `Pass & play · ${s.length}`;
+      return s.screen === 'game' ? `${esc(activeBoard().name)}'s turn` : `Pass &amp; play<span class="pill-extra"> · ${s.length}</span>`;
     case 'online':
-      return s.online ? `Room ${esc(s.online.code)} · ${s.length}` : 'Online';
+      return s.online ? `Room ${esc(s.online.code)}<span class="pill-extra"> · ${s.length}</span>` : 'Online';
   }
 }
 

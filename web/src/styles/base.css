@@ -1391,3 +1391,14 @@ body:not([data-sheet]) .scrim {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Rotor windows are drawn only by themes that want them (Workshop). */
+.rotor {
+  display: none;
+}
+
+@media (max-width: 420px) {
+  .pill-extra {
+    display: none;
+  }
+}
