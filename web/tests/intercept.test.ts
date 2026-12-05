@@ -11,11 +11,11 @@ import {
 } from '../src/intercept/engine.js';
 
 describe('intercept engine', () => {
-  it('numbers days from Dec 5, 2026', () => {
-    expect(dailyNumber(new Date(2026, 11, 5, 9))).toBe(1);
-    expect(dailyNumber(new Date(2026, 11, 5, 23, 59))).toBe(1);
-    expect(dailyNumber(new Date(2026, 11, 6, 0, 1))).toBe(2);
-    expect(dailyNumber(new Date(2027, 0, 1))).toBe(28);
+  it('numbers days from Dec 4, 2026 (launch day)', () => {
+    expect(dailyNumber(new Date(2026, 11, 4, 23, 30))).toBe(1);
+    expect(dailyNumber(new Date(2026, 11, 5, 0, 1))).toBe(2);
+    expect(dailyNumber(new Date(2026, 11, 5, 23, 59))).toBe(2);
+    expect(dailyNumber(new Date(2027, 0, 1))).toBe(29);
   });
 
   it('never enciphers a letter to itself', () => {

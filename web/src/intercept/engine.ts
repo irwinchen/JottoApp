@@ -3,8 +3,8 @@
 // reflector), no letter ever enciphers to itself.
 import { PHRASES } from './phrases.js';
 
-/** Puzzle #1 is December 5, 2026 (local date). */
-const EPOCH_UTC = Date.UTC(2026, 11, 5);
+/** Puzzle No. 1 is December 4, 2026 (local date), the day Intercept launched. */
+const EPOCH_UTC = Date.UTC(2026, 11, 4);
 /** Bump if PHRASES changes, so the daily order reshuffles predictably. */
 const PHRASE_SET_VERSION = 1;
 const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
