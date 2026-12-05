@@ -4,7 +4,7 @@ import './styles/workshop.css';
 import './styles/modern.css';
 import { audio } from './core/audio.js';
 import { loadOnline } from './core/storage.js';
-import { closeSheet, hooks, key, resumeOnline, setLobbyCode, setMode, start } from './state/game.js';
+import { closeSheet, hooks, joinRoom, key, resumeOnline, setLobbyCode, setMode, start } from './state/game.js';
 import { emit, state, subscribe, type State } from './state/store.js';
 import { BoardView } from './ui/board.js';
 import { $ } from './ui/dom.js';
@@ -99,6 +99,9 @@ if (roomParam && saved && saved.code === roomParam.toUpperCase()) {
   setMode('online');
   start();
   setLobbyCode(roomParam);
+  // A room link means "join this room": do it right away. If it fails (full,
+  // expired), the lobby shows the error with the code still filled in.
+  void joinRoom();
 }
 if (roomParam) history.replaceState(null, '', location.pathname);
 
