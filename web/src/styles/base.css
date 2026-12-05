@@ -1593,3 +1593,96 @@ body:not([data-sheet]) .scrim {
     transform: scale(0.97) rotate(3deg);
   }
 }
+
+/* ---------- the 9th guess, bought with a token ---------- */
+
+.row.extra-hint {
+  grid-template-columns: 1.1rem auto;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-top: calc(var(--tile) * 0.06);
+  text-align: left;
+}
+
+.hint-text {
+  width: calc(var(--len) * var(--tile) * 1.12 - var(--tile) * 0.12);
+  min-height: calc(var(--tile) * 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  color: var(--ink-2);
+  border: 1.5px dashed var(--line-soft, var(--line));
+}
+
+.hint-text .token-gem,
+.offer-btn .token-gem {
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: 0 0.1rem;
+}
+
+.row.offer .tiles {
+  position: relative;
+}
+
+.tile.locked {
+  opacity: 0.45;
+  border-style: dashed !important;
+}
+
+.offer-btn {
+  position: absolute;
+  inset: 10% -3%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  animation: offer-pulse 1.6s ease-in-out infinite;
+}
+
+.offer-main {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.offer-sub {
+  font-size: 0.7rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.row-n .row-gem {
+  display: block;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin: 0.2rem 0 0 auto;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.token-chip.spent {
+  animation: token-spent 0.7s ease;
+}
+
+@keyframes offer-pulse {
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes token-spent {
+  20% {
+    transform: scale(1.35) rotate(-8deg);
+  }
+  45% {
+    transform: scale(0.9) rotate(5deg);
+  }
+}

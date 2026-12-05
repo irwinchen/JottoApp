@@ -1292,3 +1292,46 @@ html[data-theme='workshop'] .oa-hot .oa-note {
 html[data-theme='workshop'] .oa-danger .oa-note {
   color: #ff8a80;
 }
+
+/* ---------- 9th guess: brass unlock plate over dark lamps ---------- */
+
+html[data-theme='workshop'] .hint-text {
+  color: #a69c86;
+  border-color: rgba(201, 165, 94, 0.35);
+  border-radius: 999px;
+  font-family: var(--font-tile);
+  letter-spacing: 0.04em;
+  padding-top: 0.12em;
+}
+
+html[data-theme='workshop'] .tile.locked {
+  opacity: 0.55;
+  border: 1.5px dashed rgba(255, 207, 107, 0.5) !important;
+}
+
+html[data-theme='workshop'] .offer-btn {
+  color: #1c1a17;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(0, 0, 0, 0.12)),
+    var(--brass);
+  border: 1px solid #2a2215;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 2px #000,
+    0 0 18px 3px rgba(255, 190, 80, 0.45);
+  font-family: var(--font-tile);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.82rem;
+  padding-top: 0.15em;
+}
+
+html[data-theme='workshop'] .offer-btn .token-gem {
+  background: #1c1a17;
+  box-shadow: none;
+}
+
+html[data-theme='workshop'] .row-n .row-gem {
+  background: var(--brass);
+  box-shadow: 0 0 0 1px #000;
+}

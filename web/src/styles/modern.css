@@ -10,35 +10,46 @@ html[data-theme='modern'] {
   --font-body: 'Literata', Georgia, serif;
   --font-mono: 'Sono', ui-monospace, monospace;
 
-  --bg: #ffffff;
-  --bg-2: #ffffff;
-  --ink: #121213;
+  /* Deliberately not Wordle's green/yellow/gray: in Jotto a mark means
+     "in the word" with no position, so it gets blue; solved goes ink. */
+  --green: #3b6db4; /* base 'good' signals (Fits every clue, win) read blue here */
+  --in-bg: #3b6db4;
+  --in-ink: #ffffff;
+  --out-ink: #b3ac9f;
+  --solved-bg: var(--ink);
+  --solved-ink: var(--bg);
+  --bg: #faf8f3;
+  --bg-2: #faf8f3;
+  --ink: #1d1b18;
   --ink-2: #6e7173;
-  --line: #d3d6da;
-  --line-strong: #878a8c;
+  --line: #dcd6ca;
+  --line-strong: #8f887b;
   --field-bg: #ffffff;
-  --key-bg: #d3d6da;
-  --key-bg-down: #b9bcc0;
-  --past-bg: #f2f2f3;
-  --out-bg: #787c7e;
-  --fx-1: #549e44;
-  --fx-2: #3b6db4;
-  --fx-3: #e53e33;
-  --fx-4: #c9b458;
+  --key-bg: #e5e0d5;
+  --key-bg-down: #cfc8ba;
+  --past-bg: #efebe2;
+  --out-bg: #f4f1ea;
+  --fx-1: #3b6db4;
+  --fx-2: #e53e33;
+  --fx-3: #1d1b18;
+  --fx-4: #8fb0de;
 }
 
 html[data-theme='modern'][data-scheme='dark'] {
-  --bg: #121213;
+  --bg: #16171a;
   --bg-2: #18181a;
-  --ink: #f8f8f8;
+  --ink: #f2efe8;
+  --in-bg: #5b8cd6;
+  --green: #5b8cd6;
+  --out-ink: #5e5c58;
   --ink-2: #9a9c9e;
-  --line: #3a3a3c;
-  --line-strong: #565758;
+  --line: #34363b;
+  --line-strong: #5a5d63;
   --field-bg: #18181a;
-  --key-bg: #818384;
-  --key-bg-down: #6a6c6d;
-  --past-bg: #232325;
-  --out-bg: #3a3a3c;
+  --key-bg: #3c3f46;
+  --key-bg-down: #4c5058;
+  --past-bg: #24262b;
+  --out-bg: #1b1c20;
 }
 
 /* ---------- top bar ---------- */
@@ -97,14 +108,22 @@ html[data-theme='modern'] .key.down .cap {
   background: var(--key-bg-down);
 }
 
+/* ruled out: faded and struck through, not a solid gray tile */
 html[data-theme='modern'] .key.mark-out .cap {
   background: var(--out-bg);
-  color: #ffffff;
+  color: var(--out-ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+html[data-theme='modern'] .key.mark-out .cap-l {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
 }
 
 html[data-theme='modern'] .key.mark-in .cap {
-  background: var(--green);
-  color: #ffffff;
+  background: var(--in-bg);
+  color: var(--in-ink);
 }
 
 html[data-theme='modern'] .keyboard.mark-mode .cap {
@@ -131,17 +150,22 @@ html[data-theme='modern'] .tile.filled {
 
 html[data-theme='modern'] .tile.m-out {
   background: var(--out-bg);
-  color: #ffffff;
+  color: var(--out-ink);
+  border-color: var(--line);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
 }
 
 html[data-theme='modern'] .tile.m-in {
-  background: var(--green);
-  color: #ffffff;
+  background: var(--in-bg);
+  color: var(--in-ink);
 }
 
 html[data-theme='modern'] .row.solved .tile {
-  background: var(--green);
-  color: #ffffff;
+  background: var(--solved-bg);
+  color: var(--solved-ink);
+  text-decoration: none;
 }
 
 @keyframes pop {
@@ -199,7 +223,7 @@ html[data-theme='modern'] .dial-clock .g-ticks line {
 }
 
 html[data-theme='modern'] .row-dial.exact .g-value {
-  stroke: var(--green);
+  stroke: var(--accent);
 }
 
 html[data-theme='modern'] .row-dial.pending {
@@ -253,12 +277,14 @@ html[data-theme='modern'][data-scheme='dark'] .mark-chip {
 
 html[data-theme='modern'] .mark-chip.m-out {
   background: var(--out-bg);
-  color: #ffffff;
+  color: var(--out-ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+  text-decoration-color: var(--accent);
 }
 
 html[data-theme='modern'] .mark-chip.m-in {
-  background: var(--green);
-  color: #ffffff;
+  background: var(--in-bg);
+  color: var(--in-ink);
 }
 
 html[data-theme='modern'] .mini-rows li + li {
@@ -318,7 +344,7 @@ html[data-theme='modern'] .switch span {
 }
 
 html[data-theme='modern'] .switch.on {
-  background: var(--green);
+  background: var(--in-bg);
 }
 
 html[data-theme='modern'] .field {
@@ -344,16 +370,21 @@ html[data-theme='modern'] .title-key {
   color: var(--ink);
 }
 
-html[data-theme='modern'] .title-key:nth-child(1),
-html[data-theme='modern'] .title-key:nth-child(5) {
-  background: var(--green);
-  border-color: var(--green);
-  color: #ffffff;
+html[data-theme='modern'] .title-key:nth-child(1) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
 
 html[data-theme='modern'] .title-key:nth-child(3) {
-  background: var(--out-bg);
-  border-color: var(--out-bg);
+  background: var(--in-bg);
+  border-color: var(--in-bg);
+  color: #ffffff;
+}
+
+html[data-theme='modern'] .title-key:nth-child(5) {
+  background: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
 }
 
@@ -448,11 +479,11 @@ html[data-theme='modern'] .oa-lamp {
 }
 
 html[data-theme='modern'] .oa-hot {
-  border-top-color: #e5a033;
+  border-top-color: #d9762b;
 }
 
 html[data-theme='modern'] .oa-hot .oa-lamp {
-  background: #e5a033;
+  background: #d9762b;
 }
 
 html[data-theme='modern'] .oa-danger {
@@ -476,4 +507,26 @@ html[data-theme='modern'] .oa-l {
   font-family: var(--font-tile);
   font-size: 1.2rem;
   background: var(--past-bg);
+}
+
+/* ---------- 9th guess ---------- */
+
+html[data-theme='modern'] .hint-text {
+  border-color: var(--line-strong);
+  border-radius: 6px;
+}
+
+html[data-theme='modern'] .tile.locked {
+  border-color: var(--line-strong) !important;
+}
+
+html[data-theme='modern'] .offer-btn {
+  color: var(--bg);
+  background: var(--ink);
+  border: 0;
+  border-radius: 10px;
+}
+
+html[data-theme='modern'] .offer-btn .token-gem {
+  background: var(--bg);
 }

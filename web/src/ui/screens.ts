@@ -360,7 +360,7 @@ export class Sheets {
       <p><strong>vs CPU</strong> and <strong>Pass &amp; play</strong>: each side picks a word for the other. Fewer guesses wins. If the first player solves it, the second gets an equalizing turn.</p>
       <p><strong>Online</strong>: share a 4-letter room code. Play live or come back later. The server holds both words, so nobody can peek.</p>
       <h3>Tokens</h3>
-      <p>Win fast to earn tokens. When you run out of guesses, spend one for a 9th try.</p>
+      <p>Win fast to earn tokens (the ◆ count at the top). When your 8th guess misses, a locked 9th row appears under your board: tap <strong>Unlock for 1 token</strong> to open it. Not available online, where both players always get 8.</p>
       <p class="muted small">Keyboard: type letters, Enter to submit, Backspace to delete, Esc to close panels.</p>`;
   }
 

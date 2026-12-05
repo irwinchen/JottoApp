@@ -68,6 +68,7 @@ export class TopBar {
 }
 
 export class GaugeStrip {
+  private lastTokens = Number.POSITIVE_INFINITY;
   private left: Gauge;
   private right: Gauge;
   private sig = '';
@@ -134,6 +135,13 @@ export class GaugeStrip {
     }
     this.root.classList.toggle('thinking', s.cpuThinking);
     this.root.querySelector('#token-n')!.textContent = String(s.stats.tokens);
+    if (s.stats.tokens < this.lastTokens) {
+      const chip = this.root.querySelector<HTMLElement>('.token-chip')!;
+      chip.classList.remove('spent');
+      void chip.offsetWidth;
+      chip.classList.add('spent');
+    }
+    this.lastTokens = s.stats.tokens;
   }
 }
 
@@ -221,9 +229,8 @@ export class ActionBar {
       this.view = 'offer';
       patch(
         this.root,
-        `<p class="bar-msg">Out of guesses. Buy a 9th?</p>
-        <div class="bar-btns"><button type="button" class="btn ghost small" data-act="decline">No</button>
-        <button type="button" class="btn primary small" data-act="spend">Spend 1 token</button></div>`,
+        `<p class="bar-msg">Out of guesses. Unlock row 9 above, or:</p>
+        <div class="bar-btns"><button type="button" class="btn ghost small" data-act="decline">End game</button></div>`,
       );
       return;
     }
@@ -257,7 +264,17 @@ export class ActionBar {
     else if (s.busy && s.mode === 'online') msg = 'Sending…';
     else if (b.finished && s.mode === 'online') msg = `Waiting for ${s.boards[1].name} to finish`;
     else if (b.guesses.length === 0) msg = s.markMode ? 'Tap letters to mark them' : 'Type a word, then Enter';
-    else msg = s.markMode ? 'Mark mode: tap to cycle ✕ / ✓' : 'Long-press a key to mark it';
+    else if (s.markMode) msg = 'Mark mode: tap to cycle ✕ / ✓';
+    else {
+      const left = maxGuesses(b) - b.guesses.length;
+      const canBuy = s.mode !== 'online' && !b.extra && s.stats.tokens > 0;
+      msg =
+        canBuy && left <= 2
+          ? `${left} left · a 9th costs 1 ◆ token`
+          : left <= 2
+            ? `${left} guess${left > 1 ? 'es' : ''} left`
+            : 'Long-press a key to mark it';
+    }
     const msgEl = this.root.querySelector<HTMLElement>('#bar-msg')!;
     if (msgEl.textContent !== msg) msgEl.textContent = msg;
 
