@@ -137,12 +137,74 @@ export class GaugeStrip {
   }
 }
 
+/** Point on a circle, angle in degrees clockwise from 12 o'clock. */
+function polar(cx: number, cy: number, r: number, deg: number): [number, number] {
+  const a = (deg * Math.PI) / 180;
+  return [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+}
+
+const ROTARY_ANGLE = 36; // pointer swing either side of straight up
+
+/**
+ * Enigma-style rotary selector: a curved enamel plate lettered TYPE and MARK,
+ * a bakelite pointer knob, and a lamp at each end that lights for the active
+ * setting. Drawn once; switching only turns the knob and swaps the lamps.
+ */
+function rotarySvg(): string {
+  const cx = 80;
+  const cy = 62;
+  const f = (n: number) => n.toFixed(2);
+  const span = 64; // plate runs from -64° to +64°
+  const [ox1, oy1] = polar(cx, cy, 52, -span);
+  const [ox2, oy2] = polar(cx, cy, 52, span);
+  const [ix1, iy1] = polar(cx, cy, 34, -span);
+  const [ix2, iy2] = polar(cx, cy, 34, span);
+  const band = `M${f(ox1)} ${f(oy1)}A52 52 0 0 1 ${f(ox2)} ${f(oy2)}L${f(ix2)} ${f(iy2)}A34 34 0 0 0 ${f(ix1)} ${f(iy1)}Z`;
+  const [tx1, ty1] = polar(cx, cy, 44.5, -span);
+  const [tx2, ty2] = polar(cx, cy, 44.5, span);
+  // put each word right over the pointer's stop
+  const at = (deg: number) => `${(((deg + span) / (2 * span)) * 100).toFixed(1)}%`;
+  const textPath = `M${f(tx1)} ${f(ty1)}A44.5 44.5 0 0 1 ${f(tx2)} ${f(ty2)}`;
+  const tick = (deg: number) => {
+    const [a, b] = polar(cx, cy, 34.5, deg);
+    const [c, d] = polar(cx, cy, 39, deg);
+    return `<line class="rot-tick" x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}"/>`;
+  };
+  const [sx, sy] = polar(cx, cy, 44.5, 0);
+  const [lx1, ly1] = polar(cx, cy, 43, -76);
+  const [lx2, ly2] = polar(cx, cy, 43, 76);
+  return `<svg class="rotary-svg" viewBox="0 0 160 74" aria-hidden="true">
+    <path id="rot-band" class="rot-band" d="${band}"/>
+    <path id="rot-text-path" d="${textPath}" fill="none"/>
+    <text class="rot-label"><textPath href="#rot-text-path" startOffset="${at(-ROTARY_ANGLE)}" text-anchor="middle">TYPE</textPath></text>
+    <text class="rot-label"><textPath href="#rot-text-path" startOffset="${at(ROTARY_ANGLE)}" text-anchor="middle">MARK</textPath></text>
+    ${tick(-ROTARY_ANGLE)}${tick(ROTARY_ANGLE)}
+    <g class="rot-screw"><circle cx="${f(sx)}" cy="${f(sy)}" r="2.6"/><line x1="${f(sx - 1.8)}" y1="${f(sy + 0.6)}" x2="${f(sx + 1.8)}" y2="${f(sy - 0.6)}"/></g>
+    <circle class="rot-lamp rot-lamp-type" cx="${f(lx1)}" cy="${f(ly1)}" r="4.2"/>
+    <circle class="rot-lamp rot-lamp-mark" cx="${f(lx2)}" cy="${f(ly2)}" r="4.2"/>
+    <g class="rot-knob">
+      <path class="rot-pointer" d="M${cx - 7} ${cy} L${cx - 2.2} ${cy - 29} Q${cx} ${cy - 31.5} ${cx + 2.2} ${cy - 29} L${cx + 7} ${cy} Z"/>
+      <path class="rot-facet" d="M${cx} ${cy - 2} L${cx} ${cy - 28}"/>
+      <circle class="rot-hub" cx="${cx}" cy="${cy}" r="10"/>
+      <circle class="rot-rivet" cx="${cx}" cy="${cy - 1}" r="2.4"/>
+    </g>
+  </svg>`;
+}
+
 export class ActionBar {
+  private view: 'normal' | 'offer' | 'over' | null = null;
+
   constructor(private readonly root: HTMLElement) {
     onAct(root, {
       type: () => setMarkMode(false),
       mark: () => setMarkMode(true),
-      flip: () => setMarkMode(!state.markMode),
+      // Tapping the left half of the dial selects Type, the right half Mark.
+      rotary: (el, e) => {
+        const box = el.getBoundingClientRect();
+        const x = (e as MouseEvent).clientX;
+        if (x) setMarkMode(x > box.left + box.width / 2);
+        else setMarkMode(!state.markMode); // keyboard activation
+      },
       spend: () => acceptToken(),
       decline: () => declineToken(),
       result: () => openSheet('result'),
@@ -155,29 +217,60 @@ export class ActionBar {
   update(s: State): void {
     if (s.screen !== 'game') return;
     const b = activeBoard();
-    let html: string;
     if (s.offerToken) {
-      html = `<p class="bar-msg">Out of guesses. Buy a 9th?</p>
+      this.view = 'offer';
+      patch(
+        this.root,
+        `<p class="bar-msg">Out of guesses. Buy a 9th?</p>
         <div class="bar-btns"><button type="button" class="btn ghost small" data-act="decline">No</button>
-        <button type="button" class="btn primary small" data-act="spend">Spend 1 token</button></div>`;
-    } else if (s.over) {
-      html = `<div class="bar-btns wide"><button type="button" class="btn ghost" data-act="menu">Menu</button>
-        <button type="button" class="btn ghost" data-act="result">Result</button>
-        <button type="button" class="btn primary" data-act="again">Play again</button></div>`;
-    } else {
-      let msg = '';
-      if (s.cpuThinking) msg = 'CPU is thinking…';
-      else if (s.busy && s.mode === 'online') msg = 'Sending…';
-      else if (b.finished && s.mode === 'online') msg = `Waiting for ${esc(s.boards[1].name)} to finish`;
-      else if (b.guesses.length === 0) msg = s.markMode ? 'Tap letters to mark them' : 'Type a word, then Enter';
-      else msg = s.markMode ? 'Mark mode: tap to cycle ✕ / ✓' : 'Long-press a key to mark it';
-      html = `<p class="bar-msg">${msg}</p>
-        <div class="seg toggle${s.markMode ? ' is-mark' : ''}" role="group" aria-label="Keyboard mode">
-          <button type="button" class="seg-btn${s.markMode ? '' : ' on'}" data-act="type" aria-pressed="${!s.markMode}">Type</button>
-          <button type="button" class="lever" data-act="flip" aria-label="Switch to ${s.markMode ? 'typing' : 'marking'}"><span class="lever-nut"></span><span class="lever-bat"></span></button>
-          <button type="button" class="seg-btn${s.markMode ? ' on' : ''}" data-act="mark" aria-pressed="${s.markMode}">Mark</button>
-        </div>`;
+        <button type="button" class="btn primary small" data-act="spend">Spend 1 token</button></div>`,
+      );
+      return;
     }
-    patch(this.root, html);
+    if (s.over) {
+      this.view = 'over';
+      patch(
+        this.root,
+        `<div class="bar-btns wide"><button type="button" class="btn ghost" data-act="menu">Menu</button>
+        <button type="button" class="btn ghost" data-act="result">Result</button>
+        <button type="button" class="btn primary" data-act="again">Play again</button></div>`,
+      );
+      return;
+    }
+
+    // Normal play: build the message line and the switch once, then only
+    // update them, so the knob can swing instead of being redrawn.
+    if (this.view !== 'normal') {
+      this.view = 'normal';
+      patch(
+        this.root,
+        `<p class="bar-msg" id="bar-msg"></p>
+        <div class="seg toggle" role="group" aria-label="Keyboard mode">
+          <button type="button" class="seg-btn" data-act="type">Type</button>
+          <button type="button" class="rotary" data-act="rotary">${rotarySvg()}</button>
+          <button type="button" class="seg-btn" data-act="mark">Mark</button>
+        </div>`,
+      );
+    }
+    let msg = '';
+    if (s.cpuThinking) msg = 'CPU is thinking…';
+    else if (s.busy && s.mode === 'online') msg = 'Sending…';
+    else if (b.finished && s.mode === 'online') msg = `Waiting for ${s.boards[1].name} to finish`;
+    else if (b.guesses.length === 0) msg = s.markMode ? 'Tap letters to mark them' : 'Type a word, then Enter';
+    else msg = s.markMode ? 'Mark mode: tap to cycle ✕ / ✓' : 'Long-press a key to mark it';
+    const msgEl = this.root.querySelector<HTMLElement>('#bar-msg')!;
+    if (msgEl.textContent !== msg) msgEl.textContent = msg;
+
+    const toggle = this.root.querySelector<HTMLElement>('.toggle')!;
+    toggle.classList.toggle('is-mark', s.markMode);
+    toggle.style.setProperty('--rot', `${s.markMode ? ROTARY_ANGLE : -ROTARY_ANGLE}deg`);
+    const [typeBtn, markBtn] = toggle.querySelectorAll<HTMLButtonElement>('.seg-btn');
+    typeBtn.classList.toggle('on', !s.markMode);
+    typeBtn.setAttribute('aria-pressed', String(!s.markMode));
+    markBtn.classList.toggle('on', s.markMode);
+    markBtn.setAttribute('aria-pressed', String(s.markMode));
+    toggle
+      .querySelector('.rotary')!
+      .setAttribute('aria-label', `Keyboard mode: ${s.markMode ? 'Mark' : 'Type'}. Tap a side of the dial to switch.`);
   }
 }

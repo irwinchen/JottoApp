@@ -1431,7 +1431,7 @@ body:not([data-sheet]) .scrim {
   display: none;
 }
 
-/* The physical lever in the Type/Mark switch is drawn only by Workshop. */
-.lever {
+/* The rotary dial for Type/Mark is drawn only by Workshop. */
+.rotary {
   display: none;
 }

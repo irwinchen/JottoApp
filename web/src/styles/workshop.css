@@ -1066,126 +1066,135 @@ html[data-theme='workshop'] .toast.error {
   }
 }
 
-/* ---------- Type / Mark: a bat-handle toggle switch on a riveted plate ---------- */
+/* ---------- Type / Mark: the Enigma lamp-brightness rotary selector ---------- */
 
+/* the two word buttons stay for screen readers; the dial is what you see */
 html[data-theme='workshop'] .seg.toggle {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.15rem;
-  padding: 0.2rem 0.7rem;
-  border: 1px solid #000;
-  border-radius: 3px;
-  background:
-    radial-gradient(circle at 6px 50%, #cfcbc2 0 1.4px, #3a3936 2px, transparent 2.5px),
-    radial-gradient(circle at calc(100% - 6px) 50%, #cfcbc2 0 1.4px, #3a3936 2px, transparent 2.5px),
-    #121110;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  border: 0;
+  padding: 0;
+  background: none;
 }
 
 html[data-theme='workshop'] .seg.toggle .seg-btn {
-  position: relative;
-  border: 0;
-  background: none;
-  color: #6f6a5f;
-  font-size: 0.66rem;
-  letter-spacing: 0.16em;
-  min-height: 2.2rem;
-  padding: 0.35rem 0.45rem 0.2rem;
-  transition: color 0.15s;
-}
-
-/* engraved labels, the active one lit */
-html[data-theme='workshop'] .seg.toggle .seg-btn.on {
-  background: none;
-  color: #ece2c8;
-}
-
-/* indicator lamp under the active label */
-html[data-theme='workshop'] .seg.toggle .seg-btn::after {
-  content: '';
   position: absolute;
-  left: 50%;
-  bottom: 1px;
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
-  border-radius: 50%;
-  background: #2a2926;
-  box-shadow: inset 0 1px 1px #000;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  padding: 0;
+  margin: -1px;
 }
 
-html[data-theme='workshop'] .seg.toggle .seg-btn.on::after {
-  background: radial-gradient(circle, var(--lamp-hot), var(--lamp) 55%, var(--lamp-deep));
-  box-shadow: 0 0 7px 1px rgba(255, 190, 80, 0.75);
-}
-
-html[data-theme='workshop'] .seg.toggle .seg-btn + .seg-btn,
-html[data-theme='workshop'] .seg.toggle .lever + .seg-btn {
-  border-left: 0;
-}
-
-/* the switch itself: chrome nut with a tapered bat handle */
-html[data-theme='workshop'] .lever {
+html[data-theme='workshop'] .rotary {
   display: block;
-  position: relative;
-  width: 2.5rem;
-  height: 2.3rem;
+  width: 9.4rem;
+  height: 4.35rem;
   padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
 }
 
-html[data-theme='workshop'] .lever-nut {
-  position: absolute;
-  left: 50%;
-  bottom: 5px;
-  width: 20px;
-  height: 20px;
-  margin-left: -10px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 50%, #1a1918 0 3.5px, transparent 4px),
-    conic-gradient(from 20deg, #5f5c56, #e8e6e0, #8a877f, #f6f5f1, #6c6963, #cfccc4, #5f5c56);
-  box-shadow:
-    0 0 0 1px #000,
-    0 0 0 3px #2b2a27,
-    0 0 0 4px #000;
+html[data-theme='workshop'] .rotary-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-html[data-theme='workshop'] .lever-bat {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  width: 7px;
-  height: 22px;
-  margin-left: -3.5px;
-  border-radius: 4px 4px 2px 2px;
-  background: linear-gradient(90deg, #6a6761, #f4f3ef 40%, #a19e96 70%, #55524c);
-  box-shadow: 0 0 0 1px #111;
-  transform-origin: 50% 100%;
-  transform: rotate(-34deg);
-  transition: transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1);
+/* white enamel plate with blue lettering */
+html[data-theme='workshop'] .rot-band {
+  fill: #f1ede2;
+  stroke: #8c877c;
+  stroke-width: 0.8;
 }
 
-/* rounded ball tip */
-html[data-theme='workshop'] .lever-bat::before {
-  content: '';
-  position: absolute;
-  left: -2px;
-  top: -4px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 35%, #ffffff 0, #d8d6cf 35%, #77746d 80%, #4a4843);
-  box-shadow: 0 0 0 1px #111;
+html[data-theme='workshop'] .rot-label {
+  font-family: var(--font-tile);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  fill: #27478f;
+  dominant-baseline: central;
 }
 
-html[data-theme='workshop'] .seg.toggle.is-mark .lever-bat {
-  transform: rotate(34deg);
+html[data-theme='workshop'] .rot-tick {
+  stroke: #27478f;
+  stroke-width: 1.4;
 }
 
-html[data-theme='workshop'] .lever:active .lever-bat {
-  transform: rotate(0deg);
+html[data-theme='workshop'] .rot-screw circle {
+  fill: #c9c5bc;
+  stroke: #4a4843;
+  stroke-width: 0.6;
+}
+
+html[data-theme='workshop'] .rot-screw line {
+  stroke: #4a4843;
+  stroke-width: 0.7;
+}
+
+/* indicator lamps at each end of the plate */
+html[data-theme='workshop'] .rot-lamp {
+  fill: #2a2926;
+  stroke: #000;
+  stroke-width: 1;
+  transition:
+    fill 0.15s,
+    filter 0.15s;
+}
+
+html[data-theme='workshop'] .toggle:not(.is-mark) .rot-lamp-type,
+html[data-theme='workshop'] .toggle.is-mark .rot-lamp-mark {
+  fill: var(--lamp);
+  filter: drop-shadow(0 0 3px rgba(255, 190, 80, 0.95));
+}
+
+/* black bakelite pointer knob */
+html[data-theme='workshop'] .rot-knob {
+  transform-box: view-box;
+  transform-origin: 80px 62px;
+  transform: rotate(var(--rot, -36deg));
+  transition: transform 0.38s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+html[data-theme='workshop'] .rot-pointer {
+  fill: #141312;
+  stroke: #000;
+  stroke-width: 0.8;
+}
+
+html[data-theme='workshop'] .rot-facet {
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 1.2;
+}
+
+html[data-theme='workshop'] .rot-hub {
+  fill: #1b1a18;
+  stroke: #000;
+  stroke-width: 1;
+}
+
+html[data-theme='workshop'] .rot-rivet {
+  fill: #8f8b83;
+  stroke: #2b2a27;
+  stroke-width: 0.6;
+}
+
+html[data-theme='workshop'] .rotary:hover .rot-pointer {
+  fill: #201e1c;
+}
+
+html[data-theme='workshop'] .actionbar {
+  min-height: 4rem;
+}
+
+@media (max-height: 720px) {
+  html[data-theme='workshop'] .rotary {
+    width: 8rem;
+    height: 3.7rem;
+  }
+  html[data-theme='workshop'] .actionbar {
+    min-height: 3.5rem;
+  }
 }
