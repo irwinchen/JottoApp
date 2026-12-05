@@ -1657,7 +1657,7 @@ html[data-theme='workshop'] .pb-tape li.now {
   }
 }
 
-/* ---------- home: the Jotto panel as a sub-plate with a brass maker's plate ---------- */
+/* ---------- home: the Jotto panel as a sub-plate with a nickel nameplate ---------- */
 
 html[data-theme='workshop'] .jotto-panel {
   margin-top: 0.9rem;
@@ -1688,46 +1688,26 @@ html[data-theme='workshop'] .jotto-panel .mode-head {
   background: none;
 }
 
-/* riveted brass maker's plate, lettering stamped in */
+/* the same oval nickel nameplate as the game's top bar */
 html[data-theme='workshop'] .mode-plate {
-  position: relative;
-  display: block;
-  padding: 0.36rem 1.9rem 0.3rem;
-  font-family: var(--font-display);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.38em;
-  text-indent: 0.38em;
-  color: #2b1d08;
-  text-shadow: 0 1px 0 rgba(255, 241, 205, 0.55);
-  background: linear-gradient(180deg, #f1dc9c, #c99d4c 42%, #9c7530 58%, #d9b86d);
-  border: 1px solid #4a3410;
-  border-radius: 2px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 248, 220, 0.7),
-    inset 0 -1px 0 rgba(60, 40, 10, 0.5),
-    0 2px 4px rgba(0, 0, 0, 0.7);
-}
-
-html[data-theme='workshop'] .mode-plate::before,
-html[data-theme='workshop'] .mode-plate::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  margin-top: -3.5px;
+  display: inline-block;
+  padding: 0.34rem 1.25rem 0.2rem;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff3cf, #b08a42 55%, #5a3f12);
-  box-shadow: 0 0 0 0.5px #3a2808;
-}
-
-html[data-theme='workshop'] .mode-plate::before {
-  left: 0.55rem;
-}
-
-html[data-theme='workshop'] .mode-plate::after {
-  right: 0.55rem;
+  background:
+    linear-gradient(180deg, #f4f3ef, #b9b6ae 55%, #e2e0da) padding-box,
+    linear-gradient(180deg, #4a4843, #1a1917) border-box;
+  border: 2px solid transparent;
+  box-shadow:
+    inset 0 0 0 2px #d9d6cf,
+    inset 0 0 0 3px #2b2a27,
+    0 2px 5px rgba(0, 0, 0, 0.7);
+  color: #121110;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 /* word length: the rotary dial, lettered 5 and 6 */
@@ -1749,7 +1729,7 @@ html[data-theme='workshop'] .len-dial {
 }
 
 html[data-theme='workshop'] .len-dial .rot-label {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
 }
 
@@ -1764,72 +1744,64 @@ html[data-theme='workshop'] .len-seg {
   border: 0;
 }
 
-/* Start: a long brass push-plate with a rivet at each end; it sinks when pressed */
+/* Start: an orange bakelite function key, like an old adding machine's,
+   with a domed cap, red lettering on an inset face, and a skirt it sinks onto */
 html[data-theme='workshop'] .btn.primary.start-btn {
-  position: relative;
+  flex: 0 1 11.5rem;
   align-self: center;
-  min-height: 3.3rem;
-  padding: 0.75rem 2.2rem 0.65rem;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  white-space: nowrap;
-  color: #2b1d08;
-  text-shadow: 0 1px 0 rgba(255, 241, 205, 0.6);
-  background: linear-gradient(180deg, #f3e0a6, #cfa553 40%, #a07833 60%, #dcbd74);
-  border: 1px solid #3e2b0b;
-  border-radius: 3px;
+  min-height: 3.2rem;
+  padding: 0.42rem;
+  border: 1px solid #6e3608;
+  border-radius: 11px / 13px;
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 22%, rgba(255, 226, 170, 0.55), transparent 70%),
+    linear-gradient(180deg, #f7aa4f, #e98a2c 50%, #cf6f1d);
   box-shadow:
-    inset 0 1px 0 rgba(255, 249, 225, 0.75),
-    inset 0 -2px 0 rgba(70, 45, 10, 0.45),
-    0 4px 0 #4a3410,
-    0 6px 10px rgba(0, 0, 0, 0.65);
+    inset 0 2px 0 rgba(255, 232, 190, 0.75),
+    inset 0 -3px 5px rgba(110, 45, 0, 0.35),
+    0 5px 0 #9c5014,
+    0 6px 0 #3a1c05,
+    0 10px 14px rgba(0, 0, 0, 0.65);
   transition:
-    transform 0.08s,
-    box-shadow 0.08s,
+    transform 0.07s,
+    box-shadow 0.07s,
     filter 0.15s;
 }
 
-html[data-theme='workshop'] .btn.primary.start-btn::before,
-html[data-theme='workshop'] .btn.primary.start-btn::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 9px;
-  height: 9px;
-  margin-top: -4.5px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #fff6d8, #b8924a 55%, #5a3f12);
+html[data-theme='workshop'] .btn.primary.start-btn span {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.8rem 0.38rem;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #fbbd6a, #f09a3e);
   box-shadow:
-    0 0 0 0.5px #3a2808,
-    0 1px 1px rgba(0, 0, 0, 0.4);
-}
-
-html[data-theme='workshop'] .btn.primary.start-btn::before {
-  left: 0.8rem;
-}
-
-html[data-theme='workshop'] .btn.primary.start-btn::after {
-  right: 0.8rem;
+    inset 0 1px 3px rgba(90, 35, 0, 0.35),
+    0 1px 0 rgba(255, 235, 200, 0.6);
+  color: #b0160e;
+  font-family: 'Josefin Sans', var(--font-display), sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-shadow: 0 1px 0 rgba(255, 220, 170, 0.6);
 }
 
 html[data-theme='workshop'] .btn.primary.start-btn:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.05);
 }
 
 html[data-theme='workshop'] .btn.primary.start-btn:active {
-  transform: translateY(3px);
+  transform: translateY(5px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 249, 225, 0.6),
-    inset 0 -1px 0 rgba(70, 45, 10, 0.45),
-    0 1px 0 #4a3410,
-    0 2px 4px rgba(0, 0, 0, 0.6);
+    inset 0 2px 0 rgba(255, 232, 190, 0.6),
+    inset 0 -2px 4px rgba(110, 45, 0, 0.35),
+    0 1px 0 #3a1c05,
+    0 3px 5px rgba(0, 0, 0, 0.6);
 }
 
 html[data-theme='workshop'] .btn.primary.start-btn:focus-visible {
   outline: 2px solid var(--lamp);
-  outline-offset: 4px;
+  outline-offset: 5px;
 }
 
 @media (max-width: 440px) {
@@ -1837,40 +1809,11 @@ html[data-theme='workshop'] .btn.primary.start-btn:focus-visible {
     width: 6.6rem;
     height: 3.1rem;
   }
-  html[data-theme='workshop'] .btn.primary.start-btn {
-    padding-left: 1.9rem;
-    padding-right: 1.9rem;
-    font-size: 0.82rem;
-    letter-spacing: 0.12em;
-  }
-  html[data-theme='workshop'] .btn.primary.start-btn::before {
-    left: 0.6rem;
-  }
-  html[data-theme='workshop'] .btn.primary.start-btn::after {
-    right: 0.6rem;
-  }
 }
 
 @media (max-width: 380px) {
   html[data-theme='workshop'] .len-dial {
     width: 6rem;
     height: 2.8rem;
-  }
-  html[data-theme='workshop'] .btn.primary.start-btn {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-    letter-spacing: 0.1em;
-  }
-}
-
-/* too narrow for rivets beside the lettering */
-@media (max-width: 345px) {
-  html[data-theme='workshop'] .btn.primary.start-btn {
-    padding-left: 0.8rem;
-    padding-right: 0.8rem;
-  }
-  html[data-theme='workshop'] .btn.primary.start-btn::before,
-  html[data-theme='workshop'] .btn.primary.start-btn::after {
-    display: none;
   }
 }

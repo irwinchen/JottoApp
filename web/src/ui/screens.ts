@@ -170,7 +170,7 @@ export class TitleScreen {
                 .join('')}
             </div>
           </div>
-          <button type="button" class="btn primary big start-btn" data-act="start"><span>${s.mode === 'online' ? 'Continue' : 'Start Jotto'}</span></button>
+          <button type="button" class="btn primary big start-btn" data-act="start"><span>Start</span></button>
         </div>
         </section>
         ${saved ? `<button type="button" class="btn ghost" data-act="resume">Resume online game ${esc(saved.code)}</button>` : ''}
