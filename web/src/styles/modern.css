@@ -680,3 +680,12 @@ html[data-theme='modern'] .pb-bar i {
 html[data-theme='modern'] .patch-game.done .pb-cell {
   opacity: 0.7;
 }
+
+html[data-theme='modern'] .pb-cell.hinted {
+  border-style: dashed;
+  border-color: #c4362c;
+}
+
+html[data-theme='modern'] .pb-cell.hinted .pb-l {
+  color: #c4362c;
+}

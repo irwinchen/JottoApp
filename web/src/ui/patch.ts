@@ -1,7 +1,7 @@
 // Patchboard screen: three rows of five spaces, patch cables joining the
 // spaces that share a letter, a needle gauge for your best score against
 // the board's top score (with par marked), and a tape of every answer.
-import { bestSub, clearBoard, fillScore, finish, patchIn, selectCell } from '../patchboard/controller.js';
+import { bestSub, clearBoard, fillScore, finish, hint, patchIn, selectCell } from '../patchboard/controller.js';
 import { CELLS, COLS, valueOf, wiredGroups } from '../patchboard/engine.js';
 import type { State } from '../state/store.js';
 import { onAct, patch } from './dom.js';
@@ -16,6 +16,7 @@ export class PatchView {
   /** Groups of the last board whose cables swung into place. */
   private swungFor = '';
   private swayRaf = 0;
+  private armTimer = 0;
   /** When the current swing started (redraws mid-swing carry on from it). */
   private swayT0 = 0;
   private introWasOpen = false;
@@ -52,7 +53,8 @@ export class PatchView {
           <p class="ci-status" id="pb-status"></p>
           <div class="ci-controls">
             <button type="button" class="btn ghost small" data-act="pb-clear">Clear</button>
-            <button type="button" class="btn ghost small" data-act="pb-finish">Finish</button>
+            <button type="button" class="btn ghost small" data-act="pb-hint">Hint</button>
+            <button type="button" class="btn ghost small" data-act="pb-finish" id="pb-finish">Give up</button>
             <button type="button" class="btn small" data-act="pb-patch">Patch in</button>
           </div>
         </div>
@@ -64,7 +66,12 @@ export class PatchView {
       const b = (e.target as HTMLElement).closest<HTMLElement>('.pb-cell');
       if (b) selectCell(Number(b.dataset.i));
     });
-    onAct(root, { 'pb-clear': () => clearBoard(), 'pb-finish': () => finish(), 'pb-patch': () => patchIn() });
+    onAct(root, {
+      'pb-clear': () => clearBoard(),
+      'pb-hint': () => hint(),
+      'pb-finish': (el) => this.finishOrGiveUp(el),
+      'pb-patch': () => patchIn(),
+    });
     new ResizeObserver(() => {
       this.wireSig = '';
       this.drawWires();
@@ -85,7 +92,7 @@ export class PatchView {
       this.drawWires();
     }
     this.introWasOpen = introOpen;
-    const sig = `${p.cells.join('')}|${p.selected}|${p.subs.length}|${p.finished}|${p.rejects}|${p.puzzle.groups.join('')}`;
+    const sig = `${p.cells.join('')}|${p.selected}|${p.subs.length}|${p.finished}|${p.rejects}|${p.puzzle.groups.join('')}|${p.hinted.join(',')}`;
     if (sig === this.sig) return;
     this.sig = sig;
 
@@ -113,11 +120,12 @@ export class PatchView {
         g === selGroup && !p.finished && w >= 0 ? 'linked' : '',
         l ? 'filled' : '',
         w >= 0 ? 'wired' : '',
+        p.hinted.includes(g) ? 'hinted' : '',
       ]
         .filter(Boolean)
         .join(' ');
       const style = w >= 0 ? ` style="--c:${COLORS[w % COLORS.length]};--cw:${DYES[w % DYES.length]}"` : '';
-      const label = `Row ${Math.floor(i / COLS) + 1}, space ${(i % COLS) + 1}: ${l || 'empty'}${w >= 0 ? ', on a cable' : ''}`;
+      const label = `Row ${Math.floor(i / COLS) + 1}, space ${(i % COLS) + 1}: ${l || 'empty'}${w >= 0 ? ', on a cable' : ''}${p.hinted.includes(g) ? ', set by a hint' : ''}`;
       return `<button type="button" class="${cls}" data-i="${i}"${style} aria-label="${label}">
         <span class="pb-l">${l}</span>${l ? `<span class="pb-v">${valueOf(l)}</span>` : ''}${w >= 0 ? '<i class="pb-jack"></i>' : ''}
       </button>`;
@@ -147,9 +155,30 @@ export class PatchView {
     else if (!p.subs.length) status.textContent = 'Spaces on one cable share a letter. All other spaces differ. Make three real words.';
     else status.textContent = 'Change some letters and patch in again to beat your best. Finish when you’re done.';
     this.root.classList.toggle('done', p.finished);
+    // With nothing patched in yet, ending the board is giving up.
+    const fin = this.root.querySelector<HTMLButtonElement>('#pb-finish')!;
+    if (!fin.classList.contains('armed')) fin.textContent = p.subs.length ? 'Finish' : 'Give up';
   }
 
   /** Cables: sagging curves between the jacks of joined spaces. */
+  /** Finish closes the board. Giving up (nothing patched in) asks for a second tap. */
+  private finishOrGiveUp(el: HTMLElement): void {
+    const p = this.current?.patch;
+    if (!p) return;
+    if (p.subs.length || el.classList.contains('armed')) {
+      clearTimeout(this.armTimer);
+      el.classList.remove('armed');
+      finish();
+      return;
+    }
+    el.classList.add('armed');
+    el.textContent = 'Sure? Tap again';
+    this.armTimer = window.setTimeout(() => {
+      el.classList.remove('armed');
+      el.textContent = 'Give up';
+    }, 3000);
+  }
+
   private drawWires(): void {
     const p = this.current?.patch;
     if (!p || this.current?.screen !== 'patch') return;

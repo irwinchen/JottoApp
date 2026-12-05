@@ -1817,3 +1817,21 @@ html[data-theme='workshop'] .btn.primary.start-btn:focus-visible {
     height: 2.8rem;
   }
 }
+
+/* hinted lamps: letter stamped in red, with a thin red ring on the rim */
+html[data-theme='workshop'] .pb-cell.hinted .pb-l {
+  color: #9a140c;
+}
+
+html[data-theme='workshop'] .pb-cell.hinted {
+  box-shadow:
+    0 0 0 2px #070707,
+    0 0 0 3.5px #9a140c;
+}
+
+html[data-theme='workshop'] .pb-cell.hinted.sel {
+  box-shadow:
+    0 0 0 2px #070707,
+    0 0 0 4px var(--lamp),
+    0 0 16px rgba(255, 190, 80, 0.7);
+}

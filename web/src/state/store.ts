@@ -70,6 +70,8 @@ export interface PatchState {
   finished: boolean;
   practice: boolean;
   rejects: number;
+  /** Groups whose letter a hint set; locked, and the board can't earn the par token. */
+  hinted: number[];
 }
 
 export interface State {

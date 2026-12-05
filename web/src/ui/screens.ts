@@ -489,7 +489,10 @@ export class Sheets {
       <p>The cables are the only clue. Spaces joined by a cable hold the <strong>same</strong> letter. Spaces not joined must all be <strong>different</strong>. Type a letter and it fills every space on that cable.</p>
       <h3>Score</h3>
       <p>Every letter is worth points: common ones 1, Q and Z 10. Your score is the total of all 15 spaces. Lots of answers fit, so the game is finding a better one.</p>
-      <p><strong>Patch in</strong> to record an answer, then change letters and try again. Par is the best you can do with everyday words. The needle's full swing is the top score using any word. Your first answer earns a token, reaching par earns another. <strong>Finish</strong> shows the top answer.</p>`;
+      <p><strong>Patch in</strong> to record an answer, then change letters and try again. Par is the best you can do with everyday words. The needle's full swing is the top score using any word. Your first answer earns a token, reaching par earns another.</p>
+      <h3>Stuck?</h3>
+      <p><strong>Hint</strong> puts the par answer’s letter on one cable and locks it. Select a space first to choose which cable. Hints are free, but a hinted board can’t earn the par token.</p>
+      <p><strong>Give up</strong> (or <strong>Finish</strong>, once you’ve patched something in) closes the board and shows the par answer and the top answer.</p>`;
   }
 
   private rotorHelp(): string {

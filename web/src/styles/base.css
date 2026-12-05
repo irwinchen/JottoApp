@@ -2528,3 +2528,14 @@ html[data-screen='patch'] .toast {
 .len-dial {
   display: none;
 }
+
+/* Patchboard: letters set by a hint read in red; Give up asks twice */
+.pb-cell.hinted .pb-l {
+  color: #b3241b;
+}
+
+.ci-controls .btn.armed {
+  color: #fff;
+  background: #c4362c;
+  border-color: #c4362c;
+}

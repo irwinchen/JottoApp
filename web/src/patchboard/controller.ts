@@ -23,6 +23,8 @@ interface Progress {
   cells: string[];
   subs: Array<{ rows: string[]; score: number }>;
   finished: boolean;
+  /** Groups set by hints. */
+  hinted?: number[];
   /** Rewards already paid today: 'first' and/or 'par'. */
   paid: string[];
 }
@@ -61,7 +63,7 @@ function persist(paid?: string[]): void {
   if (!p || p.practice || p.puzzle.number === null) return;
   const saved = load();
   const prev = saved.progress && saved.progress.number === p.puzzle.number ? saved.progress.paid : [];
-  saved.progress = { number: p.puzzle.number, cells: p.cells, subs: p.subs, finished: p.finished, paid: paid ?? prev };
+  saved.progress = { number: p.puzzle.number, cells: p.cells, subs: p.subs, finished: p.finished, hinted: p.hinted, paid: paid ?? prev };
   store(saved);
 }
 
@@ -70,7 +72,7 @@ export const rowsOf = (cells: string[]) => [0, 1, 2].map((r) => cells.slice(r * 
 export const fillScore = (p: PatchState) => score(p.cells);
 
 function fresh(puzzle: Patchboard, practice: boolean): PatchState {
-  return { puzzle, cells: Array(CELLS).fill(''), selected: 0, subs: [], finished: false, practice, rejects: 0 };
+  return { puzzle, cells: Array(CELLS).fill(''), selected: 0, subs: [], finished: false, practice, rejects: 0, hinted: [] };
 }
 
 // ---------- public API ----------
@@ -99,7 +101,7 @@ export function startPatchboard(practice = false): void {
     p = fresh(dailyPatchboard(n), false);
     const saved = load().progress;
     if (saved && saved.number === n && saved.cells.length === CELLS) {
-      Object.assign(p, { cells: saved.cells, subs: saved.subs, finished: saved.finished });
+      Object.assign(p, { cells: saved.cells, subs: saved.subs, finished: saved.finished, hinted: saved.hinted ?? [] });
     }
   }
   p.selected = Math.max(0, p.cells.indexOf(''));
@@ -152,6 +154,10 @@ export function type(letter: string): void {
   const p = state.patch;
   if (!p || p.finished) return;
   const g = p.puzzle.groups[p.selected];
+  if (p.hinted.includes(g)) {
+    reject('A hint set that cable. It stays put');
+    return;
+  }
   const clash = p.cells.findIndex((l, i) => l === letter && p.puzzle.groups[i] !== g);
   if (clash >= 0) {
     reject(`${letter} is already in another space. Unjoined spaces must differ`);
@@ -178,6 +184,10 @@ function erase(): void {
   const p = state.patch!;
   if (!p.cells[p.selected] && p.selected > 0) p.selected -= 1;
   const g = p.puzzle.groups[p.selected];
+  if (p.hinted.includes(g)) {
+    reject('A hint set that cable. It stays put');
+    return;
+  }
   p.puzzle.groups.forEach((gg, i) => {
     if (gg === g) p.cells[i] = '';
   });
@@ -189,8 +199,9 @@ function erase(): void {
 export function clearBoard(): void {
   const p = state.patch;
   if (!p || p.finished) return;
-  p.cells = Array(CELLS).fill('');
-  p.selected = 0;
+  // Hinted cables stay.
+  p.cells = p.cells.map((l, i) => (p.hinted.includes(p.puzzle.groups[i]) ? l : ''));
+  p.selected = Math.max(0, p.cells.indexOf(''));
   persist();
   emit();
 }
@@ -235,12 +246,14 @@ export function patchIn(): void {
       st.bestStreak = Math.max(st.bestStreak, st.streak);
       st.lastPlayed = n;
     }
-    if (sc >= p.puzzle.parScore && !paid.includes('par')) {
+    // A hinted board can't earn the par token or count toward par and top days.
+    const fair = !p.hinted.length;
+    if (fair && sc >= p.puzzle.parScore && !paid.includes('par')) {
       paid.push('par');
       reward += 1;
       st.parDays += 1;
     }
-    if (sc >= p.puzzle.bestScore && !paid.includes('top')) {
+    if (fair && sc >= p.puzzle.bestScore && !paid.includes('top')) {
       paid.push('top');
       st.topDays += 1;
     }
@@ -265,7 +278,46 @@ export function patchIn(): void {
   emit();
 }
 
-/** Close the board and see the top answer. */
+/**
+ * Hint: put the par answer's letter on one cable that isn't right yet, and
+ * lock it. Uses the selected space's cable if that one isn't right,
+ * otherwise the cable with the most spaces. Letters it collides with are
+ * cleared. Free, but the board can no longer earn the par token.
+ */
+export function hint(): void {
+  const p = state.patch;
+  if (!p || p.finished) return;
+  const { groups } = p.puzzle;
+  const par = p.puzzle.par.join('');
+  const wrong = (g: number) => groups.some((gg, i) => gg === g && p.cells[i] !== par[i]);
+  const open = [...new Set(groups)].filter((g) => !p.hinted.includes(g) && wrong(g));
+  if (!open.length) {
+    toast('Your letters already make the par answer. Patch it in', 'info', 2200);
+    return;
+  }
+  const size = (g: number) => groups.filter((gg) => gg === g).length;
+  const sel = groups[p.selected];
+  const g = open.includes(sel) ? sel : open.reduce((a, b) => (size(b) > size(a) ? b : a));
+  const at = groups.indexOf(g);
+  const letter = par[at];
+  // Clear any other cable already holding that letter.
+  const clashing = new Set(groups.filter((gg, i) => gg !== g && p.cells[i] === letter));
+  groups.forEach((gg, i) => {
+    if (clashing.has(gg)) p.cells[i] = '';
+    if (gg === g) p.cells[i] = letter;
+  });
+  const first = !p.hinted.length;
+  p.hinted.push(g);
+  p.selected = Math.max(0, p.cells.indexOf(''));
+  markPlayed('patch');
+  audio.play('reveal', 1.05);
+  const where = size(g) > 1 ? `${letter} on that cable` : `${letter} in that space`;
+  toast(first && !p.practice ? `Hint: ${where} · no par token today` : `Hint: ${where}`, 'info', 2400);
+  persist();
+  emit();
+}
+
+/** Close the board (finish, or give up) and see the par and top answers. */
 export function finish(reward = 0): void {
   const p = state.patch;
   if (!p || p.finished) return;
@@ -296,10 +348,16 @@ function buildResult(p: PatchState, reward: number) {
     outcome: best >= parScore ? ('win' as const) : ('lose' as const),
     title,
     subtitle: `${label} · ${best} of ${bestScore} points · par ${parScore}`,
-    reveal: [{ label: 'Top answer', word: p.puzzle.best.join(' ') }],
+    reveal:
+      p.puzzle.par.join() === p.puzzle.best.join()
+        ? [{ label: `Par and top answer (${bestScore})`, word: p.puzzle.best.join(' ') }]
+        : [
+            { label: `Par answer, everyday words (${parScore})`, word: p.puzzle.par.join(' ') },
+            { label: `Top answer (${bestScore})`, word: p.puzzle.best.join(' ') },
+          ],
     lines: [
       ...(mine ? [`Your best: ${mine.rows.join(' · ')} (${best})`] : ['No answer patched in']),
-      `Par with everyday words: ${p.puzzle.par.join(' · ')} (${parScore})`,
+      ...(p.hinted.length ? [`Hints used: ${p.hinted.length}`] : []),
       `${p.puzzle.answers.toLocaleString()} answers fit this board`,
       ...(p.practice ? [] : [`Streak ${st.streak} · Best ${st.bestStreak}`]),
     ],
@@ -315,7 +373,8 @@ export function patchShareText(): string {
   const filled = Math.round((best / top) * 10);
   const bar = '▰'.repeat(filled) + '▱'.repeat(10 - filled);
   const head = p.practice ? 'Jotto Patchboard (practice)' : `Jotto Patchboard No. ${p.puzzle.number}`;
-  return `${head}\n${best} points · par ${p.puzzle.parScore} · top ${top}\n${bar}  ${p.subs.length} patch${p.subs.length === 1 ? '' : 'es'}\njotto.fun`;
+  const hints = p.hinted.length ? ` · ${p.hinted.length} hint${p.hinted.length === 1 ? '' : 's'}` : '';
+  return `${head}\n${best} points · par ${p.puzzle.parScore} · top ${top}\n${bar}  ${p.subs.length} patch${p.subs.length === 1 ? '' : 'es'}${hints}\njotto.fun`;
 }
 
 hooks.patchKey = patchKey;
