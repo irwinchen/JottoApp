@@ -2,6 +2,7 @@
 // square on that cable), patch in an answer, keep improving, close the board.
 import { audio } from '../core/audio.js';
 import { saveStats } from '../core/storage.js';
+import { markPlayed, maybeIntro } from '../core/intros.js';
 import { hooks, toast } from '../state/game.js';
 import { emit, state, type PatchState } from '../state/store.js';
 import { CELLS, COLS, dailyNumber, dailyPatchboard, isWord, practicePatchboard, ROWS, score, type Patchboard } from './engine.js';
@@ -109,6 +110,7 @@ export function startPatchboard(practice = false): void {
   state.over = p.finished;
   state.result = p.finished ? buildResult(p, 0) : null;
   emit();
+  if (!p.finished && !p.subs.length && p.cells.every((c) => !c)) maybeIntro('patch');
 }
 
 export function selectCell(i: number): void {
@@ -159,6 +161,7 @@ export function type(letter: string): void {
     if (gg === g) p.cells[i] = letter;
   });
   audio.play('clack', 0.9 + Math.random() * 0.15);
+  markPlayed('patch');
   // Next empty square after this one, wrapping.
   for (let k = 1; k <= CELLS; k++) {
     const i = (p.selected + k) % CELLS;

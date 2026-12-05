@@ -1,4 +1,5 @@
 // Game actions. Every user intent goes through here; views only read state.
+import { hasPlayed, markPlayed, maybeIntro } from '../core/intros.js';
 import { getSecretPool, isValidDictionaryWord, pickRandomSecret } from '../../shared/dictionary.js';
 import { checkWord, duelWinner, scoreGuess, soloReward } from '../../shared/rules.js';
 import type { RoomView } from '../../shared/online.js';
@@ -164,7 +165,14 @@ export function openSheet(sheet: Sheet): void {
 }
 
 export function closeSheet(): void {
+  const was = state.sheet === 'intro' ? state.intro : null;
   state.sheet = null;
+  state.intro = null;
+  // Clocks wait for the player to finish reading the opening screen.
+  if (was === 'solo' && state.screen === 'game' && state.mode === 'solo') startClock();
+  if (was === 'rotor' && state.rotor && state.rotor.clockStart === null && !state.rotor.solved) {
+    state.rotor.clockStart = performance.now();
+  }
   emit();
 }
 
@@ -177,13 +185,14 @@ export function start(): void {
     state.lobby.error = '';
     state.screen = 'lobby';
     emit();
+    maybeIntro('online');
     return;
   }
   resetRound(mode);
   if (mode === 'solo') {
     state.secrets[0] = pickRandomSecret(state.length);
     state.screen = 'game';
-    startClock();
+    if (hasPlayed('solo')) startClock(); // otherwise it starts when the intro closes
   } else if (mode === 'cpu') {
     state.secrets[0] = pickRandomSecret(state.length); // CPU's word, for you to find
     state.setup.seat = 0;
@@ -193,6 +202,7 @@ export function start(): void {
     state.screen = 'setup';
   }
   emit();
+  if (mode === 'solo' || mode === 'cpu' || mode === 'local') maybeIntro(mode);
 }
 
 export function playAgain(): void {
@@ -460,6 +470,7 @@ async function submit(): Promise<void> {
   const verdict = checkWord(word, state.length, secret);
   if (verdict === 'length') return reject(`Enter ${state.length} letters`);
   if (verdict === 'unknown') return reject('Not in word list');
+  if (state.mode === 'solo' || state.mode === 'cpu' || state.mode === 'local') markPlayed(state.mode);
 
   const g = scoreGuess(word, secret);
   b.guesses.push(g);
@@ -912,6 +923,7 @@ async function submitOnline(word: string): Promise<void> {
   state.busy = true;
   emit();
   const res = await call({ action: 'guess', code: session.code, token: session.token, word });
+  if (res.ok) markPlayed('online');
   state.busy = false;
   if (!res.ok || !res.view) {
     reject(res.error ?? 'Could not send guess');

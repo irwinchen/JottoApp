@@ -2389,3 +2389,81 @@ html[data-screen='patch'] .toast {
     --rw: clamp(2.6rem, min(calc((100vw - 2.4rem) / 5.6), calc((100dvh - 25rem) / 1.9)), 4.6rem);
   }
 }
+
+/* ---------- opening screens ---------- */
+
+.modal.intro {
+  gap: 0.7rem;
+}
+
+.intro-kicker {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-2);
+}
+
+.modal.intro h2 {
+  margin-top: -0.3rem;
+}
+
+.intro-object {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.intro-lbl {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.66rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+}
+
+.intro-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.intro-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  gap: 0.5rem;
+  align-items: start;
+  line-height: 1.4;
+}
+
+.intro-steps li::before {
+  content: counter(step);
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+  background: var(--accent);
+  color: #fff;
+}
+
+.intro-go {
+  align-self: center;
+  min-width: 10rem;
+  margin-top: 0.3rem;
+}
+
+.intro-note {
+  text-align: center;
+  margin: 0;
+}

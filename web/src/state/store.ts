@@ -10,7 +10,7 @@ import { loadSettings, loadStats, type Settings, type Stats } from '../core/stor
 export type Mode = 'solo' | 'cpu' | 'local' | 'online' | 'intercept' | 'rotor' | 'patch';
 export type Mark = 'none' | 'out' | 'in';
 export type Screen = 'title' | 'setup' | 'handoff' | 'game' | 'lobby' | 'waiting' | 'cipher' | 'rotor' | 'patch';
-export type Sheet = null | 'notes' | 'opponent' | 'help' | 'settings' | 'result';
+export type Sheet = null | 'notes' | 'opponent' | 'help' | 'settings' | 'result' | 'intro';
 
 export interface Pin {
   word: string;
@@ -120,6 +120,8 @@ export interface State {
   rotor: RotorState | null;
   /** The Patchboard in play, if any. */
   patch: PatchState | null;
+  /** Which game's opening screen is showing. */
+  intro: import('../core/intros.js').GameId | null;
   stats: Stats;
   settings: Settings;
 }
@@ -171,6 +173,7 @@ export const state: State = {
   cipher: null,
   rotor: null,
   patch: null,
+  intro: null,
   stats: loadStats(),
   settings: loadSettings(),
 };

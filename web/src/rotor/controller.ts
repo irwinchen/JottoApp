@@ -2,6 +2,7 @@
 // be a real word), give up, save progress, and build the result.
 import { audio } from '../core/audio.js';
 import { saveStats } from '../core/storage.js';
+import { hasPlayed, markPlayed, maybeIntro } from '../core/intros.js';
 import { formatTime, hooks, toast } from '../state/game.js';
 import { emit, state, type RotorState } from '../state/store.js';
 import { dailyNumber, dailyRotor, isWord, LENGTH, matches, practiceRotor, shortestPath, type RotorPuzzle } from './engine.js';
@@ -131,8 +132,10 @@ export function startRotor(practice = false): void {
   const done = r.solved || r.gaveUp;
   state.over = done;
   state.result = done ? buildResult(r, load().stats, 0) : null;
-  if (!done) r.clockStart = performance.now();
+  const showIntro = r.path.length === 1 && !done && !hasPlayed('rotor');
+  if (!done && !showIntro) r.clockStart = performance.now();
   emit();
+  if (showIntro) maybeIntro('rotor');
 }
 
 export function selectRotor(i: number): void {
@@ -175,6 +178,7 @@ export function turn(letter: string): void {
     return;
   }
   r.path.push(next);
+  markPlayed('rotor');
   audio.play('clack', 0.9 + Math.random() * 0.15);
   const m = matches(next, r.puzzle.target);
   const prev = matches(word, r.puzzle.target);

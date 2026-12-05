@@ -1,5 +1,6 @@
 // Title screen, the non-game stages (setup, handoff, lobby, waiting room),
 // the modal sheets (help, settings, result) and the toast.
+import { intro } from '../core/intros.js';
 import {
   closeSheet,
   createRoom,
@@ -379,8 +380,8 @@ export class Sheets {
   }
 
   update(s: State): void {
-    const which = s.sheet === 'help' || s.sheet === 'settings' || s.sheet === 'result' ? s.sheet : null;
-    const sig = `${which}|${JSON.stringify(s.settings)}|${s.result?.title}|${s.length}`;
+    const which = s.sheet === 'help' || s.sheet === 'settings' || s.sheet === 'result' || s.sheet === 'intro' ? s.sheet : null;
+    const sig = `${which}|${JSON.stringify(s.settings)}|${s.result?.title}|${s.length}|${s.intro}`;
     document.body.dataset.sheet = s.sheet ?? '';
     if (sig === this.sig) return;
     this.sig = sig;
@@ -389,7 +390,14 @@ export class Sheets {
       patch(this.root, '');
       return;
     }
-    const body = which === 'help' ? this.help(s) : which === 'settings' ? this.settings(s) : this.result(s);
+    const body =
+      which === 'help'
+        ? this.help(s)
+        : which === 'settings'
+          ? this.settings(s)
+          : which === 'intro'
+            ? this.intro(s)
+            : this.result(s);
     patch(
       this.root,
       `<div class="modal ${which}" role="dialog" aria-modal="true" aria-label="${which}">
@@ -397,6 +405,19 @@ export class Sheets {
         ${body}
       </div>`,
     );
+  }
+
+  private intro(s: State): string {
+    if (!s.intro) return '';
+    const it = intro(s.intro, s.length);
+    return `<span class="eyebrow intro-kicker">${esc(it.kicker)}</span>
+      <h2>${esc(it.title)}</h2>
+      ${ORNAMENT_RULE}
+      <p class="intro-object"><span class="intro-lbl">The object</span>${esc(it.object)}</p>
+      <ol class="intro-steps">${it.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+      ${it.example ? `<p class="example">${it.example}</p>` : ''}
+      <button type="button" class="btn primary intro-go" data-act="close">Start</button>
+      <p class="muted small intro-note">You’ll see this until your first move. The ? button has the full rules.</p>`;
   }
 
   private help(s: State): string {
