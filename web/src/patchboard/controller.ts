@@ -1,5 +1,5 @@
-// Patchboard game actions: pick a square, type a letter (it fills every
-// square on that cable), patch in an answer, keep improving, close the board.
+// Patchboard game actions: pick a space, type a letter (it fills every
+// space on that cable), patch in an answer, keep improving, close the board.
 import { audio } from '../core/audio.js';
 import { saveStats } from '../core/storage.js';
 import { markPlayed, maybeIntro } from '../core/intros.js';
@@ -147,14 +147,14 @@ function reject(msg: string): void {
   emit();
 }
 
-/** Put `letter` on every square of the selected square's cable. */
+/** Put `letter` on every space on the selected space's cable. */
 export function type(letter: string): void {
   const p = state.patch;
   if (!p || p.finished) return;
   const g = p.puzzle.groups[p.selected];
   const clash = p.cells.findIndex((l, i) => l === letter && p.puzzle.groups[i] !== g);
   if (clash >= 0) {
-    reject(`${letter} is already on another square. Unjoined squares must differ`);
+    reject(`${letter} is already in another space. Unjoined spaces must differ`);
     return;
   }
   p.puzzle.groups.forEach((gg, i) => {
@@ -162,7 +162,7 @@ export function type(letter: string): void {
   });
   audio.play('clack', 0.9 + Math.random() * 0.15);
   markPlayed('patch');
-  // Next empty square after this one, wrapping.
+  // Next empty space after this one, wrapping.
   for (let k = 1; k <= CELLS; k++) {
     const i = (p.selected + k) % CELLS;
     if (!p.cells[i]) {
@@ -202,7 +202,7 @@ export function patchIn(): void {
   const empty = p.cells.indexOf('');
   if (empty >= 0) {
     p.selected = empty;
-    reject('Fill every square first');
+    reject('Fill every space first');
     return;
   }
   const rows = rowsOf(p.cells);

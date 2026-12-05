@@ -1,6 +1,6 @@
 // Patchboard engine: pure functions, no DOM.
-// Three rows of five squares. Squares joined by a cable hold the same
-// letter; squares in different groups hold different letters. Fill every
+// Three rows of five spaces. Spaces joined by a cable hold the same
+// letter; spaces in different groups hold different letters. Fill every
 // row with a real word. Score = sum of letter values. Many answers work;
 // the game is finding a better one.
 import { getCleanSecretPool, getCleanValidList, getSecretPool, getValidWordsList } from '../../shared/dictionary.js';
@@ -20,7 +20,7 @@ export const VALUES: Record<string, number> = {
 
 export interface Patchboard {
   number: number | null;
-  /** Group id for each of the 15 squares (0-based, in reading order of first appearance). */
+  /** Group id for each of the 15 spaces (0-based, in reading order of first appearance). */
   groups: number[];
   /** One example answer (the generator's; never rude). */
   example: string[];
@@ -55,7 +55,7 @@ export function wiring(rows: string[]): number[] {
   return out;
 }
 
-/** Cables to draw: each multi-square group as a chain in reading order. */
+/** Cables to draw: each multi-space group as a chain in reading order. */
 export function cables(groups: number[]): Array<{ group: number; from: number; to: number }> {
   const members = new Map<number, number[]>();
   groups.forEach((g, i) => members.set(g, [...(members.get(g) ?? []), i]));
@@ -64,7 +64,7 @@ export function cables(groups: number[]): Array<{ group: number; from: number; t
   return out;
 }
 
-/** Groups that span more than one square. */
+/** Groups that span more than one space. */
 export function wiredGroups(groups: number[]): number[] {
   const counts = new Map<number, number>();
   for (const g of groups) counts.set(g, (counts.get(g) ?? 0) + 1);
@@ -117,14 +117,14 @@ function rowCandidates(words: string[], groups: number[], row: number): string[]
   });
 }
 
-/** Every answer, via rows filtered by pattern then indexed by linked squares. Defaults to non-rude words. */
+/** Every answer, via rows filtered by pattern then indexed by linked spaces. Defaults to non-rude words. */
 export function solve(
   groups: number[],
   words: string[] = cleanWords(),
   limit = 50_000,
 ): { count: number; best: string[]; bestScore: number } {
   const cand = [0, 1, 2].map((r) => rowCandidates(words, groups, r));
-  // Squares in row r whose group already appeared in an earlier row.
+  // Spaces in row r whose group already appeared in an earlier row.
   const linked = [0, 1, 2].map((r) => {
     const earlier = new Set(groups.slice(0, r * COLS));
     return [...Array(COLS).keys()].filter((i) => earlier.has(groups[r * COLS + i]));

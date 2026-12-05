@@ -1,5 +1,5 @@
-// Patchboard screen: three rows of five squares, patch cables joining the
-// squares that share a letter, a needle gauge for your best score against
+// Patchboard screen: three rows of five spaces, patch cables joining the
+// spaces that share a letter, a needle gauge for your best score against
 // the board's top score (with par marked), and a tape of every answer.
 import { bestSub, clearBoard, fillScore, finish, patchIn, selectCell } from '../patchboard/controller.js';
 import { CELLS, COLS, valueOf, wiredGroups } from '../patchboard/engine.js';
@@ -117,7 +117,7 @@ export class PatchView {
         .filter(Boolean)
         .join(' ');
       const style = w >= 0 ? ` style="--c:${COLORS[w % COLORS.length]};--cw:${DYES[w % DYES.length]}"` : '';
-      const label = `Row ${Math.floor(i / COLS) + 1}, square ${(i % COLS) + 1}: ${l || 'empty'}${w >= 0 ? ', on a cable' : ''}`;
+      const label = `Row ${Math.floor(i / COLS) + 1}, space ${(i % COLS) + 1}: ${l || 'empty'}${w >= 0 ? ', on a cable' : ''}`;
       return `<button type="button" class="${cls}" data-i="${i}"${style} aria-label="${label}">
         <span class="pb-l">${l}</span>${l ? `<span class="pb-v">${valueOf(l)}</span>` : ''}${w >= 0 ? '<i class="pb-jack"></i>' : ''}
       </button>`;
@@ -144,12 +144,12 @@ export class PatchView {
 
     const status = this.root.querySelector<HTMLElement>('#pb-status')!;
     if (p.finished) status.textContent = `Top answer: ${p.puzzle.best.join(' · ')} (${bestScore})`;
-    else if (!p.subs.length) status.textContent = 'Squares on one cable share a letter. All other squares differ. Make three real words.';
+    else if (!p.subs.length) status.textContent = 'Spaces on one cable share a letter. All other spaces differ. Make three real words.';
     else status.textContent = 'Change some letters and patch in again to beat your best. Finish when you’re done.';
     this.root.classList.toggle('done', p.finished);
   }
 
-  /** Cables: sagging curves between the jacks of joined squares. */
+  /** Cables: sagging curves between the jacks of joined spaces. */
   private drawWires(): void {
     const p = this.current?.patch;
     if (!p || this.current?.screen !== 'patch') return;

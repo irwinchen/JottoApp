@@ -93,8 +93,8 @@ export function intro(id: GameId, length: number): Intro {
         kicker: 'Daily puzzle',
         object: 'Fill the board with three real words, and score as many points as you can.',
         steps: [
-          'Squares joined by a cable hold the same letter. All other squares must be different.',
-          'Type a letter and it fills every square on that cable.',
+          'Spaces joined by a cable hold the same letter. All other spaces must be different.',
+          'Type a letter and it fills every space on that cable.',
           'Letters score points. Common ones are worth 1, Q and Z are worth 10.',
           'Patch in as often as you like. Beat par, then chase the top score.',
         ],

@@ -1,5 +1,5 @@
 // Patch cables for a Patchboard grid: drawn into an SVG laid over a
-// `.pb-cells` grid, ending at each square's `.pb-jack`. Used by the game
+// `.pb-cells` grid, ending at each space's `.pb-jack`. Used by the game
 // board and the example boards in the opening card and rules.
 import { cables, wiredGroups } from '../patchboard/engine.js';
 
@@ -61,7 +61,7 @@ export function renderCables(
   if (!rect.width) return null;
   const theme = document.documentElement.dataset.theme;
   const cellEls = [...board.querySelectorAll<HTMLElement>('.pb-cell')];
-  // Wires end at each square's jack, wherever the theme puts it.
+  // Wires end at each space's jack, wherever the theme puts it.
   const jack = (i: number) => {
     const cell = cellEls[i].getBoundingClientRect();
     const j = cellEls[i].querySelector('.pb-jack')?.getBoundingClientRect() ?? cell;

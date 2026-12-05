@@ -438,7 +438,7 @@ export class Sheets {
         ${body}
       </div>`,
     );
-    // Example boards measure their own squares, so draw cables once laid out.
+    // Example boards measure their own spaces, so draw cables once laid out.
     if (this.root.querySelector('.pbd')) requestAnimationFrame(() => drawDemo(this.root));
   }
 
@@ -484,11 +484,11 @@ export class Sheets {
   private patchHelp(): string {
     return `<h2>How Patchboard works</h2>
       ${ORNAMENT_RULE}
-      <p>Fill three rows of five squares so each row is a real word.</p>
+      <p>Fill three rows of five spaces so each row is a real word.</p>
       ${demoHtml(intro('patch', 5).steps, 'help')}
-      <p>The cables are the only clue. Squares joined by a cable hold the <strong>same</strong> letter. Squares not joined must all be <strong>different</strong>. Type a letter and it fills every square on that cable.</p>
+      <p>The cables are the only clue. Spaces joined by a cable hold the <strong>same</strong> letter. Spaces not joined must all be <strong>different</strong>. Type a letter and it fills every space on that cable.</p>
       <h3>Score</h3>
-      <p>Every letter is worth points: common ones 1, Q and Z 10. Your score is the total of all 15 squares. Lots of answers fit, so the game is finding a better one.</p>
+      <p>Every letter is worth points: common ones 1, Q and Z 10. Your score is the total of all 15 spaces. Lots of answers fit, so the game is finding a better one.</p>
       <p><strong>Patch in</strong> to record an answer, then change letters and try again. Par is the best you can do with everyday words. The needle's full swing is the top score using any word. Your first answer earns a token, reaching par earns another. <strong>Finish</strong> shows the top answer.</p>`;
   }
 

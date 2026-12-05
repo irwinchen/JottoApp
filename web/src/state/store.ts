@@ -62,7 +62,7 @@ export interface RotorState {
 
 export interface PatchState {
   puzzle: Patchboard;
-  /** Letter in each of the 15 squares ('' when empty). */
+  /** Letter in each of the 15 spaces ('' when empty). */
   cells: string[];
   selected: number;
   /** Every accepted answer, in order. */

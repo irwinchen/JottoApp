@@ -15,7 +15,7 @@ const TYPED_GROUP = GROUPS[FIRST.join('').indexOf(TYPED)];
 
 interface Slide {
   cells: string[];
-  /** Squares lit as the active cable. */
+  /** Spaces lit as the active cable. */
   lit: number[];
   readout: string;
 }
@@ -28,8 +28,8 @@ function slides(): Slide[] {
   const s1 = score(FIRST);
   const s2 = score(BETTER);
   return [
-    { cells: empty, lit: [], readout: `${wiredGroups(GROUPS).length} cables, ${CELLS} squares` },
-    { cells: typed, lit: litTyped, readout: `Typed <span class="pbd-key">${TYPED}</span> → ${litTyped.length} squares filled` },
+    { cells: empty, lit: [], readout: `${wiredGroups(GROUPS).length} cables, ${CELLS} spaces` },
+    { cells: typed, lit: litTyped, readout: `Typed <span class="pbd-key">${TYPED}</span> → ${litTyped.length} spaces filled` },
     { cells: [...flat], lit: [], readout: `${FIRST.join(' ')} · <strong>${s1}</strong> points` },
     { cells: [...BETTER.join('')], lit: [], readout: `${BETTER.join(' ')} · <strong>${s2}</strong> points <span class="pbd-was">(was ${s1})</span>` },
   ];
