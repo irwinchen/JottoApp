@@ -55,7 +55,7 @@ export class PatchView {
             <button type="button" class="btn ghost small" data-act="pb-clear">Clear</button>
             <button type="button" class="btn ghost small" data-act="pb-hint">Hint</button>
             <button type="button" class="btn ghost small" data-act="pb-finish" id="pb-finish">Give up</button>
-            <button type="button" class="btn small" data-act="pb-patch">Patch in</button>
+            <button type="button" class="btn primary small pb-submit" data-act="pb-patch"><span>Submit</span></button>
           </div>
         </div>
       </div>`;
@@ -147,13 +147,13 @@ export class PatchView {
         return `<li class="${x.score === top ? 'now' : ''}"><span class="rg-n">${n + 1}</span><span class="pb-words">${x.rows.join(' ')}</span><span class="pb-bar"><i style="width:${pct}%"></i></span><span class="rg-num">${x.score}</span></li>`;
       })
       .join('');
-    patch(this.root.querySelector('#pb-tape')!, tape || '<li class="pb-empty">Answers you patch in print here.</li>');
+    patch(this.root.querySelector('#pb-tape')!, tape || '<li class="pb-empty">Answers you submit print here.</li>');
     this.root.querySelector('#pb-tape')!.lastElementChild?.scrollIntoView({ block: 'nearest' });
 
     const status = this.root.querySelector<HTMLElement>('#pb-status')!;
     if (p.finished) status.textContent = `Top answer: ${p.puzzle.best.join(' · ')} (${bestScore})`;
     else if (!p.subs.length) status.textContent = 'Spaces on one cable share a letter. All other spaces differ. Make three real words.';
-    else status.textContent = 'Change some letters and patch in again to beat your best. Finish when you’re done.';
+    else status.textContent = 'Change some letters and submit again to beat your best. Finish when you’re done.';
     this.root.classList.toggle('done', p.finished);
     // With nothing patched in yet, ending the board is giving up.
     const fin = this.root.querySelector<HTMLButtonElement>('#pb-finish')!;
@@ -161,7 +161,7 @@ export class PatchView {
   }
 
   /** Cables: sagging curves between the jacks of joined spaces. */
-  /** Finish closes the board. Giving up (nothing patched in) asks for a second tap. */
+  /** Finish closes the board. Giving up (nothing submitted yet) asks for a second tap. */
   private finishOrGiveUp(el: HTMLElement): void {
     const p = this.current?.patch;
     if (!p) return;

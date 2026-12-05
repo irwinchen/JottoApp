@@ -79,7 +79,7 @@ export function cleanWords(): string[] {
 }
 
 let validSet: Set<string> | null = null;
-/** Players may patch in any valid word, rude ones included. */
+/** Players may submit any valid word, rude ones included. */
 export function isWord(w: string): boolean {
   validSet ??= new Set([...getValidWordsList(COLS), ...getSecretPool(COLS)]);
   return validSet.has(w);

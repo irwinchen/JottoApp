@@ -96,7 +96,7 @@ export function intro(id: GameId, length: number): Intro {
           'Spaces joined by a cable hold the same letter. All other spaces must be different.',
           'Type a letter and it fills every space on that cable.',
           'Letters score points. Common ones are worth 1, Q and Z are worth 10.',
-          'Patch in as often as you like. Beat par, then chase the top score.',
+          'Submit as often as you like. Beat par, then chase the top score.',
         ],
         carousel: true,
       };

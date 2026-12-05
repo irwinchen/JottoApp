@@ -1746,7 +1746,8 @@ html[data-theme='workshop'] .len-seg {
 
 /* Start: an orange bakelite function key, like an old adding machine's,
    with a domed cap, red lettering on an inset face, and a skirt it sinks onto */
-html[data-theme='workshop'] .btn.primary.start-btn {
+html[data-theme='workshop'] .btn.primary.start-btn,
+html[data-theme='workshop'] .btn.primary.pb-submit {
   flex: 0 1 11.5rem;
   align-self: center;
   min-height: 3.2rem;
@@ -1768,7 +1769,8 @@ html[data-theme='workshop'] .btn.primary.start-btn {
     filter 0.15s;
 }
 
-html[data-theme='workshop'] .btn.primary.start-btn span {
+html[data-theme='workshop'] .btn.primary.start-btn span,
+html[data-theme='workshop'] .btn.primary.pb-submit span {
   display: block;
   width: 100%;
   padding: 0.5rem 0.8rem 0.38rem;
@@ -1786,11 +1788,13 @@ html[data-theme='workshop'] .btn.primary.start-btn span {
   text-shadow: 0 1px 0 rgba(255, 220, 170, 0.6);
 }
 
-html[data-theme='workshop'] .btn.primary.start-btn:hover {
+html[data-theme='workshop'] .btn.primary.start-btn:hover,
+html[data-theme='workshop'] .btn.primary.pb-submit:hover {
   filter: brightness(1.05);
 }
 
-html[data-theme='workshop'] .btn.primary.start-btn:active {
+html[data-theme='workshop'] .btn.primary.start-btn:active,
+html[data-theme='workshop'] .btn.primary.pb-submit:active {
   transform: translateY(5px);
   box-shadow:
     inset 0 2px 0 rgba(255, 232, 190, 0.6),
@@ -1799,7 +1803,8 @@ html[data-theme='workshop'] .btn.primary.start-btn:active {
     0 3px 5px rgba(0, 0, 0, 0.6);
 }
 
-html[data-theme='workshop'] .btn.primary.start-btn:focus-visible {
+html[data-theme='workshop'] .btn.primary.start-btn:focus-visible,
+html[data-theme='workshop'] .btn.primary.pb-submit:focus-visible {
   outline: 2px solid var(--lamp);
   outline-offset: 5px;
 }
@@ -1834,4 +1839,48 @@ html[data-theme='workshop'] .pb-cell.hinted.sel {
     0 0 0 2px #070707,
     0 0 0 4px var(--lamp),
     0 0 16px rgba(255, 190, 80, 0.7);
+}
+
+/* Patchboard's Submit: the same orange key as START, sized for the button row */
+html[data-theme='workshop'] .btn.primary.pb-submit {
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.3rem;
+  margin-bottom: 6px;
+}
+
+html[data-theme='workshop'] .btn.primary.pb-submit span {
+  padding: 0.38rem 0.9rem 0.28rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+}
+
+/* phones: keep Patchboard's four buttons on one line */
+@media (max-width: 420px) {
+  html[data-theme='workshop'] .patch-game .ci-controls {
+    gap: 0.4rem;
+  }
+  html[data-theme='workshop'] .patch-game .ci-controls .btn.ghost {
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  html[data-theme='workshop'] .btn.primary.pb-submit span {
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
+    letter-spacing: 0.1em;
+    text-indent: 0.1em;
+  }
+}
+
+@media (max-width: 345px) {
+  html[data-theme='workshop'] .patch-game .ci-controls .btn {
+    font-size: 0.72rem;
+  }
+  html[data-theme='workshop'] .btn.primary.pb-submit span {
+    font-size: 0.74rem;
+  }
 }

@@ -223,7 +223,7 @@ export function patchIn(): void {
     return;
   }
   if (p.subs.some((s) => s.rows.join() === rows.join())) {
-    reject('Already patched in. Try something new');
+    reject('Already submitted. Try something new');
     return;
   }
   const before = bestSub(p);
@@ -292,7 +292,7 @@ export function hint(): void {
   const wrong = (g: number) => groups.some((gg, i) => gg === g && p.cells[i] !== par[i]);
   const open = [...new Set(groups)].filter((g) => !p.hinted.includes(g) && wrong(g));
   if (!open.length) {
-    toast('Your letters already make the par answer. Patch it in', 'info', 2200);
+    toast('Your letters already make the par answer. Submit it', 'info', 2200);
     return;
   }
   const size = (g: number) => groups.filter((gg) => gg === g).length;
@@ -356,7 +356,7 @@ function buildResult(p: PatchState, reward: number) {
             { label: `Top answer (${bestScore})`, word: p.puzzle.best.join(' ') },
           ],
     lines: [
-      ...(mine ? [`Your best: ${mine.rows.join(' · ')} (${best})`] : ['No answer patched in']),
+      ...(mine ? [`Your best: ${mine.rows.join(' · ')} (${best})`] : ['No answer submitted']),
       ...(p.hinted.length ? [`Hints used: ${p.hinted.length}`] : []),
       `${p.puzzle.answers.toLocaleString()} answers fit this board`,
       ...(p.practice ? [] : [`Streak ${st.streak} · Best ${st.bestStreak}`]),
