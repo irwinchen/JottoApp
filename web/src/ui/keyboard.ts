@@ -87,8 +87,14 @@ export class Keyboard {
 
   update(s: State): void {
     const inGame = s.screen === 'game';
-    const marks = inGame ? activeBoard().marks : null;
-    const locked = s.busy || (inGame && (s.over || s.offerToken || activeBoard().finished));
+    let marks: Record<string, string> | null = inGame ? activeBoard().marks : null;
+    let locked = s.busy || (inGame && (s.over || s.offerToken || activeBoard().finished));
+    if (s.screen === 'cipher' && s.cipher) {
+      // In Intercept, a lit key means you've already used that letter.
+      const used = new Set(Object.values(s.cipher.assign));
+      marks = Object.fromEntries([...this.keys.keys()].map((k) => [k, used.has(k) ? 'in' : 'none']));
+      locked = s.cipher.solved;
+    }
     const sig = `${s.screen}|${locked}|${s.markMode}|${marks ? Object.values(marks).join('') : ''}`;
     if (sig === this.sig) return;
     this.sig = sig;

@@ -174,7 +174,16 @@ html:not([data-screen='game']) .side {
   display: none !important;
 }
 
-html:not([data-screen='game']):not([data-screen='setup']) .keyboard {
+html:not([data-screen='game']):not([data-screen='setup']):not([data-screen='cipher']) .keyboard {
+  display: none;
+}
+
+html:not([data-screen='cipher']) .cipher {
+  display: none !important;
+}
+
+/* the Jotto notes pencil means nothing outside a Jotto game */
+.topbar:not(.in-game) [data-act='notes'] {
   display: none;
 }
 
@@ -299,6 +308,7 @@ html[data-screen='title'] .app {
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
 }
 
 .board {
@@ -1685,4 +1695,306 @@ body:not([data-sheet]) .scrim {
   45% {
     transform: scale(0.9) rotate(5deg);
   }
+}
+
+/* ==========================================================================
+   Intercept (daily cipher)
+   ========================================================================== */
+
+.cipher {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  padding: 0.4rem 0.35rem 0.3rem;
+}
+
+.ci-wrap {
+  width: min(100%, 40rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ci-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.ci-title h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+}
+
+.ci-instruments {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.ci-inst {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.ci-win {
+  min-width: 3.4rem;
+  padding: 0.28rem 0.5rem 0.2rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ci-lbl {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-2);
+}
+
+.ci-paper {
+  padding: 0.9rem 0.8rem 1rem;
+}
+
+.ci-msg {
+  --cell: clamp(1.45rem, calc((100vw - 3.5rem) / 12), 2.35rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: calc(var(--cell) * 0.5);
+  column-gap: calc(var(--cell) * 0.6);
+}
+
+.ci-word {
+  display: inline-flex;
+  gap: calc(var(--cell) * 0.08);
+}
+
+.ci-cell,
+.ci-punct {
+  width: var(--cell);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+
+.ci-punct {
+  width: calc(var(--cell) * 0.4);
+}
+
+.ci-plain {
+  height: calc(var(--cell) * 1.08);
+  width: 100%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-tile);
+  font-weight: 700;
+  font-size: calc(var(--cell) * 0.66);
+  line-height: 1;
+  border-bottom: 2px solid currentColor;
+}
+
+.ci-punct .ci-plain {
+  border-bottom: 0;
+}
+
+.ci-cipher {
+  margin-top: 0.12rem;
+  font-family: var(--font-mono);
+  font-size: calc(var(--cell) * 0.42);
+  line-height: 1.15;
+  opacity: 0.8;
+}
+
+.ci-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 1.4rem;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+
+.ci-lamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ci-lamp {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.ci-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.ci-status {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  min-width: 0;
+  flex: 1 1 12rem;
+}
+
+.ci-controls {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.cipher.done .ci-controls {
+  visibility: hidden;
+}
+
+.ci-msg.solved .ci-word {
+  animation: hop 0.5s both;
+}
+
+/* ---------- home screen: Intercept card + compact length switch ---------- */
+
+.intercept-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.85rem 1rem 0.8rem;
+  text-align: left;
+  overflow: hidden;
+}
+
+.ic-eyebrow {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  opacity: 0.75;
+}
+
+.ic-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+}
+
+.ic-desc {
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+.ic-status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.ic-lamp {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.ic-stamp {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.75rem;
+  transform: rotate(-7deg);
+  padding: 0.12rem 0.45rem 0.02rem;
+  font-family: var(--font-tile);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.mode-head {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.2rem;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--ink-2);
+}
+
+.mode-head::before,
+.mode-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.start-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.start-row .btn.big {
+  flex: 1;
+  min-width: 0;
+}
+
+.len-pick {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.len-lbl {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+}
+
+.seg-mini .seg-btn {
+  min-width: 2.4rem;
+  min-height: 2.5rem;
+  font-size: 0.95rem;
+}
+
+@media (max-height: 720px) {
+  .ci-msg {
+    --cell: clamp(1.35rem, calc((100vw - 3.5rem) / 13), 2rem);
+  }
+}
+
+/* In Intercept the keyboard sits right under the message: show notes up top. */
+html[data-screen='cipher'] .toast {
+  top: calc(var(--safe-t) + 3.6rem);
+  bottom: auto;
 }

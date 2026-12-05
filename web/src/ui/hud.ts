@@ -26,6 +26,8 @@ function modeLabel(s: State): string {
       return s.screen === 'game' ? `${esc(activeBoard().name)}'s turn` : `Pass &amp; play<span class="pill-extra"> · ${s.length}</span>`;
     case 'online':
       return s.online ? `Room ${esc(s.online.code)}<span class="pill-extra"> · ${s.length}</span>` : 'Online';
+    case 'intercept':
+      return s.cipher?.practice ? 'Practice intercept' : `Intercept<span class="pill-extra"> No.</span> ${s.cipher?.puzzle.number ?? ''}`;
   }
 }
 

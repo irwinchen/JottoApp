@@ -27,6 +27,7 @@ import {
   toast,
 } from '../state/game.js';
 import { loadOnline } from '../core/storage.js';
+import { shareText as interceptShareText, startIntercept, todayStatus, interceptStats } from '../intercept/controller.js';
 import { state, type Mode, type State } from '../state/store.js';
 import { esc, icon, onAct, patch } from './dom.js';
 import { formatTime } from '../state/game.js';
@@ -69,7 +70,24 @@ export class TitleScreen {
       },
       help: () => openSheet('help'),
       settings: () => openSheet('settings'),
+      intercept: () => startIntercept(todayStatus().status === 'solved'),
     });
+  }
+
+  private interceptCard(): string {
+    const t = todayStatus();
+    const st = interceptStats();
+    let status: string;
+    if (t.status === 'solved') status = `Decoded in ${formatTime(t.elapsedMs)}${st.streak > 1 ? ` · streak ${st.streak}` : ''} · tap for practice`;
+    else if (t.status === 'progress') status = `In progress · ${formatTime(t.elapsedMs)}`;
+    else status = 'New transmission today';
+    return `<button type="button" class="intercept-card ic-${t.status}" data-act="intercept">
+      <span class="ic-stamp" aria-hidden="true">Intercept</span>
+      <span class="ic-eyebrow">Daily cipher · No. ${t.number}</span>
+      <span class="ic-title">Intercept</span>
+      <span class="ic-desc">Decode today's enemy transmission</span>
+      <span class="ic-status"><i class="ic-lamp" aria-hidden="true"></i>${status}</span>
+    </button>`;
   }
 
   update(s: State): void {
@@ -95,21 +113,28 @@ export class TitleScreen {
           .join('')}</h1>
         <p class="title-sub">The word deduction game</p>
         ${ORNAMENT_RULE}
+        ${this.interceptCard()}
+        <div class="mode-head">Jotto</div>
         <div class="mode-grid" role="radiogroup" aria-label="Mode">
           ${MODES.map(
             (m) => `<button type="button" role="radio" aria-checked="${s.mode === m.id}" class="mode-card${s.mode === m.id ? ' on' : ''}" data-act="mode" data-mode="${m.id}">
               <span class="mode-title">${m.title}</span><span class="mode-desc">${m.desc}</span></button>`,
           ).join('')}
         </div>
-        <div class="seg seg-len" role="radiogroup" aria-label="Word length">
-          ${[5, 6]
-            .map(
-              (n) =>
-                `<button type="button" role="radio" aria-checked="${s.length === n}" class="seg-btn${s.length === n ? ' on' : ''}" data-act="len" data-len="${n}">${n} letters <small>${poolSize(n as 5 | 6)} words</small></button>`,
-            )
-            .join('')}
+        <div class="start-row">
+          <div class="len-pick">
+            <span class="len-lbl">Letters</span>
+            <div class="seg seg-mini" role="radiogroup" aria-label="Word length">
+              ${[5, 6]
+                .map(
+                  (n) =>
+                    `<button type="button" role="radio" aria-checked="${s.length === n}" class="seg-btn${s.length === n ? ' on' : ''}" data-act="len" data-len="${n}" title="${poolSize(n as 5 | 6)} words">${n}</button>`,
+                )
+                .join('')}
+            </div>
+          </div>
+          <button type="button" class="btn primary big" data-act="start">${s.mode === 'online' ? 'Continue' : 'Start Jotto'}</button>
         </div>
-        <button type="button" class="btn primary big" data-act="start">${s.mode === 'online' ? 'Continue' : 'Start'}</button>
         ${saved ? `<button type="button" class="btn ghost" data-act="resume">Resume online game ${esc(saved.code)}</button>` : ''}
         <div class="title-foot">
           <button type="button" class="link-btn" data-act="help">How to play</button>
@@ -312,7 +337,7 @@ export class Sheets {
     const r = state.result;
     if (!r) return;
     const rows = state.boards[0].guesses.map((g) => (g.exact ? '★' : '●'.repeat(g.overlap) + '○'.repeat(state.length - g.overlap))).join('\n');
-    const text = `Jotto ${state.length} letters: ${r.title}\n${rows}`;
+    const text = state.mode === 'intercept' ? interceptShareText() : `Jotto ${state.length} letters: ${r.title}\n${rows}`;
     try {
       if (navigator.share) await navigator.share({ text });
       else {
@@ -346,6 +371,7 @@ export class Sheets {
   }
 
   private help(s: State): string {
+    if (s.mode === 'intercept') return this.interceptHelp();
     const n = s.length;
     return `<h2>How to play</h2>
       ${ORNAMENT_RULE}
@@ -362,6 +388,18 @@ export class Sheets {
       <h3>Tokens</h3>
       <p>Win fast to earn tokens (the ◆ count at the top). When your 8th guess misses, a locked 9th row appears under your board: tap <strong>Unlock for 1 token</strong> to open it. Not available online, where both players always get 8.</p>
       <p class="muted small">Keyboard: type letters, Enter to submit, Backspace to delete, Esc to close panels.</p>`;
+  }
+
+  private interceptHelp(): string {
+    return `<h2>How Intercept works</h2>
+      ${ORNAMENT_RULE}
+      <p>An enemy message has been intercepted. Every letter has been swapped for another, the same way all through the message. Like the Enigma, <strong>no letter ever stands for itself</strong>.</p>
+      <p>Tap a letter in the message, then type the letter you think it really is. Every copy of that cipher letter fills in at once. One letter is decoded for you to start.</p>
+      <h3>Tools</h3>
+      <p><strong>Check</strong> lights a lamp for each letter you have right, without saying which ones. <strong>Hint</strong> decodes the selected letter for you. Both count against your result.</p>
+      <p>The line under the message shows how often the selected cipher letter appears. Common letters in English are E, T, A, O and N. One-letter words are almost always A or I.</p>
+      <h3>Daily</h3>
+      <p>Everyone gets the same intercept each day. Your progress is saved on this device. Decode it with no hints and at most one check for 2 tokens, otherwise 1. Practice intercepts are unlimited.</p>`;
   }
 
   private settings(s: State): string {

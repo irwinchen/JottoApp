@@ -530,3 +530,79 @@ html[data-theme='modern'] .offer-btn {
 html[data-theme='modern'] .offer-btn .token-gem {
   background: var(--bg);
 }
+
+/* ---------- Intercept ---------- */
+
+html[data-theme='modern'] .ci-title h2 {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-theme='modern'] .ci-win {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+html[data-theme='modern'] .ci-paper {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+html[data-theme='modern'] .ci-plain {
+  border-bottom-color: var(--line-strong);
+}
+
+html[data-theme='modern'] .ci-cell {
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+html[data-theme='modern'] .ci-cell.sel {
+  background: rgba(59, 109, 180, 0.14);
+}
+
+html[data-theme='modern'] .ci-cell.sel .ci-plain {
+  border-bottom-color: var(--in-bg);
+}
+
+html[data-theme='modern'] .ci-cell.locked .ci-plain {
+  color: var(--in-bg);
+}
+
+html[data-theme='modern'] .ci-lamp {
+  background: var(--line);
+}
+
+html[data-theme='modern'] .ci-lamp.on {
+  background: var(--in-bg);
+}
+
+html[data-theme='modern'] .intercept-card {
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--in-bg);
+  border-radius: 10px;
+}
+
+html[data-theme='modern'] .ic-title {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-theme='modern'] .ic-stamp {
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  opacity: 0.8;
+}
+
+html[data-theme='modern'] .ic-lamp {
+  background: var(--in-bg);
+}
+
+html[data-theme='modern'] .ic-solved .ic-lamp {
+  background: var(--ink);
+}

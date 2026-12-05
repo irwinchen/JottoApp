@@ -10,6 +10,8 @@ import { BoardView } from './ui/board.js';
 import { $ } from './ui/dom.js';
 import { celebrate } from './ui/fx.js';
 import { OpponentAlert } from './ui/alert.js';
+import { InterceptView } from './ui/intercept.js';
+import './intercept/controller.js';
 import { ActionBar, GaugeStrip, TopBar } from './ui/hud.js';
 import { Keyboard } from './ui/keyboard.js';
 import { NotesPanel, OpponentPanel } from './ui/panels.js';
@@ -24,6 +26,7 @@ const views = [
   new NotesPanel($('#notes')),
   new OpponentPanel($('#opponent')),
   new Stage($('#stage')),
+  new InterceptView($('#cipher')),
   new TitleScreen($('#title')),
   new Sheets($('#sheets')),
   new ToastView($('#toast')),
@@ -90,6 +93,7 @@ audio.setMusic(state.settings.music);
 // Solo clock: the gauge strip only re-renders when the shown second changes.
 window.setInterval(() => {
   if (state.screen === 'game' && state.mode === 'solo' && state.clockStart !== null) emit();
+  if (state.screen === 'cipher' && state.cipher && !state.cipher.solved) emit();
 }, 250);
 
 // ?room=ABCD opens the online lobby with the code filled in.

@@ -45,7 +45,14 @@ export const hooks = {
   celebrate: (): void => {},
   /** Loud "incoming" alert when the CPU or online opponent makes a guess. */
   opponentGuess: (_info: OpponentGuessInfo): void => {},
+  /** Intercept (the cipher game) plugs in here to avoid an import cycle. */
+  cipherKey: (_k: string): void => {},
+  leaveIntercept: (): void => {},
+  startPractice: (): void => {},
 };
+
+/** The Jotto mode to return to after leaving Intercept. */
+let lastJottoMode: Exclude<Mode, 'intercept'> = 'solo';
 
 const CPU_DELAY_MS = 850;
 let cpu: CpuSolver | null = null;
@@ -89,6 +96,8 @@ function modeNames(mode: Mode): [string, string] {
       return ['Player 1', 'Player 2'];
     case 'online':
       return ['You', 'Opponent'];
+    case 'intercept':
+      return ['You', ''];
   }
 }
 
@@ -117,6 +126,10 @@ function resetRound(mode: Mode): void {
 // ---------- navigation ----------
 
 export function goTitle(): void {
+  if (state.mode === 'intercept') {
+    hooks.leaveIntercept();
+    state.mode = lastJottoMode;
+  }
   resetRound(state.mode);
   state.screen = 'title';
   emit();
@@ -129,6 +142,7 @@ export function setLength(length: 5 | 6): void {
 
 export function setMode(mode: Mode): void {
   state.mode = mode;
+  if (mode !== 'intercept') lastJottoMode = mode;
   emit();
 }
 
@@ -144,6 +158,7 @@ export function closeSheet(): void {
 
 export function start(): void {
   audio.unlock();
+  if (state.mode === 'intercept') state.mode = lastJottoMode;
   const mode = state.mode;
   if (mode === 'online') {
     resetRound('online');
@@ -169,6 +184,10 @@ export function start(): void {
 }
 
 export function playAgain(): void {
+  if (state.mode === 'intercept') {
+    hooks.startPractice();
+    return;
+  }
   if (state.mode === 'online') {
     leaveOnline();
     start();
@@ -300,6 +319,10 @@ export function handoffContinue(): void {
 
 export function key(k: string): void {
   audio.unlock();
+  if (state.screen === 'cipher') {
+    hooks.cipherKey(k);
+    return;
+  }
   if (state.screen === 'setup') {
     if (!state.busy) setupKey(k);
     return;
