@@ -1562,24 +1562,47 @@ html[data-theme='workshop'] .pb-cell.sel {
     inset 0 -3px 5px rgba(0, 0, 0, 0.25);
 }
 
-/* jack: a nickel socket with the cable's colored plug */
+/* jack: a nickel socket; the plug (drawn in the cable layer) sits in it */
 html[data-theme='workshop'] .pb-jack {
   top: 100%;
-  background: radial-gradient(circle, var(--c) 0 45%, #111 50% 58%, #d2cfc8 62%, #6f6c66 100%);
+  z-index: 1;
+  background: radial-gradient(circle, #050505 0 40%, #2b2926 46%, #d2cfc8 58%, #6f6c66 100%);
   box-shadow: 0 0 0 1px #000;
 }
 
-html[data-theme='workshop'] .pb-cable {
-  stroke-width: 5;
-  stroke-dasharray: 2 2.4;
-  stroke-linecap: butt;
+/* braided cloth cables: dark edge, dyed body, diagonal weave, a soft sheen */
+html[data-theme='workshop'] .pb-wires path {
+  fill: none;
+  stroke-linecap: round;
 }
 
-html[data-theme='workshop'] .pb-cable-shadow {
-  stroke: var(--c);
-  stroke-width: 5;
-  filter: brightness(0.55);
-  stroke-linecap: round;
+html[data-theme='workshop'] .pbw-shadow {
+  stroke: rgba(0, 0, 0, 0.55);
+  transform: translate(2px, 5px);
+}
+
+html[data-theme='workshop'] .pbw-shadows rect {
+  fill: rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme='workshop'] .pbw-edge {
+  stroke: color-mix(in srgb, var(--cw) 45%, #000);
+}
+
+html[data-theme='workshop'] .pbw-body {
+  stroke: var(--cw);
+}
+
+html[data-theme='workshop'] .pbw-weave {
+  stroke: url(#pb-weave);
+}
+
+html[data-theme='workshop'] .pbw-sheen {
+  stroke: rgba(255, 238, 205, 0.22);
+}
+
+html[data-theme='workshop'] .patch-game.done .pb-wires {
+  filter: saturate(0.6);
 }
 
 html[data-theme='workshop'] .pb-bar {
