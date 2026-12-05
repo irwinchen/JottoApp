@@ -15,7 +15,10 @@ export interface Store {
 class RedisStore implements Store {
   constructor(private readonly r: Redis) {}
   async hgetall(key: string) {
-    return (await this.r.hgetall<Record<string, string>>(key)) ?? null;
+    // With automaticDeserialization off, Upstash returns HGETALL as the raw
+    // flat list [field, value, field, value, ...]. Turn it into an object.
+    const raw = (await this.r.hgetall(key)) as unknown;
+    return toRecord(raw);
   }
   async hsetnx(key: string, field: string, value: string) {
     return (await this.r.hsetnx(key, field, value)) === 1;
@@ -32,6 +35,24 @@ class RedisStore implements Store {
   async expire(key: string, seconds: number) {
     await this.r.expire(key, seconds);
   }
+}
+
+/** Accepts HGETALL output as a flat [k, v, ...] list or as an object. */
+export function toRecord(raw: unknown): Record<string, string> | null {
+  if (raw == null) return null;
+  const out: Record<string, string> = {};
+  if (Array.isArray(raw)) {
+    if (raw.length === 0) return null;
+    for (let i = 0; i + 1 < raw.length; i += 2) out[String(raw[i])] = String(raw[i + 1]);
+    return out;
+  }
+  if (typeof raw === 'object') {
+    const entries = Object.entries(raw as Record<string, unknown>);
+    if (entries.length === 0) return null;
+    for (const [k, v] of entries) out[k] = typeof v === 'string' ? v : JSON.stringify(v);
+    return out;
+  }
+  return null;
 }
 
 class MemoryStore implements Store {

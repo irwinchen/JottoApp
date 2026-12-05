@@ -105,3 +105,14 @@ describe('online room api', () => {
     expect(res.status).toBe(403);
   });
 });
+
+import { toRecord } from '../api/_lib/store.js';
+
+describe('redis hgetall parsing', () => {
+  it('handles the flat list Upstash returns without deserialization', () => {
+    expect(toRecord(['created', '1', 'length', '6', 'n0', 'Irwin'])).toEqual({ created: '1', length: '6', n0: 'Irwin' });
+    expect(toRecord([])).toBeNull();
+    expect(toRecord(null)).toBeNull();
+    expect(toRecord({ a: 'b' })).toEqual({ a: 'b' });
+  });
+});
