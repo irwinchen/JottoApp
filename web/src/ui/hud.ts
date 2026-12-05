@@ -30,8 +30,6 @@ function modeLabel(s: State): string {
       return s.patch?.practice ? 'Practice board' : `Patchboard<span class="pill-extra"> No.</span> ${s.patch?.puzzle.number ?? ''}`;
     case 'rotor':
       return s.rotor?.practice ? 'Practice rotor' : `Rotor<span class="pill-extra"> No.</span> ${s.rotor?.puzzle.number ?? ''}`;
-    case 'intercept':
-      return s.cipher?.practice ? 'Practice intercept' : `Intercept<span class="pill-extra"> No.</span> ${s.cipher?.puzzle.number ?? ''}`;
   }
 }
 

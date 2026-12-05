@@ -46,11 +46,7 @@ export const hooks = {
   celebrate: (): void => {},
   /** Loud "incoming" alert when the CPU or online opponent makes a guess. */
   opponentGuess: (_info: OpponentGuessInfo): void => {},
-  /** Intercept (the cipher game) plugs in here to avoid an import cycle. */
-  cipherKey: (_k: string): void => {},
-  leaveIntercept: (): void => {},
-  startPractice: (): void => {},
-  /** Rotor plugs in the same way. */
+  /** Rotor plugs in here to avoid an import cycle. */
   rotorKey: (_k: string): void => {},
   leaveRotor: (): void => {},
   startRotorPractice: (): void => {},
@@ -60,10 +56,10 @@ export const hooks = {
   startPatchPractice: (): void => {},
 };
 
-const SIDE_GAMES: Mode[] = ['intercept', 'rotor', 'patch'];
+const SIDE_GAMES: Mode[] = ['rotor', 'patch'];
 
-/** The Jotto mode to return to after leaving Intercept. */
-let lastJottoMode: Exclude<Mode, 'intercept' | 'rotor' | 'patch'> = 'solo';
+/** The Jotto mode to return to after leaving a daily puzzle. */
+let lastJottoMode: Exclude<Mode, 'rotor' | 'patch'> = 'solo';
 
 const CPU_DELAY_MS = 850;
 let cpu: CpuSolver | null = null;
@@ -107,7 +103,6 @@ function modeNames(mode: Mode): [string, string] {
       return ['Player 1', 'Player 2'];
     case 'online':
       return ['You', 'Opponent'];
-    case 'intercept':
     case 'rotor':
     case 'patch':
       return ['You', ''];
@@ -139,7 +134,6 @@ function resetRound(mode: Mode): void {
 // ---------- navigation ----------
 
 export function goTitle(): void {
-  if (state.mode === 'intercept') hooks.leaveIntercept();
   if (state.mode === 'rotor') hooks.leaveRotor();
   if (state.mode === 'patch') hooks.leavePatch();
   if (SIDE_GAMES.includes(state.mode)) state.mode = lastJottoMode;
@@ -206,10 +200,6 @@ export function start(): void {
 }
 
 export function playAgain(): void {
-  if (state.mode === 'intercept') {
-    hooks.startPractice();
-    return;
-  }
   if (state.mode === 'rotor') {
     hooks.startRotorPractice();
     return;
@@ -349,10 +339,6 @@ export function handoffContinue(): void {
 
 export function key(k: string): void {
   audio.unlock();
-  if (state.screen === 'cipher') {
-    hooks.cipherKey(k);
-    return;
-  }
   if (state.screen === 'rotor') {
     hooks.rotorKey(k);
     return;

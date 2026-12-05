@@ -531,7 +531,7 @@ html[data-theme='modern'] .offer-btn .token-gem {
   background: var(--bg);
 }
 
-/* ---------- Intercept ---------- */
+/* ---------- daily puzzle header instruments ---------- */
 
 html[data-theme='modern'] .ci-title h2 {
   font-weight: 600;
@@ -544,42 +544,7 @@ html[data-theme='modern'] .ci-win {
   background: var(--bg);
 }
 
-html[data-theme='modern'] .ci-paper {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg);
-}
-
-html[data-theme='modern'] .ci-plain {
-  border-bottom-color: var(--line-strong);
-}
-
-html[data-theme='modern'] .ci-cell {
-  cursor: pointer;
-  border-radius: 4px;
-}
-
-html[data-theme='modern'] .ci-cell.sel {
-  background: rgba(59, 109, 180, 0.14);
-}
-
-html[data-theme='modern'] .ci-cell.sel .ci-plain {
-  border-bottom-color: var(--in-bg);
-}
-
-html[data-theme='modern'] .ci-cell.locked .ci-plain {
-  color: var(--in-bg);
-}
-
-html[data-theme='modern'] .ci-lamp {
-  background: var(--line);
-}
-
-html[data-theme='modern'] .ci-lamp.on {
-  background: var(--in-bg);
-}
-
-html[data-theme='modern'] .intercept-card {
+html[data-theme='modern'] .daily-card {
   color: var(--ink);
   background: var(--bg);
   border: 1px solid var(--line);
@@ -671,7 +636,6 @@ html[data-theme='modern'] .rg-read i {
 html[data-theme='modern'] .rg-read i.on {
   background: var(--in-bg);
 }
-
 
 /* ---------- Patchboard ---------- */
 

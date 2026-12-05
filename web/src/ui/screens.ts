@@ -28,7 +28,6 @@ import {
   toast,
 } from '../state/game.js';
 import { loadOnline } from '../core/storage.js';
-import { shareText as interceptShareText } from '../intercept/controller.js';
 import { rotorShareText, rotorStats, startRotor, todayRotor } from '../rotor/controller.js';
 import { patchShareText, patchStats, startPatchboard, todayPatch } from '../patchboard/controller.js';
 import { state, type Mode, type State } from '../state/store.js';
@@ -89,7 +88,7 @@ export class TitleScreen {
     else if (t.status === 'gaveup') status = 'Jammed today';
     else if (t.status === 'progress') status = `${t.moves} move${t.moves === 1 ? '' : 's'} · par ${t.par}`;
     else status = `New · par ${t.par}`;
-    return `<button type="button" class="intercept-card rotor-card ic-${t.status}" data-act="rotor">
+    return `<button type="button" class="daily-card rotor-card ic-${t.status}" data-act="rotor">
       <span class="ic-eyebrow">Daily · No. ${t.number}</span>
       <span class="ic-title">Rotor</span>
       <span class="ic-desc">Turn one letter at a time to reach the hidden word</span>
@@ -105,7 +104,7 @@ export class TitleScreen {
     else if (t.status === 'progress') status = t.best ? `Best ${t.best} · par ${t.par}` : `In progress · par ${t.par}`;
     else status = `New · par ${t.par}`;
     const s = t.status === 'done' ? 'solved' : t.status;
-    return `<button type="button" class="intercept-card patch-card ic-${s}" data-act="patch">
+    return `<button type="button" class="daily-card patch-card ic-${s}" data-act="patch">
       <span class="ic-eyebrow">Daily · No. ${t.number}</span>
       <span class="ic-title">Patchboard</span>
       <span class="ic-desc">Fill the wired board with the best words you can</span>
@@ -361,12 +360,10 @@ export class Sheets {
     if (!r) return;
     const rows = state.boards[0].guesses.map((g) => (g.exact ? '★' : '●'.repeat(g.overlap) + '○'.repeat(state.length - g.overlap))).join('\n');
     const text =
-      state.mode === 'intercept'
-        ? interceptShareText()
-        : state.mode === 'rotor'
-          ? rotorShareText()
-          : state.mode === 'patch'
-            ? patchShareText()
+      state.mode === 'rotor'
+        ? rotorShareText()
+        : state.mode === 'patch'
+          ? patchShareText()
           : `Jotto ${state.length} letters: ${r.title}\n${rows}`;
     try {
       if (navigator.share) await navigator.share({ text });
@@ -421,7 +418,6 @@ export class Sheets {
   }
 
   private help(s: State): string {
-    if (s.mode === 'intercept') return this.interceptHelp();
     if (s.mode === 'rotor') return this.rotorHelp();
     if (s.mode === 'patch') return this.patchHelp();
     const n = s.length;
@@ -461,18 +457,6 @@ export class Sheets {
       <h3>Par</h3>
       <p>Par is the fewest moves using everyday words. Know an obscure word? It might get you under par. Making par earns 2 tokens for Jotto, otherwise 1.</p>
       <p>The tape keeps every move and its reading. Stuck? <strong>Give up</strong> shows the hidden word and a short route. Everyone gets the same puzzle each day; practice puzzles are unlimited.</p>`;
-  }
-
-  private interceptHelp(): string {
-    return `<h2>How Intercept works</h2>
-      ${ORNAMENT_RULE}
-      <p>An enemy message has been intercepted. Every letter has been swapped for another, the same way all through the message. Like the Enigma, <strong>no letter ever stands for itself</strong>.</p>
-      <p>Tap a letter in the message, then type the letter you think it really is. Every copy of that cipher letter fills in at once. One letter is decoded for you to start.</p>
-      <h3>Tools</h3>
-      <p><strong>Check</strong> lights a lamp for each letter you have right, without saying which ones. <strong>Hint</strong> decodes the selected letter for you. Both count against your result.</p>
-      <p>The line under the message shows how often the selected cipher letter appears. Common letters in English are E, T, A, O and N. One-letter words are almost always A or I.</p>
-      <h3>Daily</h3>
-      <p>Everyone gets the same intercept each day. Your progress is saved on this device. Decode it with no hints and at most one check for 2 tokens, otherwise 1. Practice intercepts are unlimited.</p>`;
   }
 
   private settings(s: State): string {

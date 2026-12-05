@@ -97,12 +97,6 @@ export class Keyboard {
       marks = null;
       locked = s.rotor.solved || s.rotor.gaveUp;
     }
-    if (s.screen === 'cipher' && s.cipher) {
-      // In Intercept, a lit key means you've already used that letter.
-      const used = new Set(Object.values(s.cipher.assign));
-      marks = Object.fromEntries([...this.keys.keys()].map((k) => [k, used.has(k) ? 'in' : 'none']));
-      locked = s.cipher.solved;
-    }
     const sig = `${s.screen}|${locked}|${s.markMode}|${marks ? Object.values(marks).join('') : ''}`;
     if (sig === this.sig) return;
     this.sig = sig;

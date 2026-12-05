@@ -174,12 +174,8 @@ html:not([data-screen='game']) .side {
   display: none !important;
 }
 
-html:not([data-screen='game']):not([data-screen='setup']):not([data-screen='cipher']):not([data-screen='rotor']):not([data-screen='patch']) .keyboard {
+html:not([data-screen='game']):not([data-screen='setup']):not([data-screen='rotor']):not([data-screen='patch']) .keyboard {
   display: none;
-}
-
-html:not([data-screen='cipher']) .cipher {
-  display: none !important;
 }
 
 html:not([data-screen='rotor']) #rotor-game,
@@ -1703,23 +1699,8 @@ body:not([data-sheet]) .scrim {
 }
 
 /* ==========================================================================
-   Intercept (daily cipher)
+   Daily puzzle panel header and footer (shared by Rotor and Patchboard)
    ========================================================================== */
-
-.cipher {
-  min-height: 0;
-  overflow-y: auto;
-  display: flex;
-  justify-content: center;
-  padding: 0.4rem 0.35rem 0.3rem;
-}
-
-.ci-wrap {
-  width: min(100%, 40rem);
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
 
 .ci-head {
   display: flex;
@@ -1766,88 +1747,6 @@ body:not([data-sheet]) .scrim {
   color: var(--ink-2);
 }
 
-.ci-paper {
-  padding: 0.9rem 0.8rem 1rem;
-}
-
-.ci-msg {
-  --cell: clamp(1.45rem, calc((100vw - 3.5rem) / 12), 2.35rem);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  row-gap: calc(var(--cell) * 0.5);
-  column-gap: calc(var(--cell) * 0.6);
-}
-
-.ci-word {
-  display: inline-flex;
-  gap: calc(var(--cell) * 0.08);
-}
-
-.ci-cell,
-.ci-punct {
-  width: var(--cell);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  color: inherit;
-}
-
-.ci-punct {
-  width: calc(var(--cell) * 0.4);
-}
-
-.ci-plain {
-  height: calc(var(--cell) * 1.08);
-  width: 100%;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-tile);
-  font-weight: 700;
-  font-size: calc(var(--cell) * 0.66);
-  line-height: 1;
-  border-bottom: 2px solid currentColor;
-}
-
-.ci-punct .ci-plain {
-  border-bottom: 0;
-}
-
-.ci-cipher {
-  margin-top: 0.12rem;
-  font-family: var(--font-mono);
-  font-size: calc(var(--cell) * 0.42);
-  line-height: 1.15;
-  opacity: 0.8;
-}
-
-.ci-check {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 1.4rem;
-  font-size: 0.78rem;
-  color: var(--ink-2);
-}
-
-.ci-lamps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.ci-lamp {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
-
 .ci-foot {
   display: flex;
   align-items: center;
@@ -1869,17 +1768,9 @@ body:not([data-sheet]) .scrim {
   gap: 0.35rem;
 }
 
-.cipher.done .ci-controls {
-  visibility: hidden;
-}
+/* ---------- home screen: daily puzzle cards + compact length switch ---------- */
 
-.ci-msg.solved .ci-word {
-  animation: hop 0.5s both;
-}
-
-/* ---------- home screen: Intercept card + compact length switch ---------- */
-
-.intercept-card {
+.daily-card {
   position: relative;
   width: 100%;
   display: flex;
@@ -1992,14 +1883,7 @@ body:not([data-sheet]) .scrim {
   font-size: 0.95rem;
 }
 
-@media (max-height: 720px) {
-  .ci-msg {
-    --cell: clamp(1.35rem, calc((100vw - 3.5rem) / 13), 2rem);
-  }
-}
-
-/* In Intercept the keyboard sits right under the message: show notes up top. */
-html[data-screen='cipher'] .toast,
+/* In the daily puzzles the keyboard sits right under the board: show notes up top. */
 html[data-screen='rotor'] .toast,
 html[data-screen='patch'] .toast {
   top: calc(var(--safe-t) + 3.6rem);
@@ -2202,7 +2086,6 @@ html[data-screen='patch'] .toast {
   visibility: hidden;
 }
 
-
 /* ---------- home: the two daily puzzles side by side ---------- */
 
 .daily-row {
@@ -2212,7 +2095,7 @@ html[data-screen='patch'] .toast {
   width: 100%;
 }
 
-.daily-row .intercept-card {
+.daily-row .daily-card {
   padding: 0.7rem 0.75rem 0.7rem;
 }
 

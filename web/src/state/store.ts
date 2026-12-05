@@ -2,14 +2,13 @@
 // a cheap signature of the slice it draws and skips work when nothing changed.
 import type { Guess } from '../../shared/rules.js';
 import type { RoomView } from '../../shared/online.js';
-import type { Puzzle } from '../intercept/engine.js';
 import type { RotorPuzzle } from '../rotor/engine.js';
 import type { Patchboard } from '../patchboard/engine.js';
 import { loadSettings, loadStats, type Settings, type Stats } from '../core/storage.js';
 
-export type Mode = 'solo' | 'cpu' | 'local' | 'online' | 'intercept' | 'rotor' | 'patch';
+export type Mode = 'solo' | 'cpu' | 'local' | 'online' | 'rotor' | 'patch';
 export type Mark = 'none' | 'out' | 'in';
-export type Screen = 'title' | 'setup' | 'handoff' | 'game' | 'lobby' | 'waiting' | 'cipher' | 'rotor' | 'patch';
+export type Screen = 'title' | 'setup' | 'handoff' | 'game' | 'lobby' | 'waiting' | 'rotor' | 'patch';
 export type Sheet = null | 'notes' | 'opponent' | 'help' | 'settings' | 'result' | 'intro';
 
 export interface Pin {
@@ -45,21 +44,6 @@ export interface Toast {
   kind: 'info' | 'error' | 'good';
 }
 
-export interface CipherState {
-  puzzle: Puzzle;
-  /** cipher letter -> the plain letter the player assigned */
-  assign: Record<string, string>;
-  /** Cipher letters given free or revealed by hints; can't be changed. */
-  locked: string[];
-  selected: string | null;
-  checks: number;
-  hints: number;
-  elapsedMs: number;
-  clockStart: number | null;
-  solved: boolean;
-  lastCheck: { correct: number; total: number } | null;
-  practice: boolean;
-}
 
 export interface RotorState {
   puzzle: RotorPuzzle;
@@ -114,8 +98,6 @@ export interface State {
   lastRevealRow: number | null;
   online: { code: string; token: string; seat: 0 | 1; view: RoomView | null } | null;
   lobby: { code: string; error: string; busy: boolean };
-  /** The Intercept cipher puzzle in play, if any. */
-  cipher: CipherState | null;
   /** The Rotor puzzle in play, if any. */
   rotor: RotorState | null;
   /** The Patchboard in play, if any. */
@@ -170,7 +152,6 @@ export const state: State = {
   lastRevealRow: null,
   online: null,
   lobby: { code: '', error: '', busy: false },
-  cipher: null,
   rotor: null,
   patch: null,
   intro: null,

@@ -10,8 +10,6 @@ import { BoardView } from './ui/board.js';
 import { $ } from './ui/dom.js';
 import { celebrate } from './ui/fx.js';
 import { OpponentAlert } from './ui/alert.js';
-import { InterceptView } from './ui/intercept.js';
-import './intercept/controller.js';
 import './rotor/controller.js';
 import { RotorView } from './ui/rotor.js';
 import './patchboard/controller.js';
@@ -20,6 +18,13 @@ import { ActionBar, GaugeStrip, TopBar } from './ui/hud.js';
 import { Keyboard } from './ui/keyboard.js';
 import { NotesPanel, OpponentPanel } from './ui/panels.js';
 import { Sheets, Stage, TitleScreen, ToastView } from './ui/screens.js';
+
+// Intercept (a retired daily cipher) kept progress here; clear what's left.
+try {
+  localStorage.removeItem('jotto.intercept.v1');
+} catch {
+  /* storage blocked: nothing to clear */
+}
 
 const views = [
   new TopBar($('#topbar')),
@@ -30,7 +35,6 @@ const views = [
   new NotesPanel($('#notes')),
   new OpponentPanel($('#opponent')),
   new Stage($('#stage')),
-  new InterceptView($('#cipher')),
   new RotorView($('#rotor-game')),
   new PatchView($('#patch-game')),
   new TitleScreen($('#title')),
@@ -107,7 +111,6 @@ audio.setMusic(state.settings.music);
 // Solo clock: the gauge strip only re-renders when the shown second changes.
 window.setInterval(() => {
   if (state.screen === 'game' && state.mode === 'solo' && state.clockStart !== null) emit();
-  if (state.screen === 'cipher' && state.cipher && !state.cipher.solved) emit();
   if (state.screen === 'rotor' && state.rotor && !state.rotor.solved && !state.rotor.gaveUp) emit();
 }, 250);
 
