@@ -6,7 +6,6 @@ import { audio } from '../core/audio.js';
 import { CpuSolver } from '../core/solver.js';
 import {
   clearOnline,
-  loadOnline,
   saveOnline,
   saveSettings,
   saveStats,
@@ -238,8 +237,8 @@ export async function lockSetupWord(): Promise<void> {
   }
 
   if (state.mode === 'online' && state.online) {
-    const session = loadOnline();
-    if (!session) return;
+    // Use this tab's own credentials: another tab may have saved a different seat.
+    const session = state.online;
     state.busy = true;
     emit();
     const res = await call({ action: 'lock', code: session.code, token: session.token, word });
@@ -716,7 +715,7 @@ function enterRoom(view: RoomView, token: string): void {
 export function resumeOnline(code: string, token: string, seat: 0 | 1, view?: RoomView): void {
   resetRound('online');
   state.length = view?.length ?? state.length;
-  state.online = { code, seat, view: null };
+  state.online = { code, token, seat, view: null };
   state.screen = 'waiting';
   poller = new Poller(
     code,
@@ -823,8 +822,8 @@ function onlineResult(v: RoomView): void {
 }
 
 async function submitOnline(word: string): Promise<void> {
-  const session = loadOnline();
-  if (!session || !state.online) return;
+  const session = state.online;
+  if (!session) return;
   if (word.length !== state.length) return reject(`Enter ${state.length} letters`);
   state.busy = true;
   emit();

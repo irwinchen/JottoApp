@@ -66,7 +66,7 @@ export interface State {
   shakeRow: number;
   toast: Toast | null;
   lastRevealRow: number | null;
-  online: { code: string; seat: 0 | 1; view: RoomView | null } | null;
+  online: { code: string; token: string; seat: 0 | 1; view: RoomView | null } | null;
   lobby: { code: string; error: string; busy: boolean };
   stats: Stats;
   settings: Settings;
