@@ -606,3 +606,113 @@ html[data-theme='modern'] .ic-lamp {
 html[data-theme='modern'] .ic-solved .ic-lamp {
   background: var(--ink);
 }
+
+/* ---------- Rotor ---------- */
+
+html[data-theme='modern'] .rotor-game .ci-title h2 {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-theme='modern'] .rotor-game .ci-win {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+html[data-theme='modern'] .rg-drum {
+  border: 2px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+html[data-theme='modern'] .rg-cur {
+  width: 100%;
+  text-align: center;
+}
+
+html[data-theme='modern'] .rg-wheel {
+  display: none;
+}
+
+html[data-theme='modern'] .rg-lamp {
+  background: transparent;
+}
+
+html[data-theme='modern'] .rg-rotor.sel .rg-drum {
+  border-color: var(--in-bg);
+  box-shadow: 0 0 0 2px var(--in-bg);
+}
+
+html[data-theme='modern'] .rg-rotor.sel .rg-lamp {
+  background: var(--in-bg);
+}
+
+html[data-theme='modern'] .rg-rotor.won .rg-drum {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+html[data-theme='modern'] .rg-tape-wrap {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+html[data-theme='modern'] .rg-tape li.now .rg-word {
+  color: var(--in-bg);
+}
+
+html[data-theme='modern'] .rg-read i {
+  background: var(--line);
+}
+
+html[data-theme='modern'] .rg-read i.on {
+  background: var(--in-bg);
+}
+
+
+/* ---------- Patchboard ---------- */
+
+html[data-theme='modern'] .pb-cell {
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 6px;
+}
+
+html[data-theme='modern'] .pb-cell.filled {
+  border-color: var(--line-strong);
+}
+
+html[data-theme='modern'] .pb-cell.linked {
+  background: rgba(59, 109, 180, 0.1);
+}
+
+html[data-theme='modern'] .pb-cell.sel {
+  border-color: var(--in-bg);
+  box-shadow: 0 0 0 2px var(--in-bg);
+}
+
+html[data-theme='modern'] .pb-cable-shadow {
+  display: none;
+}
+
+html[data-theme='modern'] .pb-cable {
+  stroke-width: 3;
+  opacity: 0.85;
+}
+
+html[data-theme='modern'] .pb-bar {
+  background: var(--line);
+  border-radius: 3px;
+}
+
+html[data-theme='modern'] .pb-bar i {
+  background: var(--in-bg);
+  border-radius: 3px;
+}
+
+html[data-theme='modern'] .patch-game.done .pb-cell {
+  opacity: 0.7;
+}

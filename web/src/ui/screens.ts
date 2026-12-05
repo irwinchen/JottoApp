@@ -27,7 +27,9 @@ import {
   toast,
 } from '../state/game.js';
 import { loadOnline } from '../core/storage.js';
-import { shareText as interceptShareText, startIntercept, todayStatus, interceptStats } from '../intercept/controller.js';
+import { shareText as interceptShareText } from '../intercept/controller.js';
+import { rotorShareText, rotorStats, startRotor, todayRotor } from '../rotor/controller.js';
+import { patchShareText, patchStats, startPatchboard, todayPatch } from '../patchboard/controller.js';
 import { state, type Mode, type State } from '../state/store.js';
 import { esc, icon, onAct, patch } from './dom.js';
 import { formatTime } from '../state/game.js';
@@ -70,22 +72,42 @@ export class TitleScreen {
       },
       help: () => openSheet('help'),
       settings: () => openSheet('settings'),
-      intercept: () => startIntercept(todayStatus().status === 'solved'),
+      patch: () => startPatchboard(todayPatch().status === 'done'),
+      rotor: () => {
+        const t = todayRotor().status;
+        startRotor(t === 'solved' || t === 'gaveup');
+      },
     });
   }
 
-  private interceptCard(): string {
-    const t = todayStatus();
-    const st = interceptStats();
+  private rotorCard(): string {
+    const t = todayRotor();
+    const st = rotorStats();
     let status: string;
-    if (t.status === 'solved') status = `Decoded in ${formatTime(t.elapsedMs)}${st.streak > 1 ? ` · streak ${st.streak}` : ''} · tap for practice`;
-    else if (t.status === 'progress') status = `In progress · ${formatTime(t.elapsedMs)}`;
-    else status = 'New transmission today';
-    return `<button type="button" class="intercept-card ic-${t.status}" data-act="intercept">
-      <span class="ic-stamp" aria-hidden="true">Intercept</span>
-      <span class="ic-eyebrow">Daily cipher · No. ${t.number}</span>
-      <span class="ic-title">Intercept</span>
-      <span class="ic-desc">Decode today's enemy transmission</span>
+    if (t.status === 'solved') status = `Done in ${t.moves} (par ${t.par})${st.streak > 1 ? ` · streak ${st.streak}` : ''}`;
+    else if (t.status === 'gaveup') status = 'Jammed today';
+    else if (t.status === 'progress') status = `${t.moves} move${t.moves === 1 ? '' : 's'} · par ${t.par}`;
+    else status = `New · par ${t.par}`;
+    return `<button type="button" class="intercept-card rotor-card ic-${t.status}" data-act="rotor">
+      <span class="ic-eyebrow">Daily · No. ${t.number}</span>
+      <span class="ic-title">Rotor</span>
+      <span class="ic-desc">Turn one letter at a time to reach the hidden word</span>
+      <span class="ic-status"><i class="ic-lamp" aria-hidden="true"></i>${status}</span>
+    </button>`;
+  }
+
+  private patchCard(): string {
+    const t = todayPatch();
+    const st = patchStats();
+    let status: string;
+    if (t.status === 'done') status = `Closed at ${t.best} (par ${t.par})${st.streak > 1 ? ` · streak ${st.streak}` : ''}`;
+    else if (t.status === 'progress') status = t.best ? `Best ${t.best} · par ${t.par}` : `In progress · par ${t.par}`;
+    else status = `New · par ${t.par}`;
+    const s = t.status === 'done' ? 'solved' : t.status;
+    return `<button type="button" class="intercept-card patch-card ic-${s}" data-act="patch">
+      <span class="ic-eyebrow">Daily · No. ${t.number}</span>
+      <span class="ic-title">Patchboard</span>
+      <span class="ic-desc">Fill the wired board with the best words you can</span>
       <span class="ic-status"><i class="ic-lamp" aria-hidden="true"></i>${status}</span>
     </button>`;
   }
@@ -113,7 +135,7 @@ export class TitleScreen {
           .join('')}</h1>
         <p class="title-sub">The word deduction game</p>
         ${ORNAMENT_RULE}
-        ${this.interceptCard()}
+        <div class="daily-row">${this.rotorCard()}${this.patchCard()}</div>
         <div class="mode-head">Jotto</div>
         <div class="mode-grid" role="radiogroup" aria-label="Mode">
           ${MODES.map(
@@ -337,7 +359,14 @@ export class Sheets {
     const r = state.result;
     if (!r) return;
     const rows = state.boards[0].guesses.map((g) => (g.exact ? '★' : '●'.repeat(g.overlap) + '○'.repeat(state.length - g.overlap))).join('\n');
-    const text = state.mode === 'intercept' ? interceptShareText() : `Jotto ${state.length} letters: ${r.title}\n${rows}`;
+    const text =
+      state.mode === 'intercept'
+        ? interceptShareText()
+        : state.mode === 'rotor'
+          ? rotorShareText()
+          : state.mode === 'patch'
+            ? patchShareText()
+          : `Jotto ${state.length} letters: ${r.title}\n${rows}`;
     try {
       if (navigator.share) await navigator.share({ text });
       else {
@@ -372,6 +401,8 @@ export class Sheets {
 
   private help(s: State): string {
     if (s.mode === 'intercept') return this.interceptHelp();
+    if (s.mode === 'rotor') return this.rotorHelp();
+    if (s.mode === 'patch') return this.patchHelp();
     const n = s.length;
     return `<h2>How to play</h2>
       ${ORNAMENT_RULE}
@@ -388,6 +419,27 @@ export class Sheets {
       <h3>Tokens</h3>
       <p>Win fast to earn tokens (the ◆ count at the top). When your 8th guess misses, a locked 9th row appears under your board: tap <strong>Unlock for 1 token</strong> to open it. Not available online, where both players always get 8.</p>
       <p class="muted small">Keyboard: type letters, Enter to submit, Backspace to delete, Esc to close panels.</p>`;
+  }
+
+  private patchHelp(): string {
+    return `<h2>How Patchboard works</h2>
+      ${ORNAMENT_RULE}
+      <p>Fill three rows of five squares so each row is a real word.</p>
+      <p>The cables are the only clue. Squares joined by a cable hold the <strong>same</strong> letter. Squares not joined must all be <strong>different</strong>. Type a letter and it fills every square on that cable.</p>
+      <h3>Score</h3>
+      <p>Every letter is worth points: common ones 1, Q and Z 10. Your score is the total of all 15 squares. Lots of answers fit, so the game is finding a better one.</p>
+      <p><strong>Patch in</strong> to record an answer, then change letters and try again. Par is the best you can do with everyday words. The needle's full swing is the top score using any word. Your first answer earns a token, reaching par earns another. <strong>Finish</strong> shows the top answer.</p>`;
+  }
+
+  private rotorHelp(): string {
+    return `<h2>How Rotor works</h2>
+      ${ORNAMENT_RULE}
+      <p>The rotors spell a real word. Somewhere there's a hidden five-letter word. Get there.</p>
+      <p>Each move, turn <strong>one</strong> rotor to a new letter: tap a rotor (or use ← →), then type the letter. The new word has to be real. STORM can become STORK, but never STXRM.</p>
+      <p>The needle shows how many letters sit in the right place. Watch how it moves when you turn a rotor: up means your new letter is right, down means the old one was.</p>
+      <h3>Par</h3>
+      <p>Par is the fewest moves using everyday words. Know an obscure word? It might get you under par. Making par earns 2 tokens for Jotto, otherwise 1.</p>
+      <p>The tape keeps every move and its reading. Stuck? <strong>Give up</strong> shows the hidden word and a short route. Everyone gets the same puzzle each day; practice puzzles are unlimited.</p>`;
   }
 
   private interceptHelp(): string {

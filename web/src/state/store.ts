@@ -3,11 +3,13 @@
 import type { Guess } from '../../shared/rules.js';
 import type { RoomView } from '../../shared/online.js';
 import type { Puzzle } from '../intercept/engine.js';
+import type { RotorPuzzle } from '../rotor/engine.js';
+import type { Patchboard } from '../patchboard/engine.js';
 import { loadSettings, loadStats, type Settings, type Stats } from '../core/storage.js';
 
-export type Mode = 'solo' | 'cpu' | 'local' | 'online' | 'intercept';
+export type Mode = 'solo' | 'cpu' | 'local' | 'online' | 'intercept' | 'rotor' | 'patch';
 export type Mark = 'none' | 'out' | 'in';
-export type Screen = 'title' | 'setup' | 'handoff' | 'game' | 'lobby' | 'waiting' | 'cipher';
+export type Screen = 'title' | 'setup' | 'handoff' | 'game' | 'lobby' | 'waiting' | 'cipher' | 'rotor' | 'patch';
 export type Sheet = null | 'notes' | 'opponent' | 'help' | 'settings' | 'result';
 
 export interface Pin {
@@ -59,6 +61,33 @@ export interface CipherState {
   practice: boolean;
 }
 
+export interface RotorState {
+  puzzle: RotorPuzzle;
+  /** Every word visited, starting with the start word. */
+  path: string[];
+  /** Which rotor (0-4) the next typed letter turns. */
+  selected: number;
+  solved: boolean;
+  gaveUp: boolean;
+  elapsedMs: number;
+  clockStart: number | null;
+  practice: boolean;
+  /** Bumped on each rejected turn, so the view can shake. */
+  rejects: number;
+}
+
+export interface PatchState {
+  puzzle: Patchboard;
+  /** Letter in each of the 15 squares ('' when empty). */
+  cells: string[];
+  selected: number;
+  /** Every accepted answer, in order. */
+  subs: Array<{ rows: string[]; score: number }>;
+  finished: boolean;
+  practice: boolean;
+  rejects: number;
+}
+
 export interface State {
   screen: Screen;
   sheet: Sheet;
@@ -87,6 +116,10 @@ export interface State {
   lobby: { code: string; error: string; busy: boolean };
   /** The Intercept cipher puzzle in play, if any. */
   cipher: CipherState | null;
+  /** The Rotor puzzle in play, if any. */
+  rotor: RotorState | null;
+  /** The Patchboard in play, if any. */
+  patch: PatchState | null;
   stats: Stats;
   settings: Settings;
 }
@@ -136,6 +169,8 @@ export const state: State = {
   online: null,
   lobby: { code: '', error: '', busy: false },
   cipher: null,
+  rotor: null,
+  patch: null,
   stats: loadStats(),
   settings: loadSettings(),
 };

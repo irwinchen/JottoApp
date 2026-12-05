@@ -12,6 +12,10 @@ import { celebrate } from './ui/fx.js';
 import { OpponentAlert } from './ui/alert.js';
 import { InterceptView } from './ui/intercept.js';
 import './intercept/controller.js';
+import './rotor/controller.js';
+import { RotorView } from './ui/rotor.js';
+import './patchboard/controller.js';
+import { PatchView } from './ui/patch.js';
 import { ActionBar, GaugeStrip, TopBar } from './ui/hud.js';
 import { Keyboard } from './ui/keyboard.js';
 import { NotesPanel, OpponentPanel } from './ui/panels.js';
@@ -27,6 +31,8 @@ const views = [
   new OpponentPanel($('#opponent')),
   new Stage($('#stage')),
   new InterceptView($('#cipher')),
+  new RotorView($('#rotor-game')),
+  new PatchView($('#patch-game')),
   new TitleScreen($('#title')),
   new Sheets($('#sheets')),
   new ToastView($('#toast')),
@@ -75,6 +81,14 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault();
     return;
   }
+  const arrows: Record<string, string> = { ArrowLeft: 'LEFT', ArrowRight: 'RIGHT', ArrowUp: 'UP', ArrowDown: 'DOWN' };
+  if ((state.screen === 'rotor' || state.screen === 'patch') && arrows[e.key]) {
+    if (state.screen === 'patch' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      key(arrows[e.key]);
+      e.preventDefault();
+      return;
+    }
+  }
   if (e.key === 'Enter') key('ENTER');
   else if (e.key === 'Backspace') key('BACK');
   else if (/^[a-z]$/i.test(e.key)) key(e.key.toUpperCase());
@@ -94,6 +108,7 @@ audio.setMusic(state.settings.music);
 window.setInterval(() => {
   if (state.screen === 'game' && state.mode === 'solo' && state.clockStart !== null) emit();
   if (state.screen === 'cipher' && state.cipher && !state.cipher.solved) emit();
+  if (state.screen === 'rotor' && state.rotor && !state.rotor.solved && !state.rotor.gaveUp) emit();
 }, 250);
 
 // ?room=ABCD opens the online lobby with the code filled in.

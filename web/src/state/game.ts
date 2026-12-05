@@ -49,10 +49,20 @@ export const hooks = {
   cipherKey: (_k: string): void => {},
   leaveIntercept: (): void => {},
   startPractice: (): void => {},
+  /** Rotor plugs in the same way. */
+  rotorKey: (_k: string): void => {},
+  leaveRotor: (): void => {},
+  startRotorPractice: (): void => {},
+  /** And Patchboard. */
+  patchKey: (_k: string): void => {},
+  leavePatch: (): void => {},
+  startPatchPractice: (): void => {},
 };
 
+const SIDE_GAMES: Mode[] = ['intercept', 'rotor', 'patch'];
+
 /** The Jotto mode to return to after leaving Intercept. */
-let lastJottoMode: Exclude<Mode, 'intercept'> = 'solo';
+let lastJottoMode: Exclude<Mode, 'intercept' | 'rotor' | 'patch'> = 'solo';
 
 const CPU_DELAY_MS = 850;
 let cpu: CpuSolver | null = null;
@@ -97,6 +107,8 @@ function modeNames(mode: Mode): [string, string] {
     case 'online':
       return ['You', 'Opponent'];
     case 'intercept':
+    case 'rotor':
+    case 'patch':
       return ['You', ''];
   }
 }
@@ -126,10 +138,10 @@ function resetRound(mode: Mode): void {
 // ---------- navigation ----------
 
 export function goTitle(): void {
-  if (state.mode === 'intercept') {
-    hooks.leaveIntercept();
-    state.mode = lastJottoMode;
-  }
+  if (state.mode === 'intercept') hooks.leaveIntercept();
+  if (state.mode === 'rotor') hooks.leaveRotor();
+  if (state.mode === 'patch') hooks.leavePatch();
+  if (SIDE_GAMES.includes(state.mode)) state.mode = lastJottoMode;
   resetRound(state.mode);
   state.screen = 'title';
   emit();
@@ -142,7 +154,7 @@ export function setLength(length: 5 | 6): void {
 
 export function setMode(mode: Mode): void {
   state.mode = mode;
-  if (mode !== 'intercept') lastJottoMode = mode;
+  if (!SIDE_GAMES.includes(mode)) lastJottoMode = mode as typeof lastJottoMode;
   emit();
 }
 
@@ -158,7 +170,7 @@ export function closeSheet(): void {
 
 export function start(): void {
   audio.unlock();
-  if (state.mode === 'intercept') state.mode = lastJottoMode;
+  if (SIDE_GAMES.includes(state.mode)) state.mode = lastJottoMode;
   const mode = state.mode;
   if (mode === 'online') {
     resetRound('online');
@@ -186,6 +198,14 @@ export function start(): void {
 export function playAgain(): void {
   if (state.mode === 'intercept') {
     hooks.startPractice();
+    return;
+  }
+  if (state.mode === 'rotor') {
+    hooks.startRotorPractice();
+    return;
+  }
+  if (state.mode === 'patch') {
+    hooks.startPatchPractice();
     return;
   }
   if (state.mode === 'online') {
@@ -321,6 +341,14 @@ export function key(k: string): void {
   audio.unlock();
   if (state.screen === 'cipher') {
     hooks.cipherKey(k);
+    return;
+  }
+  if (state.screen === 'rotor') {
+    hooks.rotorKey(k);
+    return;
+  }
+  if (state.screen === 'patch') {
+    hooks.patchKey(k);
     return;
   }
   if (state.screen === 'setup') {

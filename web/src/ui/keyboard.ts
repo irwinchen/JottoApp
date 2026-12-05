@@ -89,6 +89,14 @@ export class Keyboard {
     const inGame = s.screen === 'game';
     let marks: Record<string, string> | null = inGame ? activeBoard().marks : null;
     let locked = s.busy || (inGame && (s.over || s.offerToken || activeBoard().finished));
+    if (s.screen === 'patch' && s.patch) {
+      marks = null;
+      locked = s.patch.finished;
+    }
+    if (s.screen === 'rotor' && s.rotor) {
+      marks = null;
+      locked = s.rotor.solved || s.rotor.gaveUp;
+    }
     if (s.screen === 'cipher' && s.cipher) {
       // In Intercept, a lit key means you've already used that letter.
       const used = new Set(Object.values(s.cipher.assign));
