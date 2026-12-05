@@ -32,6 +32,7 @@ import { rotorShareText, rotorStats, startRotor, todayRotor } from '../rotor/con
 import { patchShareText, patchStats, startPatchboard, todayPatch } from '../patchboard/controller.js';
 import { state, type Mode, type State } from '../state/store.js';
 import { esc, icon, onAct, patch } from './dom.js';
+import { ROTARY_ANGLE, rotarySvg } from './rotary.js';
 import { demoGo, demoHtml, demoStep, drawDemo, wireDemoSwipe } from './patchDemo.js';
 import { formatTime } from '../state/game.js';
 
@@ -62,10 +63,20 @@ const MODES: { id: Mode; title: string; desc: string }[] = [
 ];
 
 export class TitleScreen {
+  /** Word length the dial is drawn at; it then swings to the current one. */
+  private dialFrom: number | null = null;
+
   constructor(private readonly root: HTMLElement) {
     onAct(root, {
       mode: (el) => setMode(el.dataset.mode as Mode),
       len: (el) => setLength(Number(el.dataset.len) as 5 | 6),
+      // Tap the left half of the dial for 5 letters, the right half for 6.
+      'len-dial': (el, e) => {
+        const box = el.getBoundingClientRect();
+        const x = (e as MouseEvent).clientX;
+        if (x) setLength(x > box.left + box.width / 2 ? 6 : 5);
+        else setLength(state.length === 5 ? 6 : 5); // keyboard activation
+      },
       start: () => start(),
       resume: () => {
         const s = loadOnline();
@@ -117,6 +128,7 @@ export class TitleScreen {
     this.root.classList.toggle('hidden', s.screen !== 'title');
     if (s.screen !== 'title') return;
     const saved = loadOnline();
+    const dialAt = this.dialFrom ?? s.length;
     const st = s.stats;
     const statsLine = [
       st.soloGames ? `Solo ${st.soloWins}/${st.soloGames}` : '',
@@ -137,7 +149,8 @@ export class TitleScreen {
         <p class="title-sub">The word deduction game</p>
         ${ORNAMENT_RULE}
         <div class="daily-row">${this.rotorCard()}${this.patchCard()}</div>
-        <div class="mode-head">Jotto</div>
+        <section class="jotto-panel" aria-label="Jotto">
+        <div class="mode-head"><span class="mode-plate">Jotto</span></div>
         <div class="mode-grid" role="radiogroup" aria-label="Mode">
           ${MODES.map(
             (m) => `<button type="button" role="radio" aria-checked="${s.mode === m.id}" class="mode-card${s.mode === m.id ? ' on' : ''}" data-act="mode" data-mode="${m.id}">
@@ -145,9 +158,10 @@ export class TitleScreen {
           ).join('')}
         </div>
         <div class="start-row">
-          <div class="len-pick">
+          <div class="len-pick${dialAt === 6 ? ' is-6' : ''}" style="--rot:${dialAt === 6 ? ROTARY_ANGLE : -ROTARY_ANGLE}deg">
             <span class="len-lbl">Letters</span>
-            <div class="seg seg-mini" role="radiogroup" aria-label="Word length">
+            <button type="button" class="rotary len-dial" data-act="len-dial" aria-label="Word length: ${s.length} letters. Tap a side of the dial to switch.">${rotarySvg(['5', '6'], 'rot-len')}</button>
+            <div class="seg seg-mini len-seg" role="radiogroup" aria-label="Word length">
               ${[5, 6]
                 .map(
                   (n) =>
@@ -156,8 +170,9 @@ export class TitleScreen {
                 .join('')}
             </div>
           </div>
-          <button type="button" class="btn primary big" data-act="start">${s.mode === 'online' ? 'Continue' : 'Start Jotto'}</button>
+          <button type="button" class="btn primary big start-btn" data-act="start"><span>${s.mode === 'online' ? 'Continue' : 'Start Jotto'}</span></button>
         </div>
+        </section>
         ${saved ? `<button type="button" class="btn ghost" data-act="resume">Resume online game ${esc(saved.code)}</button>` : ''}
         <div class="title-foot">
           <button type="button" class="link-btn" data-act="help">How to play</button>
@@ -167,6 +182,17 @@ export class TitleScreen {
         ${statsLine ? `<p class="title-stats">${statsLine}</p>` : ''}
       </div>`,
     );
+    // The page is redrawn on every change, so swing the knob by hand: draw
+    // it at the old length, then turn it to the new one.
+    const pick = this.root.querySelector<HTMLElement>('.len-pick');
+    const from = this.dialFrom ?? s.length;
+    this.dialFrom = s.length;
+    if (pick && from !== s.length) {
+      requestAnimationFrame(() => {
+        pick.classList.toggle('is-6', s.length === 6);
+        pick.style.setProperty('--rot', `${s.length === 6 ? ROTARY_ANGLE : -ROTARY_ANGLE}deg`);
+      });
+    }
   }
 }
 
