@@ -1150,22 +1150,9 @@ function parseWordList(raw: string, length: WordLength): string[] {
   return out;
 }
 
-export const SECRETS_5: string[] = parseWordList(RAW_SECRETS_5, 5);
-export const SECRETS_6: string[] = parseWordList(RAW_SECRETS_6, 6);
-
-export const VALID_5_SET: Set<string> = new Set([
-  ...SECRETS_5,
-  ...parseWordList(RAW_EXTRA_5, 5),
-]);
-
-export const VALID_6_SET: Set<string> = new Set([
-  ...SECRETS_6,
-  ...parseWordList(RAW_EXTRA_6, 6),
-]);
-
-// Rude words: accepted as guesses and as words you set for an opponent, but
-// never picked as a random secret and never guessed by the CPU on its own.
-// Slurs aimed at groups of people are deliberately not here.
+// Rude words are full members of the game: valid guesses, possible random
+// secrets, and fair game for the CPU. Slurs aimed at groups of people are
+// deliberately not here.
 const RAW_NAUGHTY = `
 ANUSES ARSED ARSES ARSEY ASSED ASSES ASSHAT BADASS BALLSY BANGER BEOTCH BIATCH BIMBOS BITCH BITCHY
 BOFFS BOINK BOINKS BOLLOX BONED BONER BONERS BONKED BONKS BOOBED BOOBIE BOOBS BOOBY BOOGER BOOTY
@@ -1181,8 +1168,24 @@ SPUNKY TESTES THONG TITTY TOSSER TURDS TWATS TWERK TWERKS VAGINA VULVA VULVAS WA
 WANKY WEENIE WEEWEE WHORE WHORES WIENER WILLY
 `;
 
-const NAUGHTY_5: Set<string> = new Set(parseWordList(RAW_NAUGHTY, 5));
-const NAUGHTY_6: Set<string> = new Set(parseWordList(RAW_NAUGHTY, 6));
+
+const withRude = (base: string, length: WordLength) =>
+  Array.from(new Set([...parseWordList(base, length), ...parseWordList(RAW_NAUGHTY, length)]));
+
+export const SECRETS_5: string[] = withRude(RAW_SECRETS_5, 5);
+export const SECRETS_6: string[] = withRude(RAW_SECRETS_6, 6);
+
+export const VALID_5_SET: Set<string> = new Set([
+  ...SECRETS_5,
+  ...parseWordList(RAW_EXTRA_5, 5),
+]);
+
+export const VALID_6_SET: Set<string> = new Set([
+  ...SECRETS_6,
+  ...parseWordList(RAW_EXTRA_6, 6),
+]);
+
+
 
 export function getSecretPool(length: WordLength): string[] {
   return length === 5 ? SECRETS_5 : SECRETS_6;
@@ -1195,9 +1198,7 @@ export function getValidWordsList(length: WordLength): string[] {
 export function isValidDictionaryWord(word: string, length: WordLength): boolean {
   const clean = word.trim().toUpperCase();
   if (clean.length !== length) return false;
-  return length === 5
-    ? VALID_5_SET.has(clean) || NAUGHTY_5.has(clean)
-    : VALID_6_SET.has(clean) || NAUGHTY_6.has(clean);
+  return length === 5 ? VALID_5_SET.has(clean) : VALID_6_SET.has(clean);
 }
 
 export function pickRandomSecret(length: WordLength, exclude?: string): string {
