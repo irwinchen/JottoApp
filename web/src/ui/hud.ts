@@ -142,6 +142,7 @@ export class ActionBar {
     onAct(root, {
       type: () => setMarkMode(false),
       mark: () => setMarkMode(true),
+      flip: () => setMarkMode(!state.markMode),
       spend: () => acceptToken(),
       decline: () => declineToken(),
       result: () => openSheet('result'),
@@ -171,8 +172,9 @@ export class ActionBar {
       else if (b.guesses.length === 0) msg = s.markMode ? 'Tap letters to mark them' : 'Type a word, then Enter';
       else msg = s.markMode ? 'Mark mode: tap to cycle ✕ / ✓' : 'Long-press a key to mark it';
       html = `<p class="bar-msg">${msg}</p>
-        <div class="seg" role="group" aria-label="Keyboard mode">
+        <div class="seg toggle${s.markMode ? ' is-mark' : ''}" role="group" aria-label="Keyboard mode">
           <button type="button" class="seg-btn${s.markMode ? '' : ' on'}" data-act="type" aria-pressed="${!s.markMode}">Type</button>
+          <button type="button" class="lever" data-act="flip" aria-label="Switch to ${s.markMode ? 'typing' : 'marking'}"><span class="lever-nut"></span><span class="lever-bat"></span></button>
           <button type="button" class="seg-btn${s.markMode ? ' on' : ''}" data-act="mark" aria-pressed="${s.markMode}">Mark</button>
         </div>`;
     }

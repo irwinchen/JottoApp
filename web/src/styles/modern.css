@@ -417,3 +417,18 @@ html[data-theme='modern'] .toast {
     border-radius: 10px;
   }
 }
+
+/* quiet scrollbar on the side panels */
+html[data-theme='modern'] .panel-body {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+html[data-theme='modern'] .panel-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+html[data-theme='modern'] .panel-body::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 3px;
+}

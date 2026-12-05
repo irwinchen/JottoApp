@@ -74,7 +74,7 @@ html[data-theme='workshop'] .toast {
 }
 
 /* paper scope: codebook sheets */
-html[data-theme='workshop'] .side,
+html[data-theme='workshop'] .side .panel-body,
 html[data-theme='workshop'] .modal {
   --ink: #211b12;
   --ink-2: #6a5d47;
@@ -629,7 +629,6 @@ html[data-theme='workshop'] .link-btn {
 
 /* ---------- codebook sheets (notes, opponent, modals) ---------- */
 
-html[data-theme='workshop'] .side,
 html[data-theme='workshop'] .modal {
   color: var(--ink);
   background-color: var(--paper);
@@ -639,9 +638,134 @@ html[data-theme='workshop'] .modal {
     radial-gradient(ellipse at 80% 90%, rgba(120, 80, 30, 0.12), transparent 55%);
 }
 
+/* ---------- side panels: teleprinter paper between two rollers ---------- */
+
+/* the frame is part of the machine; only the paper body is paper */
 html[data-theme='workshop'] .side {
+  --hole: #1c1b19;
+  color: var(--ink);
+  background-color: var(--plate);
+  background-image: var(--crinkle);
   border-top: 2px solid #000;
-  padding-top: 0.9rem;
+  padding: 0.5rem 0.55rem calc(var(--safe-b) + 0.7rem);
+  gap: 0;
+}
+
+html[data-theme='workshop'] .side .panel-head {
+  padding: 0 0.5rem 0.2rem;
+  color: #ece2c8;
+}
+
+html[data-theme='workshop'] .side .panel-head .icon-btn {
+  color: #ece2c8;
+}
+
+html[data-theme='workshop'] .side .panel-body {
+  color: var(--ink);
+  margin: 0 0.45rem;
+  padding: 0.3rem 1.9rem 0.8rem;
+  scrollbar-width: none;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle, var(--hole) 0 3.3px, rgba(60, 45, 25, 0.5) 3.8px, transparent 4.4px),
+    radial-gradient(circle, var(--hole) 0 3.3px, rgba(60, 45, 25, 0.5) 3.8px, transparent 4.4px),
+    repeating-linear-gradient(180deg, rgba(60, 45, 25, 0.38) 0 4px, transparent 4px 8px),
+    repeating-linear-gradient(180deg, rgba(60, 45, 25, 0.38) 0 4px, transparent 4px 8px),
+    linear-gradient(180deg, transparent 27px, var(--paper-line) 27px);
+  background-size:
+    18px 18px,
+    18px 18px,
+    1px 8px,
+    1px 8px,
+    100% 28px;
+  background-position:
+    0 4px,
+    right 0 top 4px,
+    21px 0,
+    right 21px top 0,
+    0 0;
+  background-repeat: repeat-y, repeat-y, repeat-y, repeat-y, repeat;
+  /* holes, perforations and rules travel with the paper */
+  background-attachment: local;
+}
+
+html[data-theme='workshop'] .side .panel-body::-webkit-scrollbar {
+  display: none;
+}
+
+/* rubber platen rollers with brass end caps */
+html[data-theme='workshop'] .roller {
+  display: block;
+  position: relative;
+  flex: none;
+  z-index: 2;
+  height: 16px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #040404 0%, #3b3935 28%, #5a5751 40%, #1e1d1b 70%, #030303 100%);
+  box-shadow: 0 0 0 1px #000;
+  transition: box-shadow 0.2s;
+}
+
+html[data-theme='workshop'] .roller::before,
+html[data-theme='workshop'] .roller::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  width: 9px;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--brass);
+  box-shadow: 0 0 0 1px #2a2215;
+}
+
+html[data-theme='workshop'] .roller::before {
+  left: -3px;
+}
+
+html[data-theme='workshop'] .roller::after {
+  right: -3px;
+}
+
+/* the paper curls away into whichever roller still holds more of it */
+html[data-theme='workshop'] .side.can-up .roller-top {
+  box-shadow:
+    0 0 0 1px #000,
+    0 8px 9px -3px rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme='workshop'] .side.can-scroll.can-down .roller-bottom {
+  box-shadow:
+    0 0 0 1px #000,
+    0 -8px 9px -3px rgba(0, 0, 0, 0.6);
+}
+
+/* winding knob: knurled brass, turns as the paper moves */
+html[data-theme='workshop'] .knob {
+  display: none;
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #f7e8bb 0 3.5px, #8a6c37 4.5px, transparent 5.5px),
+    repeating-conic-gradient(#6e5529 0 7deg, #ead49a 7deg 18deg);
+  box-shadow:
+    0 0 0 2px #2a2215,
+    0 2px 4px rgba(0, 0, 0, 0.6);
+  transform: rotate(var(--turn, 0deg));
+  cursor: grab;
+  touch-action: none;
+}
+
+html[data-theme='workshop'] .side.can-scroll .knob {
+  display: block;
+}
+
+html[data-theme='workshop'] .side.winding .knob {
+  cursor: grabbing;
 }
 
 html[data-theme='workshop'] .panel-head h2 {
@@ -911,19 +1035,144 @@ html[data-theme='workshop'] .toast.error {
 /* ---------- wide screens ---------- */
 
 @media (min-width: 900px) {
+  /* on the plate the panel frame disappears: just rollers and paper */
   html[data-theme='workshop'] #notes,
   html[data-theme='workshop'].has-side #opponent {
-    border: 1px solid #000;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
-    padding: 1rem 1.1rem;
-    margin: 0.6rem 0.6rem 0.8rem;
-    transform: rotate(0.4deg);
+    background: none;
+    border: 0;
+    padding: 0.4rem 0.2rem 0.6rem;
+    margin: 0.4rem 0.4rem 0.6rem;
   }
-  html[data-theme='workshop'].has-side #opponent {
-    transform: rotate(-0.5deg);
+  html[data-theme='workshop'] #notes .panel-body,
+  html[data-theme='workshop'].has-side #opponent .panel-body {
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
   }
   html[data-theme='workshop'] .modal {
     border-bottom: 1.5px solid #000;
     padding: 2rem 1.8rem 1.6rem;
   }
+}
+
+/* ---------- Type / Mark: a bat-handle toggle switch on a riveted plate ---------- */
+
+html[data-theme='workshop'] .seg.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid #000;
+  border-radius: 3px;
+  background:
+    radial-gradient(circle at 6px 50%, #cfcbc2 0 1.4px, #3a3936 2px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 6px) 50%, #cfcbc2 0 1.4px, #3a3936 2px, transparent 2.5px),
+    #121110;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+html[data-theme='workshop'] .seg.toggle .seg-btn {
+  position: relative;
+  border: 0;
+  background: none;
+  color: #6f6a5f;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  min-height: 2.2rem;
+  padding: 0.35rem 0.45rem 0.2rem;
+  transition: color 0.15s;
+}
+
+/* engraved labels, the active one lit */
+html[data-theme='workshop'] .seg.toggle .seg-btn.on {
+  background: none;
+  color: #ece2c8;
+}
+
+/* indicator lamp under the active label */
+html[data-theme='workshop'] .seg.toggle .seg-btn::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: #2a2926;
+  box-shadow: inset 0 1px 1px #000;
+}
+
+html[data-theme='workshop'] .seg.toggle .seg-btn.on::after {
+  background: radial-gradient(circle, var(--lamp-hot), var(--lamp) 55%, var(--lamp-deep));
+  box-shadow: 0 0 7px 1px rgba(255, 190, 80, 0.75);
+}
+
+html[data-theme='workshop'] .seg.toggle .seg-btn + .seg-btn,
+html[data-theme='workshop'] .seg.toggle .lever + .seg-btn {
+  border-left: 0;
+}
+
+/* the switch itself: chrome nut with a tapered bat handle */
+html[data-theme='workshop'] .lever {
+  display: block;
+  position: relative;
+  width: 2.5rem;
+  height: 2.3rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+html[data-theme='workshop'] .lever-nut {
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #1a1918 0 3.5px, transparent 4px),
+    conic-gradient(from 20deg, #5f5c56, #e8e6e0, #8a877f, #f6f5f1, #6c6963, #cfccc4, #5f5c56);
+  box-shadow:
+    0 0 0 1px #000,
+    0 0 0 3px #2b2a27,
+    0 0 0 4px #000;
+}
+
+html[data-theme='workshop'] .lever-bat {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  width: 7px;
+  height: 22px;
+  margin-left: -3.5px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(90deg, #6a6761, #f4f3ef 40%, #a19e96 70%, #55524c);
+  box-shadow: 0 0 0 1px #111;
+  transform-origin: 50% 100%;
+  transform: rotate(-34deg);
+  transition: transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+/* rounded ball tip */
+html[data-theme='workshop'] .lever-bat::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: -4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #ffffff 0, #d8d6cf 35%, #77746d 80%, #4a4843);
+  box-shadow: 0 0 0 1px #111;
+}
+
+html[data-theme='workshop'] .seg.toggle.is-mark .lever-bat {
+  transform: rotate(34deg);
+}
+
+html[data-theme='workshop'] .lever:active .lever-bat {
+  transform: rotate(0deg);
 }

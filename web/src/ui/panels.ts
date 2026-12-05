@@ -6,6 +6,7 @@ import { clearMarks, closeSheet, pinWord, removePin, setNotes, togglePin, useWor
 import { activeBoard, state, type State } from '../state/store.js';
 import { esc, icon, onAct, patch } from './dom.js';
 import { miniRows } from './board.js';
+import { paperFeed, ROLLER_BOTTOM, ROLLER_TOP } from './paper.js';
 
 export class NotesPanel {
   private input: HTMLInputElement;
@@ -18,6 +19,8 @@ export class NotesPanel {
         <h2>Notes</h2>
         <button type="button" class="icon-btn sheet-close" data-act="close" aria-label="Close">${icon.close}</button>
       </header>
+      ${ROLLER_TOP}
+      <div class="panel-body">
       <section class="panel-sec">
         <label class="sec-lbl" for="test-word">Test a word against your clues</label>
         <div class="test-row">
@@ -38,7 +41,10 @@ export class NotesPanel {
       <section class="panel-sec grow">
         <label class="sec-lbl" for="notes-text">Notes</label>
         <textarea id="notes-text" class="field notes" rows="3" maxlength="500" placeholder="Patterns, hunches, _ A _ E _"></textarea>
-      </section>`;
+      </section>
+      </div>
+      ${ROLLER_BOTTOM}`;
+    paperFeed(root);
     this.input = root.querySelector('#test-word')!;
     this.notes = root.querySelector('#notes-text')!;
     this.input.addEventListener('input', () => {
@@ -135,7 +141,24 @@ export class NotesPanel {
 }
 
 export class OpponentPanel {
+  private body: HTMLElement;
+  private title: HTMLElement;
+  private revealWord = false;
+  private sig = '';
+  private lastCount = 0;
+
   constructor(private readonly root: HTMLElement) {
+    root.innerHTML = `
+      <header class="panel-head">
+        <h2 id="opp-title"></h2>
+        <button type="button" class="icon-btn sheet-close" data-act="close" aria-label="Close">${icon.close}</button>
+      </header>
+      ${ROLLER_TOP}
+      <div class="panel-body"><div id="opp-content"></div></div>
+      ${ROLLER_BOTTOM}`;
+    this.body = root.querySelector('.panel-body')!;
+    this.title = root.querySelector('#opp-title')!;
+    paperFeed(root);
     onAct(root, {
       close: () => closeSheet(),
       reveal: () => {
@@ -145,9 +168,6 @@ export class OpponentPanel {
       },
     });
   }
-
-  private revealWord = false;
-  private sig = '';
 
   update(s: State): void {
     this.root.classList.toggle('open', s.sheet === 'opponent');
@@ -160,13 +180,10 @@ export class OpponentPanel {
     this.sig = sig;
     const title = s.mode === 'cpu' ? 'CPU' : esc(other.name);
     const shown = this.revealWord || s.over ? esc(myWordForThem) : '•'.repeat(s.length);
+    patch(this.title, title);
     patch(
-      this.root,
-      `<header class="panel-head">
-        <h2>${title}</h2>
-        <button type="button" class="icon-btn sheet-close" data-act="close" aria-label="Close">${icon.close}</button>
-      </header>
-      <section class="panel-sec">
+      this.root.querySelector('#opp-content')!,
+      `<section class="panel-sec">
         <div class="sec-row"><span class="sec-lbl">Your word for ${title}</span>
           ${myWordForThem ? `<button type="button" class="link-btn" data-act="reveal">${this.revealWord ? 'Hide' : 'Show'}</button>` : ''}</div>
         <div class="secret mono">${myWordForThem ? shown : '—'}</div>
@@ -176,5 +193,10 @@ export class OpponentPanel {
         ${miniRows(other, s.length)}
       </section>`,
     );
+    // A new guess feeds out like tape: roll the paper to the newest line.
+    if (other.guesses.length > this.lastCount) {
+      this.body.scrollTo({ top: this.body.scrollHeight, behavior: 'smooth' });
+    }
+    this.lastCount = other.guesses.length;
   }
 }

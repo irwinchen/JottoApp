@@ -468,7 +468,7 @@ html[data-screen='title'] .app {
   bottom: 0;
   z-index: 40;
   max-height: 82dvh;
-  overflow-y: auto;
+  overflow: hidden;
   padding: 0.6rem 1rem calc(var(--safe-b) + 1rem);
   transform: translateY(105%);
   transition: transform 0.28s ease;
@@ -1267,7 +1267,8 @@ body:not([data-sheet]) .scrim {
     z-index: auto;
     grid-column: 2;
     grid-row: 1;
-    overflow-y: auto;
+    overflow: hidden;
+    min-height: 0;
   }
   #notes .sheet-close {
     display: none;
@@ -1306,7 +1307,8 @@ body:not([data-sheet]) .scrim {
     z-index: auto;
     grid-column: 1;
     grid-row: 1;
-    overflow-y: auto;
+    overflow: hidden;
+    min-height: 0;
   }
   html.has-side #board {
     grid-column: 2;
@@ -1401,4 +1403,23 @@ body:not([data-sheet]) .scrim {
   .pill-extra {
     display: none;
   }
+}
+
+/* Side panels: the header stays put, the paper body scrolls. */
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+}
+
+.roller {
+  display: none;
+}
+
+/* The physical lever in the Type/Mark switch is drawn only by Workshop. */
+.lever {
+  display: none;
 }
