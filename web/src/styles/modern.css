@@ -432,3 +432,48 @@ html[data-theme='modern'] .panel-body::-webkit-scrollbar-thumb {
   background: var(--line);
   border-radius: 3px;
 }
+
+/* ---------- incoming alert ---------- */
+
+html[data-theme='modern'] .oa-card {
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  border-top: 4px solid var(--ink);
+}
+
+html[data-theme='modern'] .oa-lamp {
+  background: var(--ink);
+}
+
+html[data-theme='modern'] .oa-hot {
+  border-top-color: #e5a033;
+}
+
+html[data-theme='modern'] .oa-hot .oa-lamp {
+  background: #e5a033;
+}
+
+html[data-theme='modern'] .oa-danger {
+  border-color: var(--accent);
+  border-top-color: var(--accent);
+}
+
+html[data-theme='modern'] .oa-danger .oa-lamp {
+  background: var(--accent);
+}
+
+html[data-theme='modern'] .oa-danger .oa-note {
+  color: var(--accent);
+}
+
+html[data-theme='modern'] .oa-l {
+  width: 1.9rem;
+  height: 2.2rem;
+  display: inline-grid;
+  place-items: center;
+  font-family: var(--font-tile);
+  font-size: 1.2rem;
+  background: var(--past-bg);
+}

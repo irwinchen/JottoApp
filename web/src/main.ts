@@ -9,6 +9,7 @@ import { emit, state, subscribe, type State } from './state/store.js';
 import { BoardView } from './ui/board.js';
 import { $ } from './ui/dom.js';
 import { celebrate } from './ui/fx.js';
+import { OpponentAlert } from './ui/alert.js';
 import { ActionBar, GaugeStrip, TopBar } from './ui/hud.js';
 import { Keyboard } from './ui/keyboard.js';
 import { NotesPanel, OpponentPanel } from './ui/panels.js';
@@ -30,6 +31,8 @@ const views = [
 
 const fxCanvas = $('#fx') as HTMLCanvasElement;
 hooks.celebrate = () => celebrate(fxCanvas);
+const oppAlert = new OpponentAlert($('#opp-alert'));
+hooks.opponentGuess = (info) => oppAlert.show(info);
 
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 

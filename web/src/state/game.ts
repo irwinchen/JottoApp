@@ -28,8 +28,23 @@ import {
 } from './store.js';
 
 /** Visual effects the views register (keeps this file free of DOM work). */
+export interface OpponentGuessInfo {
+  /** 'CPU' or the other player's name. */
+  name: string;
+  isCpu: boolean;
+  word: string;
+  overlap: number;
+  length: 5 | 6;
+  exact: boolean;
+  guessNumber: number;
+  /** Their best overlap before this guess. */
+  prevBest: number;
+}
+
 export const hooks = {
   celebrate: (): void => {},
+  /** Loud "incoming" alert when the CPU or online opponent makes a guess. */
+  opponentGuess: (_info: OpponentGuessInfo): void => {},
 };
 
 const CPU_DELAY_MS = 850;
@@ -477,6 +492,7 @@ async function cpuMove(): Promise<void> {
   await new Promise((r) => window.setTimeout(r, CPU_DELAY_MS));
   const word = cpu.next();
   const g = scoreGuess(word, state.secrets[1]);
+  const prevBest = Math.max(0, ...bot.guesses.map((x) => x.overlap));
   bot.guesses.push(g);
   cpu.learn(word, g.overlap);
   if (g.exact) {
@@ -485,11 +501,19 @@ async function cpuMove(): Promise<void> {
   } else if (bot.guesses.length >= 8) {
     bot.finished = true;
   }
-  audio.play(g.exact ? 'win' : 'reveal', 0.85);
   state.busy = false;
   state.cpuThinking = false;
   if (!state.boards[0].finished) startClock();
-  toast(`CPU guessed ${word}: ${g.overlap} of ${state.length}`, g.exact ? 'error' : 'info', 1800);
+  hooks.opponentGuess({
+    name: 'CPU',
+    isCpu: true,
+    word,
+    overlap: g.overlap,
+    length: state.length,
+    exact: g.exact,
+    guessNumber: bot.guesses.length,
+    prevBest,
+  });
 }
 
 function afterLocalMove(): void {
@@ -757,7 +781,16 @@ function applyView(v: RoomView): void {
   if (myGuesses.length > mine.guesses.length) state.lastRevealRow = myGuesses.length - 1;
   if (prev && v.guesses[them].length > prev.guesses[them].length) {
     const g = v.guesses[them][v.guesses[them].length - 1];
-    toast(`${theirs.name} guessed ${g.word}: ${g.overlap} of ${v.length}`, 'info', 1800);
+    hooks.opponentGuess({
+      name: theirs.name,
+      isCpu: false,
+      word: g.word,
+      overlap: g.overlap,
+      length: v.length,
+      exact: g.exact,
+      guessNumber: v.guesses[them].length,
+      prevBest: Math.max(0, ...prev.guesses[them].map((x) => x.overlap)),
+    });
   }
   mine.guesses = myGuesses;
   theirs.guesses = v.guesses[them];

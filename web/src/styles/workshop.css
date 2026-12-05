@@ -1198,3 +1198,97 @@ html[data-theme='workshop'] .actionbar {
     min-height: 3.5rem;
   }
 }
+
+/* ---------- incoming alert: a lit plate with a strip of ticker tape ---------- */
+
+html[data-theme='workshop'] .oa-card {
+  color: #ece2c8;
+  background-color: #121110;
+  background-image: var(--crinkle);
+  border: 2px solid #000;
+  box-shadow:
+    0 0 0 3px #45433f,
+    0 14px 30px rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme='workshop'] .oa-from {
+  font-family: var(--font-tile);
+  padding-top: 0.15em;
+}
+
+html[data-theme='workshop'] .oa-lamp {
+  background: radial-gradient(circle, #fff6dc, #f2e6c4 60%, #a89f8a);
+  box-shadow: 0 0 6px rgba(255, 240, 200, 0.7);
+}
+
+html[data-theme='workshop'] .oa-hot .oa-lamp {
+  background: radial-gradient(circle, var(--lamp-hot), var(--lamp) 55%, var(--lamp-deep));
+  box-shadow: 0 0 9px 2px rgba(255, 190, 80, 0.85);
+}
+
+html[data-theme='workshop'] .oa-danger .oa-lamp {
+  background: radial-gradient(circle, #ffd0c9, var(--accent) 55%, #8a1a12);
+  box-shadow: 0 0 10px 3px rgba(229, 62, 51, 0.85);
+}
+
+html[data-theme='workshop'] .oa-hot {
+  box-shadow:
+    0 0 0 3px var(--lamp-deep),
+    0 0 22px rgba(255, 190, 80, 0.35),
+    0 14px 30px rgba(0, 0, 0, 0.6);
+}
+
+html[data-theme='workshop'] .oa-danger {
+  box-shadow:
+    0 0 0 3px var(--accent),
+    0 0 26px rgba(229, 62, 51, 0.45),
+    0 14px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* ticker tape: cream paper with the feed holes down the middle */
+html[data-theme='workshop'] .oa-tape {
+  color: #1b150c;
+  background-color: #efe4c6;
+  background-image: radial-gradient(circle, #121110 0 1.6px, transparent 2.1px);
+  background-size: 9px 100%;
+  background-position: 0 50%;
+  background-repeat: repeat-x;
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.25),
+    0 0 0 1px #000;
+  letter-spacing: 0.06em;
+}
+
+html[data-theme='workshop'] .oa-l {
+  padding: 0 0.05em;
+  background: #efe4c6;
+}
+
+html[data-theme='workshop'] .oa-rotor {
+  display: block;
+}
+
+html[data-theme='workshop'] .oa-num {
+  display: none;
+}
+
+html[data-theme='workshop'] .oa-of {
+  font-family: var(--font-tile);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+}
+
+html[data-theme='workshop'] .oa-note {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 600;
+}
+
+html[data-theme='workshop'] .oa-hot .oa-note {
+  color: var(--lamp);
+}
+
+html[data-theme='workshop'] .oa-danger .oa-note {
+  color: #ff8a80;
+}

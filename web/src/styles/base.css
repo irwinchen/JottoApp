@@ -1435,3 +1435,161 @@ body:not([data-sheet]) .scrim {
 .rotary {
   display: none;
 }
+
+/* ---------- incoming opponent guess ---------- */
+
+.opp-alert {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--safe-t) + 0.4rem);
+  z-index: 66;
+  width: min(94vw, 25rem);
+  transform: translate(-50%, -140%);
+  transition: transform 0.38s cubic-bezier(0.3, 1.35, 0.5, 1);
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.opp-alert.show {
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.oa-card {
+  padding: 0.6rem 0.8rem 0.65rem;
+}
+
+.oa-card.oa-danger {
+  animation: oa-shake 0.5s 0.6s;
+}
+
+.oa-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.oa-n {
+  margin-left: auto;
+  opacity: 0.7;
+}
+
+.oa-lamp {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  flex: none;
+  animation: blink 0.5s steps(1) infinite;
+}
+
+.oa-hot .oa-lamp {
+  animation-duration: 0.28s;
+}
+
+.oa-danger .oa-lamp {
+  animation-duration: 0.18s;
+}
+
+.oa-body {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.45rem 0 0.35rem;
+}
+
+.oa-tape {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.5rem 0.35rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.oa-l {
+  opacity: 0;
+  animation: oa-type 0.01s steps(1) both;
+  animation-delay: calc(0.12s + var(--i) * 85ms);
+}
+
+.oa-score {
+  --tile: 2.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  opacity: 0;
+  animation: oa-in 0.25s ease both;
+  animation-delay: calc(0.12s + var(--typed));
+}
+
+.oa-rotor {
+  display: none;
+  width: 3rem;
+  height: 2.5rem;
+}
+
+.oa-num {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.oa-of {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.oa-note {
+  font-size: 0.88rem;
+  font-weight: 600;
+  opacity: 0;
+  animation: oa-in 0.25s ease both;
+  animation-delay: calc(0.3s + var(--typed));
+}
+
+.gauge-btn.hit .gauge {
+  animation: oa-kick 0.6s ease;
+}
+
+@keyframes oa-type {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes oa-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes oa-shake {
+  20%,
+  60% {
+    transform: translateX(-7px);
+  }
+  40%,
+  80% {
+    transform: translateX(7px);
+  }
+}
+
+@keyframes oa-kick {
+  30% {
+    transform: scale(1.14) rotate(-6deg);
+  }
+  60% {
+    transform: scale(0.97) rotate(3deg);
+  }
+}
