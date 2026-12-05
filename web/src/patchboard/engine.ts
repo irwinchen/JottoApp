@@ -3,7 +3,7 @@
 // letter; squares in different groups hold different letters. Fill every
 // row with a real word. Score = sum of letter values. Many answers work;
 // the game is finding a better one.
-import { getSecretPool, getValidWordsList } from '../../shared/dictionary.js';
+import { getCleanSecretPool, getCleanValidList, getSecretPool, getValidWordsList } from '../../shared/dictionary.js';
 import { dailyNumber, mulberry32 } from '../rotor/engine.js';
 
 export { dailyNumber };
@@ -22,14 +22,14 @@ export interface Patchboard {
   number: number | null;
   /** Group id for each of the 15 squares (0-based, in reading order of first appearance). */
   groups: number[];
-  /** One example answer (the generator's). */
+  /** One example answer (the generator's; never rude). */
   example: string[];
-  /** The highest-scoring answer and its score. */
+  /** The highest-scoring answer without rude words, and its score. Sets the gauge's full swing. */
   best: string[];
   bestScore: number;
   /** How many distinct answers exist. */
   answers: number;
-  /** Best answer using everyday words only, and its score. */
+  /** Best answer using everyday, non-rude words only, and its score. */
   par: string[];
   parScore: number;
 }
@@ -71,7 +71,15 @@ export function wiredGroups(groups: number[]): number[] {
   return [...counts].filter(([, n]) => n > 1).map(([g]) => g);
 }
 
+let clean: string[] | null = null;
+/** Every valid word except rude ones: what the game's top answer may use. */
+export function cleanWords(): string[] {
+  clean ??= getCleanValidList(COLS);
+  return clean;
+}
+
 let validSet: Set<string> | null = null;
+/** Players may patch in any valid word, rude ones included. */
 export function isWord(w: string): boolean {
   validSet ??= new Set([...getValidWordsList(COLS), ...getSecretPool(COLS)]);
   return validSet.has(w);
@@ -109,10 +117,10 @@ function rowCandidates(words: string[], groups: number[], row: number): string[]
   });
 }
 
-/** Every answer, via rows filtered by pattern then indexed by linked squares. */
+/** Every answer, via rows filtered by pattern then indexed by linked squares. Defaults to non-rude words. */
 export function solve(
   groups: number[],
-  words: string[] = [...new Set([...getValidWordsList(COLS), ...getSecretPool(COLS)])],
+  words: string[] = cleanWords(),
   limit = 50_000,
 ): { count: number; best: string[]; bestScore: number } {
   const cand = [0, 1, 2].map((r) => rowCandidates(words, groups, r));
@@ -206,8 +214,28 @@ function acceptable(groups: number[]): boolean {
   return true;
 }
 
+// Patchboard No. 1 and No. 2 went out before rude words were taken out of
+// the pool. Keep their wiring so saved boards still line up; par and the top
+// answer are recomputed over clean words.
+const RELEASED: Record<number, string[]> = {
+  1: ['VERVE', 'DRIER', 'SLEEP'],
+  2: ['RALLY', 'CANAL', 'PORNY'],
+};
+
+function build(number: number | null, groups: number[], example: string[], pool: string[]): Patchboard {
+  const s = solve(groups);
+  const p = solve(groups, pool);
+  return { number, groups, example, best: s.best, bestScore: s.bestScore, answers: s.count, par: p.best, parScore: p.bestScore };
+}
+
 function generate(rng: () => number, number: number | null): Patchboard {
-  const pool = getSecretPool(COLS);
+  const pool = getCleanSecretPool(COLS);
+  const fixed = number !== null ? RELEASED[number] : undefined;
+  if (fixed) {
+    const groups = wiring(fixed);
+    // The original example could be rude (No. 2's was); show par instead.
+    return build(number, groups, solve(groups, pool).best, pool);
+  }
   const pick = () => pool[Math.floor(rng() * pool.length)];
   for (let attempt = 0; attempt < 4000; attempt++) {
     const rows = [pick(), pick(), pick()];
@@ -222,10 +250,7 @@ function generate(rng: () => number, number: number | null): Patchboard {
     return { number, groups, example: rows, best: s.best, bestScore: s.bestScore, answers: s.count, par: p.best, parScore: p.bestScore };
   }
   const rows = ['VERVE', 'DRIER', 'SLEEP'];
-  const groups = wiring(rows);
-  const s = solve(groups);
-  const p = solve(groups, pool);
-  return { number, groups, example: rows, best: s.best, bestScore: s.bestScore, answers: s.count, par: p.best, parScore: p.bestScore };
+  return build(number, wiring(rows), rows, pool);
 }
 
 const cache = new Map<number, Patchboard>();

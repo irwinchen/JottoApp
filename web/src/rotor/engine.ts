@@ -1,7 +1,7 @@
 // Rotor engine: pure functions, no DOM.
 // Words are nodes; two words are neighbors if they differ in exactly one
 // letter. A puzzle is a start word and a hidden target a few moves apart.
-import { getSecretPool, getValidWordsList } from '../../shared/dictionary.js';
+import { getCleanSecretPool, getCleanValidList, getValidWordsList } from '../../shared/dictionary.js';
 
 export const LENGTH = 5;
 /** Rotor No. 1 is December 4, 2026 (local date). */
@@ -35,16 +35,24 @@ export function dailyNumber(now: Date = new Date()): number {
 }
 
 // ---------- the word graph ----------
-// Two graphs: "all" (every valid word, what players may use) and "common"
-// (familiar words only, used to set par so par is humanly reachable).
+// Three graphs: "all" (every valid word, what players may use, rude ones
+// included), "clean" (every valid word except rude ones, for routes the game
+// shows) and "common" (familiar, non-rude words, used to pick puzzles and set
+// par so par is humanly reachable).
 
-type Kind = 'all' | 'common';
+export type Kind = 'all' | 'clean' | 'common';
+
+const WORDS: Record<Kind, () => string[]> = {
+  all: () => getValidWordsList(LENGTH),
+  clean: () => getCleanValidList(LENGTH),
+  common: () => getCleanSecretPool(LENGTH),
+};
 const graphs = new Map<Kind, { words: Set<string>; buckets: Map<string, string[]> }>();
 
 function graph(kind: Kind) {
   const g = graphs.get(kind);
   if (g) return g;
-  const words = new Set(kind === 'all' ? getValidWordsList(LENGTH) : getSecretPool(LENGTH));
+  const words = new Set(WORDS[kind]());
   const buckets = new Map<string, string[]>();
   for (const w of words) {
     for (let i = 0; i < LENGTH; i++) {
@@ -90,13 +98,29 @@ export function bfs(start: string, kind: Kind = 'all'): Map<string, { d: number;
   return seen;
 }
 
-/** Shortest route; prefers common words, falls back to any valid words. */
+/**
+ * Shortest route; prefers common words, falls back to any non-rude word.
+ * `from` may be a word outside the graph (a rude word the player moved to):
+ * the route then steps from it to its closest neighbor inside the graph.
+ */
 export function shortestPath(from: string, to: string, kind?: Kind): string[] | null {
-  for (const k of kind ? [kind] : (['common', 'all'] as Kind[])) {
+  for (const k of kind ? [kind] : (['common', 'clean'] as Kind[])) {
     const tree = bfs(to, k); // search from the target so we can walk forward from `from`
-    if (!tree.has(from)) continue;
-    const path = [from];
-    let cur = from;
+    let first = from;
+    if (!tree.has(from)) {
+      if (from === to) continue;
+      let bestD = Infinity;
+      for (const n of neighbors(from, 'all')) {
+        const d = tree.get(n)?.d;
+        if (d !== undefined && d < bestD) {
+          bestD = d;
+          first = n;
+        }
+      }
+      if (bestD === Infinity) continue;
+    }
+    const path = first === from ? [from] : [from, first];
+    let cur = first;
     while (cur !== to) {
       cur = tree.get(cur)!.prev!;
       path.push(cur);
@@ -116,8 +140,21 @@ const hamming = (a: string, b: string) => LENGTH - matches(a, b);
 
 // ---------- puzzles ----------
 
+// Rotor No. 1 and No. 2 went out before rude words were taken out of the
+// pool. Keep their start and target so saved games and share text still
+// match; par is recomputed over clean words.
+const RELEASED: Record<number, [string, string]> = {
+  1: ['HOLLY', 'FAIRY'],
+  2: ['PALER', 'LIVES'],
+};
+
 function generate(rng: () => number, number: number | null): RotorPuzzle {
-  const pool = getSecretPool(LENGTH);
+  const fixed = number !== null ? RELEASED[number] : undefined;
+  if (fixed) {
+    const [start, target] = fixed;
+    return { number, start, target, par: bfs(start, 'common').get(target)!.d };
+  }
+  const pool = getCleanSecretPool(LENGTH);
   for (let attempt = 0; attempt < 200; attempt++) {
     const start = pool[Math.floor(rng() * pool.length)];
     const tree = bfs(start, 'common'); // par counts familiar words only

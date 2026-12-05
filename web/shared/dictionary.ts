@@ -1150,9 +1150,10 @@ function parseWordList(raw: string, length: WordLength): string[] {
   return out;
 }
 
-// Rude words are full members of the game: valid guesses, possible random
-// secrets, and fair game for the CPU. Slurs aimed at groups of people are
-// deliberately not here.
+// Rude words are full members of Jotto: valid guesses, possible random
+// secrets, and fair game for the CPU. The daily puzzles (Rotor, Patchboard)
+// accept them as moves but never pick or show them (see isRude below).
+// Slurs aimed at groups of people are deliberately not here.
 const RAW_NAUGHTY = `
 ANUSES ARSED ARSES ARSEY ASSED ASSES ASSHAT BADASS BALLSY BANGER BEOTCH BIATCH BIMBOS BITCH BITCHY
 BOFFS BOINK BOINKS BOLLOX BONED BONER BONERS BONKED BONKS BOOBED BOOBIE BOOBS BOOBY BOOGER BOOTY
@@ -1187,12 +1188,40 @@ export const VALID_6_SET: Set<string> = new Set([
 
 
 
+// Words the daily puzzles (Rotor, Patchboard) never pick or show: everything
+// in RAW_NAUGHTY plus a few slurs and violent words that live in the main
+// lists. Players may still type them as moves; Jotto itself is unaffected.
+const RAW_UNSHOWN = `
+CHINK CHINKS DAMNS HONKY MOLEST QUEER QUEERS RAPED RAPER RAPES SQUAW SQUAWS
+`;
+const UNSHOWN: Set<string> = new Set([
+  ...parseWordList(RAW_NAUGHTY, 5),
+  ...parseWordList(RAW_NAUGHTY, 6),
+  ...parseWordList(RAW_UNSHOWN, 5),
+  ...parseWordList(RAW_UNSHOWN, 6),
+]);
+
+/** True for words the daily puzzles must never pick or show. */
+export function isRude(word: string): boolean {
+  return UNSHOWN.has(word.trim().toUpperCase());
+}
+
 export function getSecretPool(length: WordLength): string[] {
   return length === 5 ? SECRETS_5 : SECRETS_6;
 }
 
 export function getValidWordsList(length: WordLength): string[] {
   return Array.from(length === 5 ? VALID_5_SET : VALID_6_SET);
+}
+
+/** Everyday words with nothing rude: what the daily puzzles build from and set par with. */
+export function getCleanSecretPool(length: WordLength): string[] {
+  return getSecretPool(length).filter((w) => !UNSHOWN.has(w));
+}
+
+/** Every valid word except rude ones: for routes and top answers the puzzles reveal. */
+export function getCleanValidList(length: WordLength): string[] {
+  return getValidWordsList(length).filter((w) => !UNSHOWN.has(w));
 }
 
 export function isValidDictionaryWord(word: string, length: WordLength): boolean {
