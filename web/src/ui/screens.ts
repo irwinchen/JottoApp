@@ -32,6 +32,7 @@ import { rotorShareText, rotorStats, startRotor, todayRotor } from '../rotor/con
 import { patchShareText, patchStats, startPatchboard, todayPatch } from '../patchboard/controller.js';
 import { state, type Mode, type State } from '../state/store.js';
 import { esc, icon, onAct, patch } from './dom.js';
+import { demoGo, demoHtml, demoStep, drawDemo, wireDemoSwipe } from './patchDemo.js';
 import { formatTime } from '../state/game.js';
 
 /** Hoffmann-style square band used as a divider. */
@@ -352,6 +353,15 @@ export class Sheets {
       menu: () => goTitle(),
       view: () => closeSheet(),
       share: () => void this.shareResult(),
+      'pbd-prev': () => demoStep(root, -1),
+      'pbd-next': () => demoStep(root, 1),
+      'pbd-dot': (el) => demoGo(root, Number(el.dataset.i)),
+    });
+    wireDemoSwipe(root);
+    // The global key handler ignores keys while a sheet is open; page the example here.
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (demoStep(root, e.key === 'ArrowRight' ? 1 : -1)) e.preventDefault();
     });
   }
 
@@ -402,6 +412,8 @@ export class Sheets {
         ${body}
       </div>`,
     );
+    // Example boards measure their own squares, so draw cables once laid out.
+    if (this.root.querySelector('.pbd')) requestAnimationFrame(() => drawDemo(this.root));
   }
 
   private intro(s: State): string {
@@ -411,10 +423,15 @@ export class Sheets {
       <h2>${esc(it.title)}</h2>
       ${ORNAMENT_RULE}
       <p class="intro-object"><span class="intro-lbl">The object</span>${esc(it.object)}</p>
-      <ol class="intro-steps">${it.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+      ${
+        it.carousel
+          ? `${demoHtml(it.steps, 'intro')}
+      <p class="muted small intro-note">You’ll see this until your first move. The ? button has the full rules.</p>`
+          : `<ol class="intro-steps">${it.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
       ${it.example ? `<p class="example">${it.example}</p>` : ''}
       <button type="button" class="btn primary intro-go" data-act="close">Start</button>
-      <p class="muted small intro-note">You’ll see this until your first move. The ? button has the full rules.</p>`;
+      <p class="muted small intro-note">You’ll see this until your first move. The ? button has the full rules.</p>`
+      }`;
   }
 
   private help(s: State): string {
@@ -442,6 +459,7 @@ export class Sheets {
     return `<h2>How Patchboard works</h2>
       ${ORNAMENT_RULE}
       <p>Fill three rows of five squares so each row is a real word.</p>
+      ${demoHtml(intro('patch', 5).steps, 'help')}
       <p>The cables are the only clue. Squares joined by a cable hold the <strong>same</strong> letter. Squares not joined must all be <strong>different</strong>. Type a letter and it fills every square on that cable.</p>
       <h3>Score</h3>
       <p>Every letter is worth points: common ones 1, Q and Z 10. Your score is the total of all 15 squares. Lots of answers fit, so the game is finding a better one.</p>

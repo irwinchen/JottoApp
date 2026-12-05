@@ -2350,3 +2350,150 @@ html[data-screen='patch'] .toast {
   text-align: center;
   margin: 0;
 }
+
+/* ---------- Patchboard example solve (opening card + rules) ---------- */
+
+.pbd {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.pbd-view {
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.pbd-track {
+  display: flex;
+  transition: transform 0.35s ease;
+}
+
+.pbd-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pbd-plate {
+  padding: 0.6rem 0.3rem 0.15rem;
+}
+
+.pbd-board {
+  --pw: 38px;
+}
+
+@media (max-width: 360px) {
+  .pbd-board {
+    --pw: 33px;
+  }
+}
+
+.pbd-board .pb-cell {
+  cursor: default;
+}
+
+.pbd-readout {
+  min-height: 1.3em;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.pbd-key {
+  display: inline-block;
+  min-width: 1.3em;
+  padding: 0 0.25em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+}
+
+.pbd-was {
+  opacity: 0.75;
+}
+
+.pbd-cap {
+  width: 100%;
+  min-height: 4.2em;
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  gap: 0.5rem;
+  align-items: start;
+  line-height: 1.4;
+}
+
+.pbd-num {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+  background: var(--accent);
+  color: #fff;
+}
+
+.pbd-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pbd-nav .btn {
+  min-width: 5.5rem;
+}
+
+.pbd-prev:disabled {
+  visibility: hidden;
+}
+
+.pbd-dots {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.pbd-dot {
+  width: 1.4rem;
+  height: 1.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.pbd-dot::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.25;
+}
+
+.pbd-dot[aria-current]::before {
+  background: var(--accent);
+  opacity: 1;
+}
+
+.pbd-skip {
+  align-self: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pbd-track {
+    transition: none;
+  }
+}

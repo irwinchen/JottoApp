@@ -15,6 +15,8 @@ export interface Intro {
   steps: string[];
   /** Optional worked example, as HTML. */
   example?: string;
+  /** Show the steps as an example-solve carousel instead of a list. */
+  carousel?: boolean;
 }
 
 const jottoExample = `<span class="mono">APPLE</span> vs <span class="mono">PAPER</span> → <strong>4</strong> letters shared (A, P, P, E)`;
@@ -96,6 +98,7 @@ export function intro(id: GameId, length: number): Intro {
           'Letters score points. Common ones are worth 1, Q and Z are worth 10.',
           'Patch in as often as you like. Beat par, then chase the top score.',
         ],
+        carousel: true,
       };
   }
 }

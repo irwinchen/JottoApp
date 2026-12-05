@@ -1593,10 +1593,6 @@ html[data-theme='workshop'] .pbw-body {
   stroke: var(--cw);
 }
 
-html[data-theme='workshop'] .pbw-weave {
-  stroke: url(#pb-weave);
-}
-
 html[data-theme='workshop'] .pbw-sheen {
   stroke: rgba(255, 238, 205, 0.22);
 }
