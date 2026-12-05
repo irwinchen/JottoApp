@@ -1101,44 +1101,57 @@ html[data-theme='workshop'] .rotary-svg {
   overflow: visible;
 }
 
-/* white enamel plate with blue lettering */
+/* nickel plate, lettering engraved in black */
 html[data-theme='workshop'] .rot-band {
-  fill: #f1ede2;
-  stroke: #8c877c;
-  stroke-width: 0.8;
-}
-
-html[data-theme='workshop'] .rot-label {
-  font-family: var(--font-tile);
-  font-weight: 700;
-  font-style: italic;
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  fill: #27478f;
-  dominant-baseline: central;
-}
-
-html[data-theme='workshop'] .rot-tick {
-  stroke: #27478f;
-  stroke-width: 1.4;
-}
-
-html[data-theme='workshop'] .rot-screw circle {
-  fill: #c9c5bc;
-  stroke: #4a4843;
-  stroke-width: 0.6;
-}
-
-html[data-theme='workshop'] .rot-screw line {
-  stroke: #4a4843;
+  stroke: #6f6b64;
   stroke-width: 0.7;
 }
 
-/* indicator lamps at each end of the plate */
+html[data-theme='workshop'] .rot-label {
+  font-family: 'Josefin Sans', var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  fill: #15130f;
+  dominant-baseline: central;
+  transition: opacity 0.2s;
+}
+
+/* the setting the knob is off reads a little fainter */
+html[data-theme='workshop'] .toggle:not(.is-mark) .rot-label-b,
+html[data-theme='workshop'] .toggle.is-mark .rot-label-a,
+html[data-theme='workshop'] .len-pick:not(.is-6) .rot-label-b,
+html[data-theme='workshop'] .len-pick.is-6 .rot-label-a {
+  opacity: 0.45;
+}
+
+html[data-theme='workshop'] .rot-tick {
+  stroke: #15130f;
+  stroke-width: 1.2;
+}
+
+html[data-theme='workshop'] .rot-screw circle {
+  stroke: #3e3c38;
+  stroke-width: 0.5;
+}
+
+html[data-theme='workshop'] .rot-screw line {
+  stroke: #3a3834;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+
+/* indicator lamps past each end of the plate */
+html[data-theme='workshop'] .rot-lamp-rim {
+  fill: #8f8b83;
+  stroke: #000;
+  stroke-width: 0.8;
+}
+
 html[data-theme='workshop'] .rot-lamp {
   fill: #2a2926;
   stroke: #000;
-  stroke-width: 1;
+  stroke-width: 0.8;
   transition:
     fill 0.15s,
     filter 0.15s;
@@ -1152,7 +1165,7 @@ html[data-theme='workshop'] .len-pick.is-6 .rot-lamp-b {
   filter: drop-shadow(0 0 3px rgba(255, 190, 80, 0.95));
 }
 
-/* black bakelite pointer knob */
+/* black bakelite wedge knob: a lit face, a shaded face, a nickel rivet */
 html[data-theme='workshop'] .rot-knob {
   transform-box: view-box;
   transform-origin: 80px 62px;
@@ -1160,31 +1173,33 @@ html[data-theme='workshop'] .rot-knob {
   transition: transform 0.38s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
-html[data-theme='workshop'] .rot-pointer {
-  fill: #141312;
+html[data-theme='workshop'] .rot-face-l {
+  fill: #34312d;
+}
+
+html[data-theme='workshop'] .rot-face-r {
+  fill: #0d0c0b;
+}
+
+html[data-theme='workshop'] .rot-edge {
+  fill: none;
   stroke: #000;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+html[data-theme='workshop'] .rot-ridge {
+  stroke: rgba(255, 255, 255, 0.14);
   stroke-width: 0.8;
 }
 
-html[data-theme='workshop'] .rot-facet {
-  stroke: rgba(255, 255, 255, 0.18);
-  stroke-width: 1.2;
-}
-
-html[data-theme='workshop'] .rot-hub {
-  fill: #1b1a18;
-  stroke: #000;
-  stroke-width: 1;
-}
-
 html[data-theme='workshop'] .rot-rivet {
-  fill: #8f8b83;
   stroke: #2b2a27;
-  stroke-width: 0.6;
+  stroke-width: 0.5;
 }
 
-html[data-theme='workshop'] .rotary:hover .rot-pointer {
-  fill: #201e1c;
+html[data-theme='workshop'] .rotary:hover .rot-face-l {
+  fill: #3e3a35;
 }
 
 html[data-theme='workshop'] .actionbar {
@@ -1734,9 +1749,8 @@ html[data-theme='workshop'] .len-dial {
 }
 
 html[data-theme='workshop'] .len-dial .rot-label {
-  font-family: var(--font-mono);
-  font-style: normal;
   font-size: 13px;
+  font-weight: 700;
 }
 
 /* the 5/6 buttons stay for screen readers; the dial is what you see */
