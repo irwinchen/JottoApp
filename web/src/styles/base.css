@@ -1406,6 +1406,18 @@ body:not([data-sheet]) .scrim {
 }
 
 /* Side panels: the header stays put, the paper body scrolls. */
+.paper {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.grip {
+  display: none;
+}
+
 .panel-body {
   flex: 1;
   min-height: 0;

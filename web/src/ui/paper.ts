@@ -1,17 +1,22 @@
 // Paper feed for the side panels: the content scrolls like teleprinter paper
-// between two rollers. Themes decide how the rollers look (Modern hides them).
-// This module only tracks scroll state and lets the knob wind the paper.
+// between two rollers. Themes decide how it looks (Modern hides the rollers
+// and grips). This module tracks scroll state and lets you pull the paper by
+// its sprocket-hole edges, the way you'd feed a real teleprinter.
 
 export const ROLLER_TOP = '<div class="roller roller-top" aria-hidden="true"></div>';
-export const ROLLER_BOTTOM =
-  '<div class="roller roller-bottom" aria-hidden="true"><span class="knob" title="Drag to wind the paper"></span></div>';
+export const ROLLER_BOTTOM = '<div class="roller roller-bottom" aria-hidden="true"></div>';
 
-const WIND_RATIO = 1.6; // pixels of paper per pixel of knob drag
-const DEG_PER_PX = 1.1; // how far the knob turns per pixel scrolled
+/** Wraps panel contents in the paper body plus the two edge grips. */
+export function paperBody(inner: string): string {
+  return `<div class="paper">
+    <div class="panel-body">${inner}</div>
+    <span class="grip grip-l" aria-hidden="true"></span>
+    <span class="grip grip-r" aria-hidden="true"></span>
+  </div>`;
+}
 
 export function paperFeed(panel: HTMLElement): void {
   const body = panel.querySelector<HTMLElement>('.panel-body');
-  const knob = panel.querySelector<HTMLElement>('.knob');
   if (!body) return;
 
   const update = () => {
@@ -20,7 +25,6 @@ export function paperFeed(panel: HTMLElement): void {
     panel.classList.toggle('can-scroll', max > 2);
     panel.classList.toggle('can-up', top > 2);
     panel.classList.toggle('can-down', top < max - 2);
-    panel.style.setProperty('--turn', `${(top * DEG_PER_PX).toFixed(1)}deg`);
   };
 
   body.addEventListener('scroll', update, { passive: true });
@@ -37,26 +41,28 @@ export function paperFeed(panel: HTMLElement): void {
     update();
   }).observe(body, { childList: true, subtree: true, characterData: true });
 
-  if (knob) {
+  // Pull the paper by its edges: drag up to feed more paper through.
+  panel.querySelectorAll<HTMLElement>('.grip').forEach((grip) => {
     let lastY: number | null = null;
-    knob.addEventListener('pointerdown', (e) => {
+    grip.addEventListener('pointerdown', (e) => {
       lastY = e.clientY;
-      knob.setPointerCapture(e.pointerId);
-      panel.classList.add('winding');
+      grip.setPointerCapture(e.pointerId);
+      panel.classList.add('pulling');
       e.preventDefault();
     });
-    knob.addEventListener('pointermove', (e) => {
+    grip.addEventListener('pointermove', (e) => {
       if (lastY === null) return;
-      body.scrollTop += (e.clientY - lastY) * WIND_RATIO;
+      body.scrollTop -= e.clientY - lastY;
       lastY = e.clientY;
     });
     const stop = () => {
       lastY = null;
-      panel.classList.remove('winding');
+      panel.classList.remove('pulling');
     };
-    knob.addEventListener('pointerup', stop);
-    knob.addEventListener('pointercancel', stop);
-    knob.addEventListener(
+    grip.addEventListener('pointerup', stop);
+    grip.addEventListener('pointercancel', stop);
+    // The grips sit over the paper, so pass the wheel through to it.
+    grip.addEventListener(
       'wheel',
       (e) => {
         body.scrollTop += e.deltaY;
@@ -64,7 +70,7 @@ export function paperFeed(panel: HTMLElement): void {
       },
       { passive: false },
     );
-  }
+  });
 
   update();
 }

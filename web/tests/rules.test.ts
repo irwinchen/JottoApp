@@ -116,3 +116,15 @@ describe('redis hgetall parsing', () => {
     expect(toRecord({ a: 'b' })).toEqual({ a: 'b' });
   });
 });
+
+import { getSecretPool as pool, getValidWordsList, isValidDictionaryWord } from '../shared/dictionary.js';
+
+describe('rude words', () => {
+  it('accepts them as guesses but keeps them out of secrets and CPU guesses', () => {
+    expect(isValidDictionaryWord('PENIS', 5)).toBe(true);
+    expect(isValidDictionaryWord('VAGINA', 6)).toBe(true);
+    expect(checkWord('PENIS', 5)).toBe('ok');
+    expect(pool(5)).not.toContain('PENIS');
+    expect(getValidWordsList(5)).not.toContain('PENIS');
+  });
+});

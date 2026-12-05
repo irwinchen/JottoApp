@@ -6,7 +6,7 @@ import { clearMarks, closeSheet, pinWord, removePin, setNotes, togglePin, useWor
 import { activeBoard, state, type State } from '../state/store.js';
 import { esc, icon, onAct, patch } from './dom.js';
 import { miniRows } from './board.js';
-import { paperFeed, ROLLER_BOTTOM, ROLLER_TOP } from './paper.js';
+import { paperBody, paperFeed, ROLLER_BOTTOM, ROLLER_TOP } from './paper.js';
 
 export class NotesPanel {
   private input: HTMLInputElement;
@@ -20,7 +20,7 @@ export class NotesPanel {
         <button type="button" class="icon-btn sheet-close" data-act="close" aria-label="Close">${icon.close}</button>
       </header>
       ${ROLLER_TOP}
-      <div class="panel-body">
+      ${paperBody(`
       <section class="panel-sec">
         <label class="sec-lbl" for="test-word">Test a word against your clues</label>
         <div class="test-row">
@@ -41,8 +41,7 @@ export class NotesPanel {
       <section class="panel-sec grow">
         <label class="sec-lbl" for="notes-text">Notes</label>
         <textarea id="notes-text" class="field notes" rows="3" maxlength="500" placeholder="Patterns, hunches, _ A _ E _"></textarea>
-      </section>
-      </div>
+      </section>`)}
       ${ROLLER_BOTTOM}`;
     paperFeed(root);
     this.input = root.querySelector('#test-word')!;
@@ -154,7 +153,7 @@ export class OpponentPanel {
         <button type="button" class="icon-btn sheet-close" data-act="close" aria-label="Close">${icon.close}</button>
       </header>
       ${ROLLER_TOP}
-      <div class="panel-body"><div id="opp-content"></div></div>
+      ${paperBody('<div id="opp-content"></div>')}
       ${ROLLER_BOTTOM}`;
     this.body = root.querySelector('.panel-body')!;
     this.title = root.querySelector('#opp-title')!;

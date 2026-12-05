@@ -1163,6 +1163,27 @@ export const VALID_6_SET: Set<string> = new Set([
   ...parseWordList(RAW_EXTRA_6, 6),
 ]);
 
+// Rude words: accepted as guesses and as words you set for an opponent, but
+// never picked as a random secret and never guessed by the CPU on its own.
+// Slurs aimed at groups of people are deliberately not here.
+const RAW_NAUGHTY = `
+ANUSES ARSED ARSES ARSEY ASSED ASSES ASSHAT BADASS BALLSY BANGER BEOTCH BIATCH BIMBOS BITCH BITCHY
+BOFFS BOINK BOINKS BOLLOX BONED BONER BONERS BONKED BONKS BOOBED BOOBIE BOOBS BOOBY BOOGER BOOTY
+BOOZY BUGGER BUTTS BUTTY CLITS CONDOM CRAPPY CRAPS CUNTS CUNTY DAMMIT DICKED DICKEY DICKS DICKY DILDO
+DILDOS DINGUS DONGS DOODOO DOOKIE EROTIC FARTED FARTER FARTS FARTY FECKED FECKS FETISH FRIGS FUCKED
+FUCKER FUCKS FUCKUP GODDAM HARDON HOOKER HOOTER HORNY HUMPED HUMPER HUMPS HUMPY JIZZED JIZZES JIZZY
+KEGEL KEGELS KINKS KINKY KNOBS LABIA LUBED LUBES LUBING MINGE MINGER MOFOS MOOBS NIPPLE NOOKIE NOOKY
+NUDES NUDIE NUDIST ORGASM ORGIES PECKER PEEING PEEPEE PENILE PENIS PIMPED PIMPS PISSED PISSER PISSES
+PISSY POOPED POOPER POOPOO POOPS POOPY PORNO PORNS PORNY PRICK PRICKS PUBES PUBIC PUSSY QUEEF QUEEFS
+RAUNCH RIMJOB SCREW SCREWS SCROTE SEMEN SEXED SEXPOT SEXTED SEXTS SHAGS SHART SHARTS SHITE SHITS
+SHITTY SHMUCK SKANK SKANKS SKANKY SLAGS SLUTS SLUTTY SMUTS SMUTTY SNATCH SNOGS SPERM SPUNK SPUNKS
+SPUNKY TESTES THONG TITTY TOSSER TURDS TWATS TWERK TWERKS VAGINA VULVA VULVAS WANKED WANKER WANKS
+WANKY WEENIE WEEWEE WHORE WHORES WIENER WILLY
+`;
+
+const NAUGHTY_5: Set<string> = new Set(parseWordList(RAW_NAUGHTY, 5));
+const NAUGHTY_6: Set<string> = new Set(parseWordList(RAW_NAUGHTY, 6));
+
 export function getSecretPool(length: WordLength): string[] {
   return length === 5 ? SECRETS_5 : SECRETS_6;
 }
@@ -1174,7 +1195,9 @@ export function getValidWordsList(length: WordLength): string[] {
 export function isValidDictionaryWord(word: string, length: WordLength): boolean {
   const clean = word.trim().toUpperCase();
   if (clean.length !== length) return false;
-  return length === 5 ? VALID_5_SET.has(clean) : VALID_6_SET.has(clean);
+  return length === 5
+    ? VALID_5_SET.has(clean) || NAUGHTY_5.has(clean)
+    : VALID_6_SET.has(clean) || NAUGHTY_6.has(clean);
 }
 
 export function pickRandomSecret(length: WordLength, exclude?: string): string {

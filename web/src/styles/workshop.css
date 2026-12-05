@@ -660,9 +660,12 @@ html[data-theme='workshop'] .side .panel-head .icon-btn {
   color: #ece2c8;
 }
 
+html[data-theme='workshop'] .side .paper {
+  margin: 0 0.45rem;
+}
+
 html[data-theme='workshop'] .side .panel-body {
   color: var(--ink);
-  margin: 0 0.45rem;
   padding: 0.3rem 1.9rem 0.8rem;
   scrollbar-width: none;
   background-color: var(--paper);
@@ -739,32 +742,42 @@ html[data-theme='workshop'] .side.can-scroll.can-down .roller-bottom {
     0 -8px 9px -3px rgba(0, 0, 0, 0.6);
 }
 
-/* winding knob: knurled brass, turns as the paper moves */
-html[data-theme='workshop'] .knob {
+/* grab the paper by its sprocket-hole edges to pull it through */
+html[data-theme='workshop'] .grip {
   display: none;
   position: absolute;
-  right: 16px;
-  top: 50%;
-  width: 28px;
-  height: 28px;
-  margin-top: -14px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, #f7e8bb 0 3.5px, #8a6c37 4.5px, transparent 5.5px),
-    repeating-conic-gradient(#6e5529 0 7deg, #ead49a 7deg 18deg);
-  box-shadow:
-    0 0 0 2px #2a2215,
-    0 2px 4px rgba(0, 0, 0, 0.6);
-  transform: rotate(var(--turn, 0deg));
+  top: 0;
+  bottom: 0;
+  width: 26px;
+  z-index: 1;
   cursor: grab;
   touch-action: none;
+  transition: background 0.15s;
 }
 
-html[data-theme='workshop'] .side.can-scroll .knob {
+html[data-theme='workshop'] .grip-l {
+  left: 0;
+}
+
+html[data-theme='workshop'] .grip-r {
+  right: 0;
+}
+
+html[data-theme='workshop'] .side.can-scroll .grip {
   display: block;
 }
 
-html[data-theme='workshop'] .side.winding .knob {
+html[data-theme='workshop'] .side.can-scroll .grip:hover,
+html[data-theme='workshop'] .side.pulling .grip {
+  background: linear-gradient(90deg, rgba(255, 207, 107, 0.16), rgba(255, 207, 107, 0.04));
+}
+
+html[data-theme='workshop'] .side.can-scroll .grip-r:hover,
+html[data-theme='workshop'] .side.pulling .grip-r {
+  background: linear-gradient(270deg, rgba(255, 207, 107, 0.16), rgba(255, 207, 107, 0.04));
+}
+
+html[data-theme='workshop'] .side.pulling .grip {
   cursor: grabbing;
 }
 
@@ -1043,8 +1056,8 @@ html[data-theme='workshop'] .toast.error {
     padding: 0.4rem 0.2rem 0.6rem;
     margin: 0.4rem 0.4rem 0.6rem;
   }
-  html[data-theme='workshop'] #notes .panel-body,
-  html[data-theme='workshop'].has-side #opponent .panel-body {
+  html[data-theme='workshop'] #notes .paper,
+  html[data-theme='workshop'].has-side #opponent .paper {
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
   }
   html[data-theme='workshop'] .modal {
